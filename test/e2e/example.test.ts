@@ -4,8 +4,8 @@ import { $fetch, setup } from '@nuxt/test-utils/e2e'
 describe('example e2e test', async () => {
   await setup()
 
-  it('renders the index page', async () => {
+  it('renders the landing page', async () => {
     const html = await $fetch('/')
-    expect(html).toContain('Nuxt')
+    expect(html).toContain('Just CSS')
   })
 })

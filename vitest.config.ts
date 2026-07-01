@@ -34,8 +34,13 @@ export default defineConfig({
       },
     ],
     coverage: {
-      enabled: true,
+      // Sob demanda: rode `npm run test:coverage` (a flag --coverage liga).
+      // Sem `enabled: true` para não onerar `npm test` / `test:e2e`.
       provider: 'v8',
+      reporter: ['text', 'html', 'lcov'],
+      include: ['app/**/*.{vue,ts}'],
+      exclude: ['.nuxt/**', '.output/**', 'app/**/*.d.ts', 'app/mock/**'],
+      // thresholds: { lines: 80, functions: 80 }, // reativar quando houver testes cobrindo app/**
     },
   },
 })

@@ -1,0 +1,136 @@
+{
+  "nav": {
+    "palette": "Palette",
+    "moods": "Moods",
+    "components": "Components",
+    "export": "Export",
+    "cta": "Try it free"
+  },
+  "hero": {
+    "eyebrow": "No-JS design tokens, instantly",
+    "titleA": "Stop guessing colors.",
+    "titleHl": "Just CSS.",
+    "lead": "Pick one color. Get a full palette, semantic tokens, dark mode, and a whole component kit — ready to copy.",
+    "cta1": "Generate my palette →",
+    "cta2": "Browse moods",
+    "note": "// free & open · export CSS · Tailwind · tokens"
+  },
+  "play": {
+    "step1": "1 · Base color — pick one",
+    "step2": "2 · Generated scale",
+    "text": "text",
+    "large": "large",
+    "ui": "UI 3:1"
+  },
+  "feat": {
+    "kicker": "Palette generation",
+    "title": "From one color to an entire system",
+    "sub": "Start from a base color, extract from an image, or grab a preset. We build the rest.",
+    "f1t": "Smart scales",
+    "f1p": "Perceptually-even 50–950 scales in OKLCH, plus auto semantic aliases for primary, accent, ring & surfaces.",
+    "f2t": "Dark mode, free",
+    "f2p": "Every palette ships a matched dark variant with the same semantic names — flip a class and you're done.",
+    "f3t": "Contrast checked",
+    "f3p": "Live WCAG scoring on every pairing. See AA / AAA badges before you ship, not after."
+  },
+  "mood": {
+    "kicker": "Mood system",
+    "title": "Not just light or dark — a whole vibe",
+    "sub": "Choose a mood and every component re-skins itself. Same tokens, totally different feeling.",
+    "minimal": "Minimal",
+    "neobrutal": "Neobrutal",
+    "soft": "Soft UI",
+    "minimalName": "Minimal",
+    "minimalText": "Space, restraint, and confident typography. Nothing you don't need — every pixel earns its place.",
+    "neobrutalName": "Neobrutal",
+    "neobrutalText": "Thick borders, hard offset shadows, unapologetic solid color. Loud, fun, and impossible to ignore.",
+    "softName": "Soft UI",
+    "softText": "Gentle gradients, soft inner shadows and pastel tones. Calm, tactile, and easy on the eyes."
+  },
+  "pv": {
+    "title": "Welcome back",
+    "sub": "Log in to your account",
+    "email": "Email",
+    "pass": "Password",
+    "btn": "Sign in",
+    "meta": "No account?",
+    "link": "Sign up"
+  },
+  "comp": {
+    "kicker": "Component library",
+    "title": "Pure HTML & CSS. Zero JavaScript.",
+    "sub": "Copy a component or download a PNG. Drop it anywhere — no framework, no runtime, no bloat."
+  },
+  "g": {
+    "login": "Login form",
+    "signup": "Signup form",
+    "carousel": "Carousel",
+    "recover": "Recover code",
+    "buttons": "Buttons",
+    "badges": "Badges & tags",
+    "name": "Name",
+    "create": "Create account",
+    "verify": "Verify code",
+    "primary": "Primary",
+    "secondary": "Secondary"
+  },
+  "exp": {
+    "kicker": "Export anywhere",
+    "title": "Your tokens, your format",
+    "sub": "Copy CSS custom properties, a Tailwind config, or raw design tokens. History is saved locally so you never lose a palette.",
+    "copy": "copy",
+    "copied": "✓ copied"
+  },
+  "final": {
+    "titleA": "One color in.",
+    "titleB": "A design system out.",
+    "sub": "No sign-up to start. No JavaScript in your output. Just CSS.",
+    "cta": "Start generating — free →"
+  },
+  "foot": {
+    "tag": "The fastest way from a single color to a complete, accessible, no-JS design system.",
+    "product": "Product",
+    "community": "Community",
+    "company": "Company",
+    "about": "About",
+    "pricing": "Pricing",
+    "donate": "Donate"
+  },
+  "dash": {
+    "step": "Step",
+    "s1name": "Palette",
+    "s2name": "Mood",
+    "s3name": "Components",
+    "back": "Back",
+    "next": "Next",
+    "s1kicker": "Step 01 · Palette generation",
+    "s1title": "Start from one color",
+    "s1sub": "Pick a base color, drop an image, or grab a preset. We build a full OKLCH scale, check contrast, and expose copyable tokens.",
+    "s1gen": "Generator",
+    "s1base": "Base color",
+    "s1image": "Image",
+    "s1preset": "Presets",
+    "s1pickbase": "Pick your base",
+    "s1drop": "Drop an image to extract colors",
+    "s1drophint": "We'll sample the dominant hue",
+    "s1preview": "Live preview",
+    "s1locked": "copy disabled here",
+    "s1scale": "Generated scale",
+    "s1clickcopy": "click any swatch to copy",
+    "s1contrast": "Contrast check (WCAG)",
+    "s1tokens": "Design tokens",
+    "s2kicker": "Step 02 · Choose a mood",
+    "s2title": "Same palette, different feeling",
+    "s2sub": "A mood defines borders, shadows, radius and type personality. Pick one — every component in the next step adopts it.",
+    "s3kicker": "Step 03 · Component library",
+    "s3title": "Your design system, ready to ship",
+    "s3sub": "Pure HTML & CSS components styled by your palette and mood. Copy the code, download it, or grab a PNG.",
+    "s3palette": "Palette",
+    "s3mood": "Mood",
+    "s3dlall": "Download all (.css)",
+    "pick": "Pick",
+    "copy": "Copy",
+    "code": "Code",
+    "png": "PNG"
+  }
+}

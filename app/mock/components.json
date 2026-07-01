@@ -1,0 +1,8 @@
+[
+  { "key": "login", "tag": "&lt;form&gt;", "render": "login" },
+  { "key": "signup", "tag": "&lt;form&gt;", "render": "signup" },
+  { "key": "carousel", "tag": "&lt;div&gt;", "render": "carousel" },
+  { "key": "recover", "tag": "&lt;form&gt;", "render": "recover" },
+  { "key": "buttons", "tag": "&lt;button&gt;", "render": "buttons" },
+  { "key": "badges", "tag": "&lt;span&gt;", "render": "badges" }
+]

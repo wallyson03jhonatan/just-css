@@ -1,0 +1,136 @@
+{
+  "nav": {
+    "palette": "Paleta",
+    "moods": "Estilos",
+    "components": "Componentes",
+    "export": "Exportar",
+    "cta": "Testar grátis"
+  },
+  "hero": {
+    "eyebrow": "Tokens de design sem JS, na hora",
+    "titleA": "Pare de adivinhar cores.",
+    "titleHl": "Just CSS.",
+    "lead": "Escolha uma cor. Receba uma paleta completa, tokens semânticos, dark mode e um kit de componentes — pronto para copiar.",
+    "cta1": "Gerar minha paleta →",
+    "cta2": "Ver estilos",
+    "note": "// grátis & open · exporta CSS · Tailwind · tokens"
+  },
+  "play": {
+    "step1": "1 · Cor base — escolha uma",
+    "step2": "2 · Escala gerada",
+    "text": "texto",
+    "large": "grande",
+    "ui": "UI 3:1"
+  },
+  "feat": {
+    "kicker": "Geração de paleta",
+    "title": "De uma cor a um sistema inteiro",
+    "sub": "Comece por uma cor base, extraia de uma imagem ou use um preset. Nós montamos o resto.",
+    "f1t": "Escalas inteligentes",
+    "f1p": "Escalas 50–950 perceptualmente uniformes em OKLCH, com aliases semânticos para primary, accent, ring e surfaces.",
+    "f2t": "Dark mode grátis",
+    "f2p": "Toda paleta vem com variante dark combinada e os mesmos nomes semânticos — troque uma classe e pronto.",
+    "f3t": "Contraste validado",
+    "f3p": "Nota WCAG ao vivo em cada combinação. Veja selos AA / AAA antes de publicar, não depois."
+  },
+  "mood": {
+    "kicker": "Sistema de estilos",
+    "title": "Não só claro ou escuro — um clima inteiro",
+    "sub": "Escolha um estilo e cada componente se re-estiliza. Mesmos tokens, sensação totalmente diferente.",
+    "minimal": "Minimal",
+    "neobrutal": "Neobrutal",
+    "soft": "Soft UI",
+    "minimalName": "Minimal",
+    "minimalText": "Espaço, contenção e tipografia confiante. Nada além do necessário — cada pixel é justificado.",
+    "neobrutalName": "Neobrutal",
+    "neobrutalText": "Bordas grossas, sombras deslocadas e cor sólida sem pedir licença. Barulhento, divertido e impossível de ignorar.",
+    "softName": "Soft UI",
+    "softText": "Gradientes suaves, sombras internas e tons pastéis. Calmo, tátil e agradável aos olhos."
+  },
+  "pv": {
+    "title": "Bem-vindo de volta",
+    "sub": "Acesse sua conta",
+    "email": "E-mail",
+    "pass": "Senha",
+    "btn": "Entrar",
+    "meta": "Sem conta?",
+    "link": "Cadastre-se"
+  },
+  "comp": {
+    "kicker": "Biblioteca de componentes",
+    "title": "HTML & CSS puro. Zero JavaScript.",
+    "sub": "Copie um componente ou baixe um PNG. Use em qualquer lugar — sem framework, sem runtime, sem peso."
+  },
+  "g": {
+    "login": "Login",
+    "signup": "Cadastro",
+    "carousel": "Carrossel",
+    "recover": "Código",
+    "buttons": "Botões",
+    "badges": "Badges & tags",
+    "name": "Nome",
+    "create": "Criar conta",
+    "verify": "Verificar código",
+    "primary": "Primário",
+    "secondary": "Secundário"
+  },
+  "exp": {
+    "kicker": "Exporte para qualquer lugar",
+    "title": "Seus tokens, seu formato",
+    "sub": "Copie custom properties CSS, um config Tailwind ou tokens brutos. O histórico fica salvo localmente — nunca perca uma paleta.",
+    "copy": "copiar",
+    "copied": "✓ copiado"
+  },
+  "final": {
+    "titleA": "Uma cor entra.",
+    "titleB": "Um design system sai.",
+    "sub": "Sem cadastro para começar. Sem JavaScript no resultado. Just CSS.",
+    "cta": "Começar a gerar — grátis →"
+  },
+  "foot": {
+    "tag": "O caminho mais rápido de uma única cor a um design system completo, acessível e sem JS.",
+    "product": "Produto",
+    "community": "Comunidade",
+    "company": "Empresa",
+    "about": "Sobre",
+    "pricing": "Preços",
+    "donate": "Doar"
+  },
+  "dash": {
+    "step": "Etapa",
+    "s1name": "Paleta",
+    "s2name": "Estilo",
+    "s3name": "Componentes",
+    "back": "Voltar",
+    "next": "Próximo",
+    "s1kicker": "Etapa 01 · Geração de paleta",
+    "s1title": "Comece por uma cor",
+    "s1sub": "Escolha uma cor base, solte uma imagem ou use um preset. Geramos uma escala OKLCH completa, checamos contraste e expomos tokens copiáveis.",
+    "s1gen": "Gerador",
+    "s1base": "Cor base",
+    "s1image": "Imagem",
+    "s1preset": "Presets",
+    "s1pickbase": "Escolha sua base",
+    "s1drop": "Solte uma imagem para extrair cores",
+    "s1drophint": "Vamos amostrar a cor dominante",
+    "s1preview": "Preview ao vivo",
+    "s1locked": "cópia desativada aqui",
+    "s1scale": "Escala gerada",
+    "s1clickcopy": "clique em qualquer cor para copiar",
+    "s1contrast": "Checagem de contraste (WCAG)",
+    "s1tokens": "Design tokens",
+    "s2kicker": "Etapa 02 · Escolha um estilo",
+    "s2title": "Mesma paleta, sensação diferente",
+    "s2sub": "Um estilo define bordas, sombras, raio e personalidade tipográfica. Escolha um — cada componente na próxima etapa o adota.",
+    "s3kicker": "Etapa 03 · Biblioteca de componentes",
+    "s3title": "Seu design system, pronto para usar",
+    "s3sub": "Componentes HTML & CSS puros estilizados pela sua paleta e estilo. Copie o código, baixe ou pegue um PNG.",
+    "s3palette": "Paleta",
+    "s3mood": "Estilo",
+    "s3dlall": "Baixar tudo (.css)",
+    "pick": "Escolher",
+    "copy": "Copiar",
+    "code": "Código",
+    "png": "PNG"
+  }
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "key": "minimal",
+    "i18n": "minimal",
+    "tags": ["whitespace", "thin lines", "calm"],
+    "tagsPt": ["respiro", "linhas finas", "calmo"]
+  },
+  {
+    "key": "neobrutal",
+    "i18n": "neobrutal",
+    "tags": ["thick borders", "offset shadow", "solid color"],
+    "tagsPt": ["bordas grossas", "sombra offset", "cor sólida"]
+  },
+  {
+    "key": "soft",
+    "i18n": "soft",
+    "tags": ["gradients", "inner shadow", "pastels"],
+    "tagsPt": ["gradientes", "sombra interna", "pastéis"]
+  }
+]

@@ -1,0 +1,7 @@
+[
+  { "name": "Grape", "hue": 305, "chips": ["var(--purple)", "var(--pink)", "var(--blue)"] },
+  { "name": "Sunset", "hue": 52, "chips": ["var(--orange)", "var(--pink)", "var(--yellow)"] },
+  { "name": "Forest", "hue": 155, "chips": ["var(--green)", "var(--blue)", "var(--yellow)"] },
+  { "name": "Ocean", "hue": 250, "chips": ["var(--blue)", "var(--green)", "var(--purple)"] },
+  { "name": "Bubblegum", "hue": 350, "chips": ["var(--pink)", "var(--purple)", "var(--orange)"] }
+]
