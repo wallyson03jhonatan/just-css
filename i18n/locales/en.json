@@ -136,5 +136,16 @@
   "loading": {
     "status": "Mixing your colors",
     "label": "Loading"
+  },
+  "nf": {
+    "eyebrow": "✦ This page fell out of the palette",
+    "title": "This page isn't in the palette.",
+    "text": "The page you're looking for doesn't exist, moved, or was never generated. Let's get you back to a clean base.",
+    "eyebrowGeneric": "✦ Something's off-key",
+    "titleGeneric": "Something went wrong.",
+    "textGeneric": "We hit an unexpected error. Let's get you back to a clean base.",
+    "home": "Back to home",
+    "dashboard": "Open dashboard",
+    "requested": "requested"
   }
 }
