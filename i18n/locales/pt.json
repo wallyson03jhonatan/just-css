@@ -132,5 +132,9 @@
     "copy": "Copiar",
     "code": "Código",
     "png": "PNG"
+  },
+  "loading": {
+    "status": "Misturando as cores",
+    "label": "Carregando"
   }
 }

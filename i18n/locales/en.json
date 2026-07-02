@@ -132,5 +132,9 @@
     "copy": "Copy",
     "code": "Code",
     "png": "PNG"
+  },
+  "loading": {
+    "status": "Mixing your colors",
+    "label": "Loading"
   }
 }
