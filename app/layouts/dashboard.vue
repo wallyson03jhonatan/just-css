@@ -1,5 +1,6 @@
 <template>
   <div class="dash-shell">
+    <SharedLoadingScreen />
     <DashboardAppHeader />
     <main class="dash-main">
       <slot />

@@ -1,5 +1,6 @@
 <template>
   <div class="site">
+    <SharedLoadingScreen />
     <LandingTheNav />
     <main>
       <slot />
