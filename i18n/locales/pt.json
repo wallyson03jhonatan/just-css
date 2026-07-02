@@ -136,5 +136,16 @@
   "loading": {
     "status": "Misturando as cores",
     "label": "Carregando"
+  },
+  "nf": {
+    "eyebrow": "✦ Essa página saiu da paleta",
+    "title": "Essa página não está na paleta.",
+    "text": "A página que você procura não existe, foi movida ou nunca foi gerada. Vamos te levar de volta a uma base limpa.",
+    "eyebrowGeneric": "✦ Algo saiu do tom",
+    "titleGeneric": "Algo deu errado.",
+    "textGeneric": "Encontramos um erro inesperado. Vamos te levar de volta a uma base limpa.",
+    "home": "Voltar ao início",
+    "dashboard": "Abrir dashboard",
+    "requested": "solicitado"
   }
 }
