@@ -19,14 +19,8 @@ const { t } = useI18n()
 
       <div class="foot-col">
         <h4>{{ t('foot.community') }}</h4>
-        <a href="#">GitHub</a>
-        <a href="#">{{ t('foot.donate') }}</a>
-      </div>
-
-      <div class="foot-col">
-        <h4>{{ t('foot.company') }}</h4>
-        <a href="#">{{ t('foot.about') }}</a>
-        <a href="#">{{ t('foot.pricing') }}</a>
+        <a href="https://github.com/wallyson03jhonatan/just-css" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/wallyson03jhonatan/" target="_blank" rel="noopener noreferrer">Linkedin</a>
       </div>
     </div>
     <div class="wrap foot-bar">
@@ -44,7 +38,7 @@ const { t } = useI18n()
 }
 .foot-inner {
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1fr;
+  grid-template-columns: 5fr 1fr 1fr;
   gap: 40px;
   padding-top: 56px;
   padding-bottom: 40px;
@@ -83,7 +77,7 @@ const { t } = useI18n()
 }
 @media (max-width: 760px) {
   .foot-inner {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
   }
 }
 </style>
