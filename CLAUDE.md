@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-**Related docs:** [README.md](README.md) (overview + quickstart) · [CLAUDE-design.md](CLAUDE-design.md) (visual design-system reference) · [docs/rendering-strategy.md](docs/rendering-strategy.md) (SSG / Islands / ClientOnly diagnosis).
+**Related docs:** [README.md](README.md) (overview + quickstart) · [CLAUDE-design.md](CLAUDE-design.md) (visual design-system reference) · [docs/rendering-strategy.md](docs/rendering-strategy.md) (SSG / Islands / ClientOnly diagnosis) · [docs/palette-generation.md](docs/palette-generation.md) (Sprint 1 palette-generation strategy).
 
 ## What this is
 
@@ -65,7 +65,7 @@ Nuxt 4 with `srcDir` = `app/`. Rely on auto-imports — do **not** add manual im
 - `mockContrast(hue)` returns hardcoded ratios — no real WCAG/APCA computation.
 - `app/mock/{moods,presets,components}.json` feed the static UI.
 
-Sprint 1 replaces these with a real OKLCH generation algorithm and real contrast validation. When touching palette/contrast, expect to remove the mocks rather than build on them.
+Sprint 1 replaces these with a real OKLCH generation algorithm and real contrast validation. When touching palette/contrast, expect to remove the mocks rather than build on them. The chosen approach (runtime OKLCH generation + harmony schemes + WCAG contrast via `culori`) is specified in [docs/palette-generation.md](docs/palette-generation.md).
 
 ## Gotchas
 
