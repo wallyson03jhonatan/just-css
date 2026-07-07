@@ -1,34 +1,44 @@
 <script setup lang="ts">
-defineProps<{ render: string }>()
-const { t } = useI18n()
+defineProps<{ render: string }>();
+const { t } = useI18n();
 </script>
 
 <template>
   <div class="render">
     <!-- login -->
     <form v-if="render === 'login'" class="r-card" @submit.prevent>
-      <h5>{{ t('pv.title') }}</h5>
-      <input type="email" :placeholder="t('pv.email')" >
-      <input type="password" :placeholder="t('pv.pass')" >
-      <button class="r-btn" type="submit">{{ t('pv.btn') }}</button>
+      <p>
+        <b>{{ t("pv.title") }}</b>
+      </p>
+      <input type="email" :placeholder="t('pv.email')" />
+      <input type="password" :placeholder="t('pv.pass')" />
+      <button class="r-btn" type="submit">{{ t("pv.btn") }}</button>
     </form>
 
     <!-- signup -->
     <form v-else-if="render === 'signup'" class="r-card" @submit.prevent>
-      <h5>{{ t('g.signup') }}</h5>
-      <input type="text" :placeholder="t('g.name')" >
-      <input type="email" :placeholder="t('pv.email')" >
-      <input type="password" :placeholder="t('pv.pass')" >
-      <button class="r-btn" type="submit">{{ t('g.create') }}</button>
+      <p>
+        <b>
+          {{ t("g.signup") }}
+        </b>
+      </p>
+      <input type="text" :placeholder="t('g.name')" />
+      <input type="email" :placeholder="t('pv.email')" />
+      <input type="password" :placeholder="t('pv.pass')" />
+      <button class="r-btn" type="submit">{{ t("g.create") }}</button>
     </form>
 
     <!-- recover / code -->
     <form v-else-if="render === 'recover'" class="r-card" @submit.prevent>
-      <h5>{{ t('g.recover') }}</h5>
+      <p>
+        <b>
+          {{ t("g.recover") }}
+        </b>
+      </p>
       <div class="otp">
-        <input v-for="n in 4" :key="n" maxlength="1" inputmode="numeric" >
+        <input v-for="n in 4" :key="n" maxlength="1" inputmode="numeric" :aria-label="`Digit ${n}`" />
       </div>
-      <button class="r-btn" type="submit">{{ t('g.verify') }}</button>
+      <button class="r-btn" type="submit">{{ t("g.verify") }}</button>
     </form>
 
     <!-- carousel -->
@@ -38,15 +48,13 @@ const { t } = useI18n()
         <span style="background: var(--blue)" />
         <span style="background: var(--green)" />
       </div>
-      <div class="dots">
-        <i class="on" /><i /><i />
-      </div>
+      <div class="dots"><i class="on" /><i /><i /></div>
     </div>
 
     <!-- buttons -->
     <div v-else-if="render === 'buttons'" class="stack">
-      <button class="r-btn">{{ t('g.primary') }}</button>
-      <button class="r-btn ghost">{{ t('g.secondary') }}</button>
+      <button class="r-btn">{{ t("g.primary") }}</button>
+      <button class="r-btn ghost">{{ t("g.secondary") }}</button>
     </div>
 
     <!-- badges -->

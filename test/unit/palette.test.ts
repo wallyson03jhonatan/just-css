@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { inGamut, parse } from 'culori'
+import { inGamut, parse, wcagContrast } from 'culori'
 import {
   buildScale,
   buildPalette,
@@ -63,12 +63,16 @@ describe('buildPalette', () => {
 })
 
 describe('buildContrast', () => {
-  it('returns the three named rows against white', () => {
+  it('returns the three named rows and picks the higher-contrast foreground', () => {
+    const ink = 'oklch(0.22 0.03 285)'
     const rows = buildContrast(305)
     expect(rows.map((r) => r.nameKey)).toEqual(['text', 'large', 'ui'])
     for (const r of rows) {
-      expect(r.fg).toBe('#fff')
+      expect(['#fff', ink]).toContain(r.fg)
       expect(r.ratio).toBeGreaterThan(1)
+      // The chosen fg must be at least as readable as the alternative.
+      const other = r.fg === '#fff' ? ink : '#fff'
+      expect(wcagContrast(r.bg, r.fg)).toBeGreaterThanOrEqual(wcagContrast(r.bg, other))
     }
   })
 

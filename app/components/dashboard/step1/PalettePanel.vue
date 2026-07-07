@@ -7,7 +7,7 @@ const wizard = useWizardStore()
 const tab = ref<'base' | 'image' | 'preset'>('base')
 const scale = computed(() => buildScale(wizard.baseHue))
 const contrast = computed(() => buildContrast(wizard.baseHue))
-const base = computed(() => wizard.accent)
+const base = computed(() => wizard.primary)
 
 const schemes: { key: HarmonyScheme; labelKey: string }[] = [
   { key: 'analogous', labelKey: 'scheme.analogous' },
@@ -24,14 +24,17 @@ const presetList = (presetsData as Preset[]).map((p) => ({
 const tokens = computed(() =>
   ':root {\n' +
   scale.value.map((s) => `  --primary-${s.step}: ${s.css};`).join('\n') +
-  `\n  --accent: ${wizard.accent};\n}`
+  `\n  --accent: ${wizard.accent};` +
+  `\n  --accent-2: ${wizard.accent2};\n}`
 )
 
 const { copy, copied } = useClipboard()
-const lastCopied = ref('')
-function copyChip(css: string) {
-  copy(css)
-  lastCopied.value = css
+// Track WHICH region was copied (unique key), not the css value — two regions
+// can share the same color string (harmony primary == scale 500).
+const copiedKey = ref('')
+function copyValue(value: string, key: string) {
+  copy(value)
+  copiedKey.value = key
 }
 </script>
 
@@ -123,10 +126,10 @@ function copyChip(css: string) {
           class="hcolor"
           :style="{ background: c.css }"
           :title="c.css"
-          @click="copyChip(c.css)"
+          @click="copyValue(c.css, 'harmony-' + c.role)"
         >
           <span class="hrole mono">{{ t('role.' + c.role) }}</span>
-          <span v-if="copied && lastCopied === c.css" class="ok">{{ t('exp.copied') }}</span>
+          <span v-if="copied && copiedKey === 'harmony-' + c.role" class="ok">{{ t('exp.copied') }}</span>
         </button>
       </div>
     </div>
@@ -144,10 +147,10 @@ function copyChip(css: string) {
           class="chip"
           :style="{ background: s.css }"
           :title="s.css"
-          @click="copyChip(s.css)"
+          @click="copyValue(s.css, 'scale-' + s.step)"
         >
           <span class="step mono" :class="{ light: s.l < 0.55 }">{{ s.step }}</span>
-          <span v-if="copied && lastCopied === s.css" class="ok">{{ t('exp.copied') }}</span>
+          <span v-if="copied && copiedKey === 'scale-' + s.step" class="ok">{{ t('exp.copied') }}</span>
         </button>
       </div>
     </div>
@@ -169,8 +172,8 @@ function copyChip(css: string) {
       <div class="card">
         <div class="card-bar">
           <h3>{{ t('dash.s1tokens') }}</h3>
-          <button class="btn sm" type="button" @click="copy(tokens)">
-            {{ copied && !lastCopied ? t('exp.copied') : t('exp.copy') }}
+          <button class="btn sm" type="button" @click="copyValue(tokens, 'tokens')">
+            {{ copied && copiedKey === 'tokens' ? t('exp.copied') : t('exp.copy') }}
           </button>
         </div>
         <pre class="tokens mono"><code>{{ tokens }}</code></pre>

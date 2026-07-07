@@ -1,8 +1,7 @@
 /* ============================================================
-   Just CSS — design tokens (extraídos dos POCs)
+   Just CSS — design tokens 
    Paleta base em OKLCH + aliases semânticos + dark mode.
    A escala 50–950 e os aliases do PRODUTO são gerados em runtime
-   (Sprint 1); aqui ficam apenas os tokens do próprio app.
    ============================================================ */
 :root {
   --bg: oklch(0.99 0.012 95);
@@ -14,12 +13,12 @@
   --shadow: oklch(0.22 0.03 285 / 0.1);
 
   /* paleta de marca */
-  --pink: oklch(0.72 0.19 350);
+  --pink: oklch(0.58 0.19 350);
   --orange: oklch(0.76 0.17 52);
   --yellow: oklch(0.86 0.15 95);
-  --green: oklch(0.76 0.15 155);
+  --green: oklch(0.46 0.15 155);
   --blue: oklch(0.66 0.17 250);
-  --purple: oklch(0.62 0.2 305);
+  --purple: oklch(0.52 0.2 305);
 
   --accent: var(--purple);
   --accent-2: var(--pink);
@@ -40,4 +39,12 @@ html[data-theme='dark'] {
   --ink-soft: oklch(0.74 0.02 285);
   --line: oklch(0.34 0.03 285);
   --shadow: oklch(0 0 0 / 0.4);
+
+  /* paleta de marca */
+  --pink: oklch(0.52 0.19 350);
+  --orange: oklch(0.76 0.17 52);
+  --yellow: oklch(0.46 0.15 95);
+  --green: oklch(0.46 0.15 155);
+  --blue: oklch(0.66 0.17 250);
+  --purple: oklch(0.52 0.2 305);
 }

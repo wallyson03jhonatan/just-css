@@ -17,8 +17,14 @@ export const useWizardStore = defineStore('wizard', {
   getters: {
     scale: (state) => buildScale(state.baseHue),
     palette: (state) => buildPalette(state.baseHue, state.scheme),
-    accent(): string {
+    primary(): string {
       return this.palette.colors[0]!.css
+    },
+    accent(): string {
+      return this.palette.colors[1]!.css
+    },
+    accent2(): string {
+      return this.palette.colors[2]!.css
     }
   },
   actions: {
