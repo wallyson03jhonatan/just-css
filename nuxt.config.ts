@@ -57,7 +57,8 @@ export default defineNuxtConfig({
       include: [
         '@unhead/schema-org/vue',
         '@vue/devtools-core',
-        '@vue/devtools-kit'
+        '@vue/devtools-kit',
+        'culori', 
       ]
     }
   }

@@ -56,7 +56,7 @@ const base = computed(() => `oklch(0.6 0.19 ${hue.value})`)
         </div>
 
         <div class="contrast">
-          <div v-for="c in contrast" :key="c.nameKey" class="cpill" :style="{ background: c.bg }">
+          <div v-for="c in contrast" :key="c.nameKey" class="cpill" :style="{ background: c.bg, color: c.fg }">
             <span>{{ t(`play.${c.nameKey === 'text' ? 'text' : c.nameKey === 'large' ? 'large' : 'ui'}`) }}</span>
             <b>{{ c.grade }}</b>
           </div>

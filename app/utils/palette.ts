@@ -106,11 +106,23 @@ const CONTRAST_ROWS: { nameKey: string; l: number; kind: 'text' | 'large' | 'ui'
   { nameKey: 'ui', l: 0.52, kind: 'ui' }
 ]
 
+// Candidate foregrounds: white and the app ink. The check reflects achievable
+// contrast (a designer picks the readable one), not a fixed white-on-color.
+const FGS = ['#fff', 'oklch(0.22 0.03 285)']
+
 export function buildContrast(hue: number): ContrastRow[] {
   const h = normHue(hue)
   return CONTRAST_ROWS.map(({ nameKey, l, kind }) => {
     const bg = oklchCss(l, gamutChroma(l, BASE_C, h), h)
-    const ratio = round(wcagContrast(bg, '#fff'), 2)
-    return { nameKey, bg, fg: '#fff', ratio, grade: grade(ratio, kind) }
+    let fg = FGS[0]!
+    let ratio = wcagContrast(bg, fg)
+    for (let i = 1; i < FGS.length; i++) {
+      const r = wcagContrast(bg, FGS[i]!)
+      if (r > ratio) {
+        ratio = r
+        fg = FGS[i]!
+      }
+    }
+    return { nameKey, bg, fg, ratio: round(ratio, 2), grade: grade(ratio, kind) }
   })
 }
