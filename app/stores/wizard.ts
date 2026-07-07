@@ -1,21 +1,25 @@
 import { defineStore } from 'pinia'
+import type { HarmonyScheme } from '~/utils/palette'
 
 export type MoodKey = 'minimal' | 'neobrutal' | 'soft'
 
 /**
  * Estado compartilhado do wizard de 3 etapas (dashboard).
- * baseHue alimenta a escala OKLCH (mock visual no Sprint 0).
+ * baseHue + scheme alimentam a geração OKLCH (escala, paleta e contraste).
  */
 export const useWizardStore = defineStore('wizard', {
   state: () => ({
     step: 1 as 1 | 2 | 3,
     baseHue: 305,
+    scheme: 'analogous' as HarmonyScheme,
     mood: 'neobrutal' as MoodKey
   }),
   getters: {
     scale: (state) => buildScale(state.baseHue),
-    accent: (state) => `oklch(0.60 0.19 ${state.baseHue})`,
-    accent2: (state) => `oklch(0.72 0.18 ${(state.baseHue + 50) % 360})`
+    palette: (state) => buildPalette(state.baseHue, state.scheme),
+    accent(): string {
+      return this.palette.colors[0]!.css
+    }
   },
   actions: {
     setStep(s: 1 | 2 | 3) {
@@ -29,6 +33,9 @@ export const useWizardStore = defineStore('wizard', {
     },
     setHue(h: number) {
       this.baseHue = h
+    },
+    setScheme(s: HarmonyScheme) {
+      this.scheme = s
     },
     setMood(m: MoodKey) {
       this.mood = m

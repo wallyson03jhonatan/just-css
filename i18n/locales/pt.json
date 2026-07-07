@@ -116,6 +116,7 @@
     "s1preview": "Preview ao vivo",
     "s1locked": "cópia desativada aqui",
     "s1scale": "Escala gerada",
+    "s1palette": "Paleta de harmonia",
     "s1clickcopy": "clique em qualquer cor para copiar",
     "s1contrast": "Checagem de contraste (WCAG)",
     "s1tokens": "Design tokens",
@@ -147,5 +148,15 @@
     "home": "Voltar ao início",
     "dashboard": "Abrir dashboard",
     "requested": "solicitado"
+  },
+  "scheme": {
+    "analogous": "Análoga",
+    "triadic": "Tríade",
+    "split": "Split"
+  },
+  "role": {
+    "primary": "Primária",
+    "accent": "Destaque",
+    "accent-2": "Destaque 2"
   }
 }

@@ -4,7 +4,7 @@ const localePath = useLocalePath()
 
 const hue = ref(305)
 const scale = computed(() => buildScale(hue.value))
-const contrast = computed(() => mockContrast(hue.value))
+const contrast = computed(() => buildContrast(hue.value))
 const base = computed(() => `oklch(0.6 0.19 ${hue.value})`)
 </script>
 
