@@ -116,6 +116,7 @@
     "s1preview": "Live preview",
     "s1locked": "copy disabled here",
     "s1scale": "Generated scale",
+    "s1palette": "Harmony palette",
     "s1clickcopy": "click any swatch to copy",
     "s1contrast": "Contrast check (WCAG)",
     "s1tokens": "Design tokens",
@@ -147,5 +148,15 @@
     "home": "Back to home",
     "dashboard": "Open dashboard",
     "requested": "requested"
+  },
+  "scheme": {
+    "analogous": "Analogous",
+    "triadic": "Triadic",
+    "split": "Split"
+  },
+  "role": {
+    "primary": "Primary",
+    "accent": "Accent",
+    "accent-2": "Accent 2"
   }
 }

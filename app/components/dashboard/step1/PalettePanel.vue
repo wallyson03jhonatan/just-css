@@ -1,12 +1,25 @@
 <script setup lang="ts">
-import presets from '~/mock/presets.json'
+import presetsData from '~/mock/presets.json'
+import type { HarmonyScheme, Preset } from '~/utils/palette'
 const { t } = useI18n()
 const wizard = useWizardStore()
 
 const tab = ref<'base' | 'image' | 'preset'>('base')
 const scale = computed(() => buildScale(wizard.baseHue))
-const contrast = computed(() => mockContrast(wizard.baseHue))
-const base = computed(() => `oklch(0.6 0.19 ${wizard.baseHue})`)
+const contrast = computed(() => buildContrast(wizard.baseHue))
+const base = computed(() => wizard.accent)
+
+const schemes: { key: HarmonyScheme; labelKey: string }[] = [
+  { key: 'analogous', labelKey: 'scheme.analogous' },
+  { key: 'triadic', labelKey: 'scheme.triadic' },
+  { key: 'split-complementary', labelKey: 'scheme.split' }
+]
+
+// Presets are static — resolve each seed's 3-color palette once at module init.
+const presetList = (presetsData as Preset[]).map((p) => ({
+  ...p,
+  chips: buildPalette(p.hue, p.scheme).colors.map((c) => c.css)
+}))
 
 const tokens = computed(() =>
   ':root {\n' +
@@ -62,11 +75,11 @@ function copyChip(css: string) {
 
         <div v-else class="gen-body presets">
           <button
-            v-for="p in presets"
+            v-for="p in presetList"
             :key="p.name"
             class="preset"
-            :class="{ on: wizard.baseHue === p.hue }"
-            @click="wizard.setHue(p.hue)"
+            :class="{ on: wizard.baseHue === p.hue && wizard.scheme === p.scheme }"
+            @click="wizard.setHue(p.hue); wizard.setScheme(p.scheme)"
           >
             <span class="chips">
               <i v-for="(c, i) in p.chips" :key="i" :style="{ background: c }" />
@@ -88,6 +101,36 @@ function copyChip(css: string) {
       </div>
     </div>
 
+    <!-- harmony palette -->
+    <div class="card">
+      <div class="card-bar">
+        <h3>{{ t('dash.s1palette') }}</h3>
+        <div class="seg schemeseg">
+          <button
+            v-for="sc in schemes"
+            :key="sc.key"
+            :aria-pressed="wizard.scheme === sc.key"
+            @click="wizard.setScheme(sc.key)"
+          >
+            {{ t(sc.labelKey) }}
+          </button>
+        </div>
+      </div>
+      <div class="harmony">
+        <button
+          v-for="c in wizard.palette.colors"
+          :key="c.role"
+          class="hcolor"
+          :style="{ background: c.css }"
+          :title="c.css"
+          @click="copyChip(c.css)"
+        >
+          <span class="hrole mono">{{ t('role.' + c.role) }}</span>
+          <span v-if="copied && lastCopied === c.css" class="ok">{{ t('exp.copied') }}</span>
+        </button>
+      </div>
+    </div>
+
     <!-- scale -->
     <div class="card">
       <div class="card-bar">
@@ -104,7 +147,7 @@ function copyChip(css: string) {
           @click="copyChip(s.css)"
         >
           <span class="step mono" :class="{ light: s.l < 0.55 }">{{ s.step }}</span>
-          <span v-if="copied && lastCopied === s.css" class="ok">✓</span>
+          <span v-if="copied && lastCopied === s.css" class="ok">{{ t('exp.copied') }}</span>
         </button>
       </div>
     </div>
@@ -270,6 +313,41 @@ function copyChip(css: string) {
   background: var(--bg);
   border-radius: 12px;
   padding: 20px;
+}
+.schemeseg {
+  flex: 0 0 auto;
+}
+.harmony {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.hcolor {
+  position: relative;
+  height: 92px;
+  border-radius: 12px;
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  cursor: pointer;
+  display: flex;
+  align-items: flex-end;
+  padding: 10px;
+}
+.hrole {
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 1px 2px color-mix(in oklch, var(--ink) 60%, transparent);
+}
+.hcolor .ok {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: color-mix(in oklch, var(--ink) 55%, transparent);
+  color: #fff;
+  border-radius: 10px;
+  font-weight: 700;
 }
 .scale {
   display: grid;

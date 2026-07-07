@@ -1,7 +1,10 @@
 [
-  { "name": "Grape", "hue": 305, "chips": ["var(--purple)", "var(--pink)", "var(--blue)"] },
-  { "name": "Sunset", "hue": 52, "chips": ["var(--orange)", "var(--pink)", "var(--yellow)"] },
-  { "name": "Forest", "hue": 155, "chips": ["var(--green)", "var(--blue)", "var(--yellow)"] },
-  { "name": "Ocean", "hue": 250, "chips": ["var(--blue)", "var(--green)", "var(--purple)"] },
-  { "name": "Bubblegum", "hue": 350, "chips": ["var(--pink)", "var(--purple)", "var(--orange)"] }
+  { "name": "Grape", "hue": 305, "scheme": "analogous" },
+  { "name": "Sunset", "hue": 52, "scheme": "triadic" },
+  { "name": "Forest", "hue": 155, "scheme": "analogous" },
+  { "name": "Ocean", "hue": 250, "scheme": "split-complementary" },
+  { "name": "Bubblegum", "hue": 350, "scheme": "triadic" },
+  { "name": "Citrus", "hue": 110, "scheme": "analogous" },
+  { "name": "Cobalt", "hue": 265, "scheme": "triadic" },
+  { "name": "Rose", "hue": 10, "scheme": "split-complementary" }
 ]
