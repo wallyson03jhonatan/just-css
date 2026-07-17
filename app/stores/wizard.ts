@@ -1,7 +1,7 @@
 import { defineStore } from 'pinia'
 import type { HarmonyScheme } from '~/utils/palette'
 
-export type MoodKey = 'minimal' | 'neobrutal' | 'soft'
+import type { MoodKey } from '~/utils/moods'
 
 /**
  * Estado compartilhado do wizard de 3 etapas (dashboard).

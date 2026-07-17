@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import moods from '~/mock/moods.json'
-import type { MoodKey } from '~/stores/wizard'
+import type { MoodKey } from '~/utils/moods'
 const { t, locale } = useI18n()
 const wizard = useWizardStore()
 </script>
@@ -78,6 +78,8 @@ const wizard = useWizardStore()
   gap: 22px;
 }
 .mcard {
+  display: flex;
+  flex-direction: column;
   border: 2px solid var(--ink);
   border-radius: var(--radius);
   background: var(--surface);
@@ -93,21 +95,28 @@ const wizard = useWizardStore()
   height: 150px;
   display: grid;
   place-items: center;
-  background: var(--surface-2);
+  background: var(--m-scene-bg, var(--surface-2));
   border-bottom: 1px solid var(--line);
 }
+/* mini preview: consome os tokens --m-* de assets/css/moods.css
+   via o data-mood do card (fallback = visual neobrutal) */
 .mp-card {
   width: 140px;
   display: flex;
   flex-direction: column;
   gap: 9px;
   padding: 18px;
-  background: var(--surface);
+  background-color: var(--m-surface, var(--surface));
+  background-image: var(--m-surface-img, none);
+  border: var(--m-border, 2px solid var(--ink));
+  border-radius: var(--m-radius, 10px);
+  box-shadow: var(--m-shadow, 4px 4px 0 var(--ink));
+  backdrop-filter: var(--m-backdrop, none);
 }
 .mp-line {
   height: 9px;
   border-radius: 4px;
-  background: var(--line);
+  background: var(--m-line, var(--line));
 }
 .mp-line.w1 {
   width: 80%;
@@ -118,33 +127,21 @@ const wizard = useWizardStore()
 .mp-btn {
   height: 22px;
   width: 60px;
-  border-radius: 6px;
-  background: var(--accent);
-}
-/* mood-specific preview chrome */
-[data-mood='minimal'] .mp-card {
-  border: 1px solid var(--line);
-  border-radius: 12px;
-}
-[data-mood='neobrutal'] .mp-card {
-  border: 2.5px solid var(--ink);
-  border-radius: 10px;
-  box-shadow: 5px 5px 0 var(--ink);
-}
-[data-mood='neobrutal'] .mp-btn {
-  border: 2px solid var(--ink);
-}
-[data-mood='soft'] .mp-card {
-  border: none;
-  border-radius: 18px;
-  box-shadow: 8px 8px 18px color-mix(in oklch, var(--ink) 16%, transparent);
-}
-[data-mood='soft'] .mp-btn {
-  border-radius: 11px;
-  box-shadow: 3px 3px 9px color-mix(in oklch, var(--accent) 45%, transparent);
+  border-radius: var(--m-btn-radius, 6px);
+  border: var(--m-btn-border, 2px solid var(--ink));
+  background: var(--m-btn-bg, var(--accent));
+  box-shadow: var(--m-btn-shadow, none);
 }
 .minfo {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
   padding: 20px;
+}
+/* ancora o botão na base do card independente do tamanho do texto */
+.minfo .btn {
+  margin-top: auto;
+  align-self: flex-start;
 }
 .minfo h3 {
   font-size: 21px;

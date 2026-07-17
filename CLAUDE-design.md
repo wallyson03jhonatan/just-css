@@ -53,15 +53,20 @@ Used in [HeroSection.vue](app/components/landing/HeroSection.vue), [step1/Palett
 
 ## Moods (`data-mood`)
 
-Three moods restyle the same markup via a `data-mood="..."` attribute on a wrapper; per-mood rules target inner elements. Keys and identities (from [app/mock/moods.json](app/mock/moods.json)):
+Six moods restyle the same markup via a `data-mood="..."` attribute on a wrapper. **Single source of truth: [moods.css](app/assets/css/moods.css)** — each `[data-mood='<key>']` block defines the full `--m-*` token contract (surface, border, radius, shadow, backdrop, font, ink, glow, link, scene-bg, btn-\*, input-\*, badge-\*). Preview components consume `var(--m-*, <neobrutal fallback>)` in their own scoped CSS; **no per-mood CSS lives outside moods.css**. Keys come from `MOOD_KEYS` in [app/utils/moods.ts](app/utils/moods.ts), kept in sync with [app/mock/moods.json](app/mock/moods.json) by a unit test.
 
 | Mood | Identity | Card treatment |
 |---|---|---|
-| `minimal` | whitespace, thin lines, calm | `1px solid var(--line)`, ~14px radius, **no shadow** |
-| `neobrutal` | thick borders, offset shadow, solid color | `2–2.5px solid var(--ink)`, offset `Npx Npx 0 var(--ink)` |
-| `soft` | gradients, inner shadow, pastels | **borderless**, large radius (~22px), neumorphic dual shadow + `inset` shadows via `color-mix(in oklch, …)` |
+| `minimal` | whitespace, thin lines, calm | `1px solid var(--line)`, 14px radius, **no shadow** |
+| `neobrutal` | thick borders, offset shadow, solid color | `2px solid var(--ink)`, offset `Npx Npx 0 var(--ink)` (also the `var()` fallback everywhere) |
+| `soft` | gradients, inner shadow, pastels | **borderless**, 22px radius, neumorphic dual shadow + `inset` input shadows via `color-mix(in oklch, …)` |
+| `glass` | blur, transparency, depth | translucent surface + `backdrop-filter: blur(16px)`, 1px white-alpha border, gradient scene behind (`--m-scene-bg`); `@supports not (backdrop-filter…)` falls back to near-opaque surface |
+| `terminal` | monospace, scanlines, phosphor green | self-dark (same in both themes): `--mono` font, phosphor green ~11:1 on near-black (AAA), static scanlines via `repeating-linear-gradient` background, glow `text-shadow` — no flicker animation |
+| `natural` | subtle borders, small radius, muted tones | shadcn-like: `1px` subtle border, 8px radius, small layered shadow |
 
-Reference implementations: [MoodSystem.vue](app/components/landing/MoodSystem.vue) (landing demo) and [step2/MoodPanel.vue](app/components/dashboard/step2/MoodPanel.vue). In the dashboard, [step3/ComponentsPanel.vue](app/components/dashboard/step3/ComponentsPanel.vue) re-themes rendered demos through `[data-mood='…'] .c-body :deep(.r-card / .r-btn)` overrides (the demos default to neobrutal inside `SharedComponentRender`).
+Dark theme: `soft`, `glass`, `natural` re-declare shadow/alpha tokens under `html[data-theme='dark'] [data-mood='…']`; `terminal` is self-contained; `minimal`/`neobrutal` use theme-aware semantic vars.
+
+Consumers: [MoodSystem.vue](app/components/landing/MoodSystem.vue) (landing demo, `.pv-*`), [step2/MoodPanel.vue](app/components/dashboard/step2/MoodPanel.vue) (mini skeleton `.mp-*`), [SharedComponentRender](app/components/shared/ComponentRender.vue) (`.r-*`, themed by the `data-mood` on the [step3/ComponentsPanel.vue](app/components/dashboard/step3/ComponentsPanel.vue) section).
 
 ## Buttons & controls (`base.css`)
 

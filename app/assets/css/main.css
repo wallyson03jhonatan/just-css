@@ -1,3 +1,4 @@
 /* ponto de entrada de CSS global — importado em nuxt.config.ts */
 @import './tokens.css';
 @import './base.css';
+@import './moods.css';

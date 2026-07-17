@@ -16,5 +16,23 @@
     "i18n": "soft",
     "tags": ["gradients", "inner shadow", "pastels"],
     "tagsPt": ["gradientes", "sombra interna", "pastéis"]
+  },
+  {
+    "key": "glass",
+    "i18n": "glass",
+    "tags": ["blur", "transparency", "depth"],
+    "tagsPt": ["desfoque", "transparência", "profundidade"]
+  },
+  {
+    "key": "terminal",
+    "i18n": "terminal",
+    "tags": ["monospace", "scanlines", "phosphor green"],
+    "tagsPt": ["monoespaçada", "scanlines", "verde fósforo"]
+  },
+  {
+    "key": "natural",
+    "i18n": "natural",
+    "tags": ["subtle borders", "small radius", "muted tones"],
+    "tagsPt": ["bordas sutis", "raio pequeno", "tons neutros"]
   }
 ]

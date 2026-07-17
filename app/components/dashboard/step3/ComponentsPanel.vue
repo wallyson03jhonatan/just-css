@@ -132,7 +132,7 @@ const base = computed(() => `oklch(0.6 0.19 ${wizard.baseHue})`)
 }
 .c-body {
   padding: 22px;
-  background: var(--bg);
+  background: var(--m-scene-bg, var(--bg));
 }
 .c-foot {
   display: flex;
@@ -163,27 +163,8 @@ const base = computed(() => `oklch(0.6 0.19 ${wizard.baseHue})`)
   color: #fff;
 }
 
-/* mood theming applies to ComponentRender's neobrutal default;
-   override per mood for the rendered demos */
-[data-mood='minimal'] .c-body :deep(.r-card) {
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  box-shadow: none;
-}
-[data-mood='minimal'] .c-body :deep(.r-btn) {
-  border: 1px solid var(--line);
-  box-shadow: none;
-}
-[data-mood='soft'] .c-body :deep(.r-card) {
-  border: none;
-  border-radius: 18px;
-  box-shadow: 8px 8px 18px color-mix(in oklch, var(--ink) 16%, transparent);
-}
-[data-mood='soft'] .c-body :deep(.r-btn) {
-  border: none;
-  border-radius: 12px;
-  box-shadow: 4px 4px 10px color-mix(in oklch, var(--accent) 45%, transparent);
-}
+/* mood theming: os demos consomem os tokens --m-* definidos em
+   assets/css/moods.css via o atributo data-mood na section */
 @media (max-width: 920px) {
   .cgrid {
     grid-template-columns: 1fr 1fr;

@@ -53,9 +53,11 @@ Nuxt 4 with `srcDir` = `app/`. Rely on auto-imports — do **not** add manual im
 
 **i18n:** `@nuxtjs/i18n`, `strategy: 'prefix_except_default'` (PT unprefixed, EN under `/en`). Message files in `i18n/locales/{pt,en}.json`. Use `$t()` / `useI18n()` only — the `v-t` directive was removed in i18n v10, so there is no `bundle.optimizeTranslationDirective` option. Locale-aware links via `useLocalePath` / `useSwitchLocalePath`.
 
-**Theming / CSS:** all styling is hand-written CSS (the product's premise is zero JS). Global entry `app/assets/css/main.css` imports `tokens.css` (design tokens) + `base.css`. Colors are OKLCH custom properties in `:root`; **dark mode** overrides them under `html[data-theme='dark']`. Dark mode is driven by `useTheme` (`useColorMode`, attribute `data-theme`, storage key `jc-theme`).
+**Theming / CSS:** all styling is hand-written CSS (the product's premise is zero JS). Global entry `app/assets/css/main.css` imports `tokens.css` (design tokens) + `base.css` + `moods.css`. Colors are OKLCH custom properties in `:root`; **dark mode** overrides them under `html[data-theme='dark']`. Dark mode is driven by `useTheme` (`useColorMode`, attribute `data-theme`, storage key `jc-theme`).
 
-**Neobrutal aesthetic convention:** 2px `var(--ink)` borders + offset hard shadow `Npx Npx 0 var(--ink)`. Component demos in the dashboard are re-themed per mood via `[data-mood='...'] :deep(...)` overrides in `step3/ComponentsPanel.vue`.
+**Neobrutal aesthetic convention:** 2px `var(--ink)` borders + offset hard shadow `Npx Npx 0 var(--ink)`.
+
+**Mood system:** 6 moods (`MOOD_KEYS` in `app/utils/moods.ts`, synced with `app/mock/moods.json` by a unit test). Each `[data-mood='<key>']` block in `app/assets/css/moods.css` (single source of truth) defines the full `--m-*` token contract; previews (landing `MoodSystem`, dashboard step 2 `MoodPanel`, step 3 demos via `SharedComponentRender`) consume `var(--m-*, <neobrutal fallback>)` in their own scoped CSS. Never add per-mood CSS inside components — extend `moods.css`. Details in [CLAUDE-design.md](CLAUDE-design.md).
 
 ## Mock vs. real (important)
 

@@ -45,7 +45,16 @@
     "neobrutalName": "Neobrutal",
     "neobrutalText": "Thick borders, hard offset shadows, unapologetic solid color. Loud, fun, and impossible to ignore.",
     "softName": "Soft UI",
-    "softText": "Gentle gradients, soft inner shadows and pastel tones. Calm, tactile, and easy on the eyes."
+    "softText": "Gentle gradients, soft inner shadows and pastel tones. Calm, tactile, and easy on the eyes.",
+    "glass": "Liquid Glass",
+    "glassName": "Liquid Glass",
+    "glassText": "Frosted transparency, blurred layers and soft depth. Airy, luminous, and quietly futuristic.",
+    "terminal": "Retro Terminal",
+    "terminalName": "Retro Terminal",
+    "terminalText": "Monospace type, phosphor green on black and CRT scanlines. Straight out of 1982 — on purpose.",
+    "natural": "Natural",
+    "naturalName": "Natural",
+    "naturalText": "Subtle borders, small radii and quiet shadows. The dependable default that never gets in the way."
   },
   "pv": {
     "title": "Welcome back",
