@@ -10,8 +10,14 @@ const { t } = useI18n();
       <p>
         <b>{{ t("pv.title") }}</b>
       </p>
-      <input type="email" :placeholder="t('pv.email')" />
-      <input type="password" :placeholder="t('pv.pass')" />
+      <label class="r-field">
+        {{ t("pv.email") }}
+        <input type="email" autocomplete="email" />
+      </label>
+      <label class="r-field">
+        {{ t("pv.pass") }}
+        <input type="password" autocomplete="current-password" />
+      </label>
       <button class="r-btn" type="submit">{{ t("pv.btn") }}</button>
     </form>
 
@@ -22,9 +28,18 @@ const { t } = useI18n();
           {{ t("g.signup") }}
         </b>
       </p>
-      <input type="text" :placeholder="t('g.name')" />
-      <input type="email" :placeholder="t('pv.email')" />
-      <input type="password" :placeholder="t('pv.pass')" />
+      <label class="r-field">
+        {{ t("g.name") }}
+        <input type="text" autocomplete="name" />
+      </label>
+      <label class="r-field">
+        {{ t("pv.email") }}
+        <input type="email" autocomplete="email" />
+      </label>
+      <label class="r-field">
+        {{ t("pv.pass") }}
+        <input type="password" autocomplete="new-password" />
+      </label>
       <button class="r-btn" type="submit">{{ t("g.create") }}</button>
     </form>
 
@@ -73,6 +88,9 @@ const { t } = useI18n();
   place-items: center;
   min-height: 190px;
   width: 100%;
+  font-family: var(--m-font, var(--body));
+  color: var(--m-ink, var(--ink));
+  text-shadow: var(--m-glow, none);
 }
 .r-card {
   width: 100%;
@@ -81,37 +99,50 @@ const { t } = useI18n();
   flex-direction: column;
   gap: 10px;
   padding: 18px;
-  background: var(--surface);
-  border: 2px solid var(--ink);
-  border-radius: 14px;
-  box-shadow: 4px 4px 0 var(--ink);
+  background-color: var(--m-surface, var(--surface));
+  background-image: var(--m-surface-img, none);
+  border: var(--m-border, 2px solid var(--ink));
+  border-radius: var(--m-radius, 14px);
+  box-shadow: var(--m-shadow, 4px 4px 0 var(--ink));
+  backdrop-filter: var(--m-backdrop, none);
 }
 .r-card h5 {
   font-family: var(--display);
   font-size: 18px;
 }
+.r-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+}
 .r-card input {
   padding: 9px 11px;
   font-size: 14px;
-  border: 1.5px solid var(--line);
-  border-radius: 8px;
-  background: var(--bg);
-  color: var(--ink);
+  font-family: inherit;
+  border: var(--m-input-border, 1.5px solid var(--line));
+  border-radius: var(--m-input-radius, 8px);
+  background: var(--m-input-bg, var(--bg));
+  box-shadow: var(--m-input-shadow, none);
+  color: inherit;
 }
 .r-btn {
   padding: 10px 14px;
   font-weight: 700;
   font-size: 14px;
-  border: 2px solid var(--ink);
-  border-radius: 9px;
-  background: var(--accent);
-  color: #fff;
+  font-family: inherit;
+  border: var(--m-btn-border, 2px solid var(--ink));
+  border-radius: var(--m-btn-radius, 9px);
+  background: var(--m-btn-bg, var(--accent));
+  color: var(--m-btn-ink, #fff);
   cursor: pointer;
-  box-shadow: 3px 3px 0 var(--ink);
+  box-shadow: var(--m-btn-shadow, 3px 3px 0 var(--ink));
 }
 .r-btn.ghost {
-  background: var(--surface);
-  color: var(--ink);
+  background: var(--m-surface, var(--surface));
+  color: var(--m-ink, var(--ink));
 }
 .otp {
   display: flex;
@@ -144,7 +175,7 @@ const { t } = useI18n();
 .slides span {
   flex: 1;
   border-radius: 12px;
-  border: 2px solid var(--ink);
+  border: var(--m-border, 2px solid var(--ink));
 }
 .slides span:first-child {
   flex: 2;
@@ -159,7 +190,7 @@ const { t } = useI18n();
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--line);
+  background: var(--m-line, var(--line));
 }
 .dots i.on {
   background: var(--accent);
@@ -177,20 +208,21 @@ const { t } = useI18n();
   font-size: 12px;
   font-weight: 700;
   padding: 5px 12px;
-  border-radius: 999px;
-  border: 2px solid var(--ink);
-  color: #fff;
+  border-radius: var(--m-badge-radius, 999px);
+  border: var(--m-badge-border, 2px solid var(--ink));
+  box-shadow: var(--m-badge-shadow, none);
+  color: var(--m-badge-ink, #fff);
 }
 .b1 {
-  background: var(--green);
+  background: var(--m-badge-bg, var(--green));
 }
 .b2 {
-  background: var(--blue);
+  background: var(--m-badge-bg, var(--blue));
 }
 .b3 {
-  background: var(--purple);
+  background: var(--m-badge-bg, var(--purple));
 }
 .b4 {
-  background: var(--orange);
+  background: var(--m-badge-bg, var(--orange));
 }
 </style>

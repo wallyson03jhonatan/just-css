@@ -35,7 +35,7 @@
   },
   "mood": {
     "kicker": "Sistema de estilos",
-    "title": "Não só claro ou escuro — um clima inteiro",
+    "title": "Mais que claro ou escuro — um estilo completo",
     "sub": "Escolha um estilo e cada componente se re-estiliza. Mesmos tokens, sensação totalmente diferente.",
     "minimal": "Minimal",
     "neobrutal": "Neobrutal",
@@ -45,7 +45,16 @@
     "neobrutalName": "Neobrutal",
     "neobrutalText": "Bordas grossas, sombras deslocadas e cor sólida sem pedir licença. Barulhento, divertido e impossível de ignorar.",
     "softName": "Soft UI",
-    "softText": "Gradientes suaves, sombras internas e tons pastéis. Calmo, tátil e agradável aos olhos."
+    "softText": "Gradientes suaves, sombras internas e tons pastéis. Calmo, tátil e agradável aos olhos.",
+    "glass": "Liquid Glass",
+    "glassName": "Liquid Glass",
+    "glassText": "Transparência fosca, camadas desfocadas e profundidade suave. Leve, luminoso e discretamente futurista.",
+    "terminal": "Retro Terminal",
+    "terminalName": "Retro Terminal",
+    "terminalText": "Fonte monoespaçada, verde fósforo sobre preto e scanlines de CRT. Direto de 1982 — de propósito.",
+    "natural": "Natural",
+    "naturalName": "Natural",
+    "naturalText": "Bordas sutis, raios pequenos e sombras discretas. O padrão confiável que nunca atrapalha."
   },
   "pv": {
     "title": "Bem-vindo de volta",
