@@ -1,0 +1,10 @@
+{
+  // Testes unit rodam em ambiente node (vitest project `unit`) — precisam dos
+  // tipos de node (node:fs, process, etc.). Estende o config node gerado pelo
+  // Nuxt e apenas religa `types`, já que os tsconfigs do Nuxt usam `types: []`.
+  "extends": "../../.nuxt/tsconfig.node.json",
+  "compilerOptions": {
+    "types": ["node"]
+  },
+  "include": ["./**/*"]
+}

@@ -1,0 +1,9 @@
+{
+  // Testes e2e rodam em ambiente node (vitest project `e2e`, boota o server
+  // real via @nuxt/test-utils/e2e) — mesmos tipos de node que os unit.
+  "extends": "../../.nuxt/tsconfig.node.json",
+  "compilerOptions": {
+    "types": ["node"]
+  },
+  "include": ["./**/*"]
+}
