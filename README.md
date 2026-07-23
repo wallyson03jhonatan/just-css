@@ -16,7 +16,7 @@ Pick a base color and Just CSS generates a full OKLCH palette (50–950), semant
 
 ## Status
 
-**Sprint 0** — setup + static visual done: pure CSS, mock data, i18n, dark mode.
+setup + static visual done: pure CSS, mock data, i18n, dark mode.
 
 The palette/contrast logic is intentionally faked for now: `app/utils/palette.ts` (`buildScale`, `mockContrast`) uses fixed lookup tables, and `app/mock/*.json` feeds the static UI. **Sprint 1** replaces these with a real perceptual OKLCH algorithm and real WCAG/APCA contrast.
 

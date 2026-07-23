@@ -11,7 +11,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - **Landing** (`/`, layout `default`) — immersive marketing page, 6 sections.
 - **Dashboard** (`/dashboard`, layout `dashboard`) — 3-step wizard: (1) Palette OKLCH 50–950, (2) Mood system, (3) Component library.
 
-Current state: **Sprint 0** — setup + static visual with pure CSS, mock data, i18n, dark mode. Palette/contrast logic is intentionally faked; see "Mock vs. real" below.
+Current state: setup + static visual with pure CSS, mock data, i18n, dark mode. Palette/contrast logic is intentionally faked; see "Mock vs. real" below.
 
 ## Commands
 

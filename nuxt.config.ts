@@ -24,7 +24,6 @@ export default defineNuxtConfig({
   },
 
   // OG image rendering precisa de um renderer nativo (@takumi-rs/core).
-  // Fora do escopo do Sprint 0 — reativar quando definirmos o template de OG.
   ogImage: { enabled: false },
 
   i18n: {

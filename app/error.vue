@@ -1,32 +1,32 @@
 <script setup lang="ts">
-import type { NuxtError } from '#app'
+import type { NuxtError } from "#app";
 
-const props = defineProps<{ error: NuxtError }>()
+const props = defineProps<{ error: NuxtError }>();
 
-const { t } = useI18n()
-const localePath = useLocalePath()
+const { t } = useI18n();
+const localePath = useLocalePath();
 
 // keep the saved theme (data-theme) applied on the error page too
-useTheme()
+useTheme();
 
-const is404 = computed(() => props.error?.status === 404)
+const is404 = computed(() => props.error?.status === 404);
 // On the error page useRequestURL() resolves to Nuxt's internal /__nuxt_error
 // render URL, so read the attempted path from the error payload instead.
 const requestedPath = computed(() => {
-  const data = props.error?.data as { path?: string } | undefined
-  return data?.path || props.error?.statusText?.replace(/^Page not found:\s*/, '') || '/'
-})
+  const data = props.error?.data as { path?: string } | undefined;
+  return data?.path || props.error?.statusText?.replace(/^Page not found:\s*/, "") || "/";
+});
 
 useSeoMeta({
-  title: () => `${t(is404.value ? 'nf.title' : 'nf.titleGeneric')} · Just CSS`
-})
-useHead({ meta: [{ name: 'robots', content: 'noindex' }] })
+  title: () => `${t(is404.value ? "nf.title" : "nf.titleGeneric")} · Just CSS`,
+});
+useHead({ meta: [{ name: "robots", content: "noindex" }] });
 
 function goHome() {
-  clearError({ redirect: localePath('/') })
+  clearError({ redirect: localePath("/") });
 }
 function goDashboard() {
-  clearError({ redirect: localePath('/dashboard') })
+  clearError({ redirect: localePath("/dashboard") });
 }
 </script>
 
@@ -50,21 +50,19 @@ function goDashboard() {
         <span v-else class="num a">{{ error.status }}</span>
       </div>
 
-      <span class="eyebrow">{{ t(is404 ? 'nf.eyebrow' : 'nf.eyebrowGeneric') }}</span>
-      <h1>{{ t(is404 ? 'nf.title' : 'nf.titleGeneric') }}</h1>
-      <p>{{ t(is404 ? 'nf.text' : 'nf.textGeneric') }}</p>
+      <span class="eyebrow">{{ t(is404 ? "nf.eyebrow" : "nf.eyebrowGeneric") }}</span>
+      <h1>{{ t(is404 ? "nf.title" : "nf.titleGeneric") }}</h1>
+      <p>{{ t(is404 ? "nf.text" : "nf.textGeneric") }}</p>
 
       <div class="cta">
-        <button class="btn" type="button" @click="goHome">
-          <Icon name="carbon:arrow-left" /> {{ t('nf.home') }}
-        </button>
+        <button class="btn" type="button" @click="goHome"><Icon name="carbon:arrow-left" /> {{ t("nf.home") }}</button>
         <button class="btn ghost" type="button" @click="goDashboard">
-          {{ t('nf.dashboard') }}
+          {{ t("nf.dashboard") }}
         </button>
       </div>
 
       <div v-if="is404" class="path">
-        {{ t('nf.requested') }} <code>{{ requestedPath }}</code>
+        {{ t("nf.requested") }} <code>{{ requestedPath }}</code>
       </div>
     </div>
   </div>
