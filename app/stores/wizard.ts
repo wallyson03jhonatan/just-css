@@ -4,8 +4,8 @@ import type { HarmonyScheme } from '~/utils/palette'
 import type { MoodKey } from '~/utils/moods'
 
 /**
- * Estado compartilhado do wizard de 3 etapas (dashboard).
- * baseHue + scheme alimentam a geração OKLCH (escala, paleta e contraste).
+ * Shared state of the 3-step wizard (dashboard).
+ * baseHue + scheme feed the OKLCH generation (scale, palette and contrast).
  */
 export const useWizardStore = defineStore('wizard', {
   state: () => ({

@@ -1,4 +1,4 @@
-# CLAUDE-design.md
+# CLAUDE-DESIGN.md
 
 Visual design-system reference for Just CSS. Read this before touching styles so new UI stays consistent. Source of truth is the CSS itself — [app/assets/css/tokens.css](app/assets/css/tokens.css) and [app/assets/css/base.css](app/assets/css/base.css); this doc summarizes it.
 

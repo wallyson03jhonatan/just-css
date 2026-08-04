@@ -1,12 +1,12 @@
 /* ============================================================
-   Just CSS — mood tokens (fonte única dos 6 moods)
+   Just CSS — mood tokens (single source for the 6 moods)
 
-   Cada [data-mood='<key>'] define o contrato COMPLETO de tokens
-   --m-*. Os previews (shared/ComponentRender, step2/MoodPanel,
-   landing/MoodSystem) consomem var(--m-*, <fallback neobrutal>)
-   no próprio CSS scoped — nenhum bloco por-mood vive fora daqui.
+   Each [data-mood='<key>'] defines the COMPLETE --m-* token
+   contract. The previews (shared/ComponentRender, step2/MoodPanel,
+   landing/MoodSystem) consume var(--m-*, <neobrutal fallback>)
+   in their own scoped CSS — no per-mood block lives outside here.
 
-   Contrato:
+   Contract:
      --m-font --m-font-display --m-ink --m-ink-soft --m-line --m-glow --m-link
      --m-surface --m-surface-img --m-border --m-radius
      --m-shadow --m-backdrop --m-scene-bg
@@ -14,11 +14,12 @@
      --m-input-bg --m-input-border --m-input-radius --m-input-shadow
      --m-badge-bg --m-badge-ink --m-badge-border --m-badge-radius --m-badge-shadow
 
-   `initial` desliga o token: var(--m-x, fallback) usa o fallback
-   do componente (útil p/ --m-scene-bg, que só glass/terminal usam).
+   `initial` switches a token off: var(--m-x, fallback) then uses
+   the component's fallback (handy for --m-scene-bg, which only
+   glass/terminal use).
    ============================================================ */
 
-/* ---- Minimal — espaço, linhas finas, sem ornamento ---- */
+/* ---- Minimal — space, thin lines, no ornament ---- */
 [data-mood='minimal'] {
   --m-font: var(--body);
   --m-font-display: var(--display);
@@ -50,7 +51,7 @@
   --m-badge-shadow: none;
 }
 
-/* ---- Neobrutal — borda grossa, sombra offset, cor sólida ---- */
+/* ---- Neobrutal — thick border, offset shadow, solid color ---- */
 [data-mood='neobrutal'] {
   --m-font: var(--body);
   --m-font-display: var(--display);
@@ -82,7 +83,7 @@
   --m-badge-shadow: none;
 }
 
-/* ---- Soft UI — gradiente suave, sombra interna, pastéis ---- */
+/* ---- Soft UI — gentle gradient, inner shadow, pastels ---- */
 [data-mood='soft'] {
   --m-font: var(--body);
   --m-font-display: var(--display);
@@ -126,7 +127,7 @@ html[data-theme='dark'] [data-mood='soft'] {
   --m-input-shadow: inset 3px 3px 7px oklch(0 0 0 / 0.4);
 }
 
-/* ---- Liquid Glass — blur, transparência, profundidade ---- */
+/* ---- Liquid Glass — blur, transparency, depth ---- */
 [data-mood='glass'] {
   --m-font: var(--body);
   --m-font-display: var(--display);
@@ -143,8 +144,8 @@ html[data-theme='dark'] [data-mood='soft'] {
     0 8px 32px oklch(0.2 0.03 285 / 0.2),
     inset 0 1px 0 oklch(1 0 0 / 0.5);
   --m-backdrop: blur(20px) saturate(1.6);
-  /* cena com estrutura nítida (blobs duros + listras) — o frost só é
-     perceptível quando há detalhe atrás do vidro para derreter */
+  /* scene with crisp structure (hard blobs + stripes) — the frost only reads
+     when there is detail behind the glass for it to melt */
   --m-scene-bg:
     repeating-linear-gradient(45deg, oklch(1 0 0 / 0.18) 0 6px, transparent 6px 14px),
     radial-gradient(55% 45% at 18% 12%, color-mix(in oklch, var(--accent) 65%, transparent) 0 42%, transparent 46%),
@@ -166,7 +167,7 @@ html[data-theme='dark'] [data-mood='soft'] {
   --m-badge-radius: 999px;
   --m-badge-shadow: 0 2px 8px oklch(0.2 0.03 285 / 0.15);
 }
-/* sem backdrop-filter: superfície quase opaca p/ manter o texto legível */
+/* no backdrop-filter: near-opaque surface, to keep the text readable */
 @supports not (backdrop-filter: blur(1px)) {
   [data-mood='glass'] {
     --m-surface: color-mix(in oklch, var(--surface) 94%, var(--accent));
@@ -190,10 +191,10 @@ html[data-theme='dark'] [data-mood='glass'] {
   --m-input-border: 1px solid oklch(1 0 0 / 0.18);
 }
 
-/* ---- Retro Terminal — monospace, scanlines, verde fósforo ----
-   Autocontido (sempre escuro): idêntico nos temas light e dark.
-   Contraste: fósforo ~11:1 sobre a superfície (AAA); dim ≥ 4.5:1 (AA).
-   Scanlines estáticas em background-image — sem animação de flicker. */
+/* ---- Retro Terminal — monospace, scanlines, phosphor green ----
+   Self-contained (always dark): identical in the light and dark themes.
+   Contrast: phosphor ~11:1 over the surface (AAA); dim ≥ 4.5:1 (AA).
+   Static scanlines in background-image — no flicker animation. */
 [data-mood='terminal'] {
   --m-phos: oklch(0.87 0.21 145);
   --m-phos-dim: oklch(0.72 0.15 145);
@@ -233,7 +234,7 @@ html[data-theme='dark'] [data-mood='glass'] {
   --m-badge-shadow: 0 0 8px color-mix(in oklch, var(--m-phos) 30%, transparent);
 }
 
-/* ---- Natural — padrão sóbrio (shadcn-like) ---- */
+/* ---- Natural — restrained default (shadcn-like) ---- */
 [data-mood='natural'] {
   --m-font: var(--body);
   --m-font-display: var(--display);

@@ -163,8 +163,8 @@ const base = computed(() => `oklch(0.6 0.19 ${wizard.baseHue})`)
   color: #fff;
 }
 
-/* mood theming: os demos consomem os tokens --m-* definidos em
-   assets/css/moods.css via o atributo data-mood na section */
+/* mood theming: the demos consume the --m-* tokens defined in
+   assets/css/moods.css via the data-mood attribute on the section */
 @media (max-width: 920px) {
   .cgrid {
     grid-template-columns: 1fr 1fr;

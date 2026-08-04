@@ -58,9 +58,13 @@ const SCHEME_OFFSETS: Record<HarmonyScheme, [number, number, number]> = {
   'split-complementary': [0, 150, 210]
 }
 
-const ROLES = ['primary', 'accent', 'accent-2']
+// The project's role vocabulary — image extraction consumes this same array,
+// otherwise the two lists drift apart silently.
+export const ROLES = ['primary', 'accent', 'accent-2']
 
-const normHue = (h: number): number => ((h % 360) + 360) % 360
+export const normHue = (h: number): number => ((h % 360) + 360) % 360
+// Private on purpose: `app/utils/` is auto-imported, and a global
+// `round()`/`floor()` in every component's namespace is a footgun.
 const round = (n: number, d: number): number => Math.round(n * 10 ** d) / 10 ** d
 // Floor (not round) chroma so a rounded value can never re-exceed the gamut ceiling.
 const floor = (n: number, d: number): number => Math.floor(n * 10 ** d) / 10 ** d
@@ -71,7 +75,10 @@ function gamutChroma(l: number, c: number, h: number): number {
   return floor(clamped.c ?? 0, 3)
 }
 
-function oklchCss(l: number, c: number, h: number): string {
+// String format shared across the whole app (chips, swatches, `:root` tokens).
+// Note that `c` is NOT rounded here — it arrives pre-floored from `gamutChroma`,
+// so outside callers must round it themselves first.
+export function oklchCss(l: number, c: number, h: number): string {
   return `oklch(${round(l, 3)} ${c} ${round(h, 1)})`
 }
 

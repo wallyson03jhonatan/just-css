@@ -1,6 +1,6 @@
 /**
- * Chaves canônicas dos moods. Fonte única para o type, o mock
- * (app/mock/moods.json) e os blocos [data-mood] em assets/css/moods.css.
+ * Canonical mood keys. Single source for the type, the mock
+ * (app/mock/moods.json) and the [data-mood] blocks in assets/css/moods.css.
  */
 export const MOOD_KEYS = ['minimal', 'neobrutal', 'soft', 'glass', 'terminal', 'natural'] as const
 

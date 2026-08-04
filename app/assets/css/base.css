@@ -1,5 +1,5 @@
 /* ============================================================
-   Just CSS — reset + base + tipografia
+   Just CSS — reset + base + typography
    ============================================================ */
 * {
   margin: 0;
@@ -51,7 +51,7 @@ button {
   padding: 0 24px;
 }
 
-/* ---------- botões compartilhados ---------- */
+/* ---------- shared buttons ---------- */
 .btn {
   display: inline-flex;
   align-items: center;

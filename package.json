@@ -8,12 +8,10 @@
     "generate": "nuxt generate",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
-    "test": "vitest",
-    "test:watch": "vitest --watch",
-    "test:coverage": "vitest --coverage",
-    "test:unit": "vitest --project unit",
-    "test:nuxt": "vitest --project nuxt",
-    "test:e2e": "vitest --project e2e"
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:unit": "vitest run --project unit",
+    "test:integration": "vitest run --project integration"
   },
   "dependencies": {
     "@nuxt/fonts": "^0.14.0",
@@ -34,7 +32,6 @@
   "devDependencies": {
     "@types/culori": "^4.0.1",
     "@types/node": "^26.1.1",
-    "@vitest/coverage-v8": "^4.1.9",
     "@vue/test-utils": "^2.4.11",
     "happy-dom": "^20.10.6",
     "vitest": "^4.1.9"

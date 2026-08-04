@@ -28,6 +28,32 @@ const tokens = computed(() =>
   `\n  --accent-2: ${wizard.accent2};\n}`
 )
 
+const dropRef = ref<HTMLElement | null>(null)
+const { file, previewUrl, swatches, busy, error, accept, clear } = useImagePalette()
+
+async function onFile(f?: File | null) {
+  const hue = await accept(f)
+  if (hue !== null) wizard.setHue(hue)
+}
+const { isOverDropZone } = useDropZone(dropRef, {
+  // No `dataTypes`: useDropZone rejects BEFORE onDrop, so a filtered drop would
+  // be a silent no-op. We want a visible error — the MIME is validated in the
+  // composable.
+  onDrop: (files) => onFile(files?.[0])
+})
+
+function onPick(e: Event) {
+  onFile((e.target as HTMLInputElement).files?.[0])
+}
+function onClear(e: Event) {
+  clear()
+  // Without this, re-picking the SAME file fires no `change`.
+  const input = (e.currentTarget as HTMLElement)
+    .closest('.imgtab')
+    ?.querySelector<HTMLInputElement>('.img-file')
+  if (input) input.value = ''
+}
+
 const { copy, copied } = useClipboard()
 // Track WHICH region was copied (unique key), not the css value — two regions
 // can share the same color string (harmony primary == scale 500).
@@ -70,10 +96,56 @@ function copyValue(value: string, key: string) {
           <code class="mono hueval">hue {{ wizard.baseHue }}°</code>
         </div>
 
-        <div v-else-if="tab === 'image'" class="gen-body drop">
-          <Icon name="carbon:image" />
-          <p>{{ t('dash.s1drop') }}</p>
-          <span class="muted">{{ t('dash.s1drophint') }}</span>
+        <!-- The tab root is the drop target itself (bigger target), and keeps
+             `.drop` only while empty. -->
+        <div
+          v-else-if="tab === 'image'"
+          ref="dropRef"
+          class="gen-body imgtab"
+          :class="{ drop: !file, over: isOverDropZone }"
+        >
+          <template v-if="!file">
+            <Icon name="carbon:image" />
+            <p>{{ t('dash.s1drop') }}</p>
+            <span class="muted">{{ t('dash.s1drophint') }}</span>
+            <label class="img-pick btn sm ghost">
+              {{ t('dash.s1imgpick') }}
+              <input class="img-file" type="file" accept="image/*" @change="onPick">
+            </label>
+            <p v-if="busy" class="img-busy mono">{{ t('dash.s1imgbusy') }}</p>
+            <p v-else-if="error" class="img-error" :data-err="error" role="alert">
+              {{ t('dash.s1imgerr' + error) }}
+            </p>
+          </template>
+
+          <template v-else>
+            <div class="img-head">
+              <img v-if="previewUrl" class="img-thumb" :src="previewUrl" :alt="t('dash.s1imgalt')">
+              <div class="img-info">
+                <span class="mono">{{ t('dash.s1imgcolors') }}</span>
+                <span class="muted">{{ t('dash.s1imgapply') }}</span>
+                <button class="img-clear btn sm ghost" type="button" @click="onClear">
+                  <Icon name="carbon:reset" /> {{ t('dash.s1imgclear') }}
+                </button>
+              </div>
+            </div>
+            <div class="img-swatches">
+              <button
+                v-for="s in swatches"
+                :key="s.role"
+                class="img-swatch"
+                type="button"
+                :class="{ on: wizard.baseHue === s.h }"
+                :style="{ background: s.css }"
+                :title="s.css"
+                :data-role="s.role"
+                :aria-label="s.css"
+                @click="wizard.setHue(s.h)"
+              >
+                <span class="hrole mono">{{ t('role.' + s.role) }}</span>
+              </button>
+            </div>
+          </template>
         </div>
 
         <div v-else class="gen-body presets">
@@ -272,6 +344,98 @@ function copyValue(value: string, key: string) {
 .drop p {
   font-size: 15px;
   color: var(--ink);
+}
+/* ---------- image tab ---------- */
+/* `:not(.drop)` so it does not fight the centered layout of the empty state. */
+.imgtab:not(.drop) {
+  display: grid;
+  gap: 14px;
+}
+.imgtab.over {
+  border-style: solid;
+  border-color: var(--ink);
+  background: color-mix(in oklch, var(--accent) 8%, transparent);
+}
+.img-pick {
+  position: relative;
+  margin-top: 6px;
+}
+/* Clip instead of display:none — the input stays keyboard-focusable. */
+.img-file {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.img-pick:focus-within {
+  box-shadow: 3px 3px 0 var(--ink);
+  transform: translate(-1px, -1px);
+}
+/* Two-class specificity, to beat `.drop p`. */
+.imgtab .img-busy {
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+.imgtab .img-error {
+  max-width: 34ch;
+  padding: 8px 12px;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  background: var(--pink);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+}
+.img-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.img-thumb {
+  flex: 0 0 auto;
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.img-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  font-size: 13px;
+}
+.img-info .mono {
+  font-weight: 700;
+}
+.img-clear {
+  gap: 6px;
+  margin-top: 4px;
+}
+.img-swatches {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+/* Same layout as the harmony's `.hcolor`, so the `.hrole` label can be reused. */
+.img-swatch {
+  display: flex;
+  align-items: flex-end;
+  aspect-ratio: 1.4;
+  padding: 10px;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.img-swatch.on {
+  box-shadow: 3px 3px 0 var(--ink);
+  transform: translate(-1px, -1px);
 }
 .presets {
   display: grid;

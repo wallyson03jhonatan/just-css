@@ -16,6 +16,14 @@ export default defineNuxtConfig({
 
   css: ['~/assets/css/main.css'],
 
+  // @nuxt/kit only includes `test/nuxt/**/*` in the generated tsconfig; our
+  // integration tests live in test/integration and need the auto-import types.
+  // The merge goes through defu (which concatenates arrays), so this adds to the
+  // default include rather than replacing it.
+  typescript: {
+    tsConfig: { include: ['../test/integration/**/*'] }
+  },
+
   site: {
     url: 'https://just-css.dev',
     name: 'Just CSS',
@@ -23,7 +31,7 @@ export default defineNuxtConfig({
     defaultLocale: 'pt'
   },
 
-  // OG image rendering precisa de um renderer nativo (@takumi-rs/core).
+  // OG image rendering needs a native renderer (@takumi-rs/core).
   ogImage: { enabled: false },
 
   i18n: {
@@ -49,8 +57,8 @@ export default defineNuxtConfig({
     }
   },
 
-  // Pré-empacota deps que o Vite só descobre em runtime (seo + devtools),
-  // evitando o reload de dev "discovered new dependencies at runtime".
+  // Pre-bundles deps that Vite only discovers at runtime (seo + devtools),
+  // avoiding the dev-time "discovered new dependencies at runtime" reload.
   vite: {
     optimizeDeps: {
       include: [
