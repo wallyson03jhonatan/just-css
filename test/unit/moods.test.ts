@@ -73,7 +73,7 @@ describe("moods.css", () => {
       "--m-badge-shadow",
     ];
     for (const key of MOOD_KEYS) {
-      // captura só o bloco base do mood (sem variantes dark/@supports)
+      // captures only the mood's base block (no dark/@supports variants)
       const match = css.match(new RegExp(`^\\[data-mood='${key}'\\] \\{([^}]*)\\}`, "m"));
       expect(match, `bloco [data-mood='${key}']`).toBeTruthy();
       const block = match![1]!;

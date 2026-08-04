@@ -1,6 +1,6 @@
 /**
- * Dark mode — escreve `data-theme="light|dark"` no <html>,
- * persistindo a escolha (localStorage). Base: useColorMode (@vueuse/nuxt).
+ * Dark mode — writes `data-theme="light|dark"` on <html>, persisting the choice
+ * (localStorage). Built on useColorMode (@vueuse/nuxt).
  */
 export function useTheme() {
   const mode = useColorMode({

@@ -129,8 +129,8 @@ const tags = computed(() => (locale.value === 'pt' ? current.value.tagsPt : curr
   color: var(--ink-soft);
 }
 
-/* ---- preview card: consome os tokens --m-* de assets/css/moods.css
-   via o data-mood no próprio .preview (fallback = neobrutal) ---- */
+/* ---- preview card: consumes the --m-* tokens from assets/css/moods.css
+   via data-mood on .preview itself (fallback = neobrutal) ---- */
 .preview {
   display: grid;
   place-items: center;

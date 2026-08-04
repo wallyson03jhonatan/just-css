@@ -4,8 +4,6 @@
 
 Pick a base color and Just CSS generates a full OKLCH palette (50–950), semantic tokens, dark mode, and a copy-ready component kit — all output as plain HTML + CSS with **zero JavaScript in the result**. Built with Nuxt 4, bilingual (PT-BR / EN).
 
-> The "no JavaScript" promise is about the **exported design system**, not this app — the Nuxt app itself ships JS to power the editor. See [docs/rendering-strategy.md](docs/rendering-strategy.md).
-
 ## What's inside
 
 - **Landing** (`/`, layout `default`) — immersive marketing page with a live color playground.
@@ -16,9 +14,11 @@ Pick a base color and Just CSS generates a full OKLCH palette (50–950), semant
 
 ## Status
 
-setup + static visual done: pure CSS, mock data, i18n, dark mode.
+Pure CSS, i18n and dark mode are done.
 
-The palette/contrast logic is intentionally faked for now: `app/utils/palette.ts` (`buildScale`, `mockContrast`) uses fixed lookup tables, and `app/mock/*.json` feeds the static UI. **Sprint 1** replaces these with a real perceptual OKLCH algorithm and real WCAG/APCA contrast.
+**Real:** color generation. `app/utils/palette.ts` builds the OKLCH scale (50–950), the 3-color harmony schemes and the WCAG contrast rows with [culori](https://culorijs.org), gamut-clamped to sRGB.
+
+**Still mock:** `app/mock/{moods,presets,components}.json` feed the mood list, the preset seeds and the component gallery. Extracting a color from an uploaded image (step 1, "image" tab) is UI-only.
 
 ## Stack
 
@@ -41,17 +41,18 @@ npm run preview    # preview the built app
 
 ## Testing
 
-Three Vitest projects, each with its own environment:
+Two Vitest projects, split by what each one proves:
 
 ```bash
-npm run test           # watch, all projects
-npm run test:unit      # pure logic (node)
-npm run test:nuxt      # component tests in a simulated Nuxt runtime
-npm run test:e2e       # boots a real server and hits routes
-npm run test:coverage  # coverage report (v8, on-demand only)
+npm run test              # single run, both projects
+npm run test:watch        # watch mode
+npm run test:unit         # pure logic in node — palette math, data contracts
+npm run test:integration  # real flows in a simulated Nuxt runtime
 ```
 
-Run a single file: `npx vitest run test/unit/example.test.ts`. Filter by name: `npx vitest -t "renders the landing page"`.
+Integration tests mount real components against the real Pinia store and assert **multiple states** — walking the wizard 1→2→3, driving the hue slider, switching harmony schemes — instead of one render per component.
+
+Run a single file: `npx vitest run test/unit/palette.test.ts`. Filter by name: `npx vitest -t "each harmony scheme yields its own trio"`.
 
 See [CLAUDE.md](CLAUDE.md) for the full test-architecture rationale.
 
@@ -66,11 +67,14 @@ app/
     shared/       BrandLogo, ThemeToggle, LangSwitch, ComponentRender
   composables/    useTheme (dark mode)
   layouts/        default (landing) · dashboard
-  mock/           moods / presets / components JSON (Sprint 0 placeholders)
+  mock/           moods / presets / components JSON (still mock)
   pages/          index.vue · dashboard.vue
-  stores/         wizard.ts (step / baseHue / mood)
-  utils/          palette.ts (MOCK scale + contrast — replaced in Sprint 1)
+  stores/         wizard.ts (step / baseHue / scheme / mood)
+  utils/          palette.ts (OKLCH scale + harmony + WCAG contrast) · moods.ts
 i18n/locales/     pt.json · en.json
+test/
+  unit/           pure logic, node env
+  integration/    component + store flows, Nuxt runtime
 ```
 
 Components are auto-imported by path — `dashboard/step1/PalettePanel.vue` → `<DashboardStep1PalettePanel>`, `shared/ComponentRender.vue` → `<SharedComponentRender>`.
@@ -78,5 +82,4 @@ Components are auto-imported by path — `dashboard/step1/PalettePanel.vue` → 
 ## Documentation
 
 - **[CLAUDE.md](CLAUDE.md)** — architecture, conventions, and commands (for contributors and AI agents).
-- **[CLAUDE-design.md](CLAUDE-design.md)** — the visual design system: tokens, the neobrutal formula, moods, button variants.
-- **[docs/rendering-strategy.md](docs/rendering-strategy.md)** — how SSG, Nuxt Islands, and `<ClientOnly>` apply to this app (evaluation + recommendations).
+- **[CLAUDE-DESIGN.md](CLAUDE-DESIGN.md)** — the visual design system: tokens, the neobrutal formula, moods, button variants.
