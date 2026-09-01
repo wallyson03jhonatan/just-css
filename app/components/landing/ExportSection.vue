@@ -7,23 +7,23 @@ const fmt = ref<'css' | 'tw' | 'tokens'>('css')
 
 const code = computed(() => {
   if (fmt.value === 'css') {
-    return ':root {\n' + scale.map((s) => `  --primary-${s.step}: ${s.css};`).join('\n') + '\n}'
+    return ':root {\n' + scale.map(s => `  --primary-${s.step}: ${s.css};`).join('\n') + '\n}'
   }
   if (fmt.value === 'tw') {
-    return 'colors: {\n  primary: {\n' +
-      scale.map((s) => `    ${s.step}: '${s.css}',`).join('\n') +
-      '\n  }\n}'
+    return 'colors: {\n  primary: {\n'
+      + scale.map(s => `    ${s.step}: '${s.css}',`).join('\n')
+      + '\n  }\n}'
   }
-  return '{\n  "primary": {\n' +
-    scale.map((s) => `    "${s.step}": { "value": "${s.css}" },`).join('\n') +
-    '\n  }\n}'
+  return '{\n  "primary": {\n'
+    + scale.map(s => `    "${s.step}": { "value": "${s.css}" },`).join('\n')
+    + '\n  }\n}'
 })
 
 const { copy, copied } = useClipboard({ source: code })
 const tabs = [
   { key: 'css', label: 'CSS' },
   { key: 'tw', label: 'Tailwind' },
-  { key: 'tokens', label: 'Tokens' }
+  { key: 'tokens', label: 'Tokens' },
 ] as const
 </script>
 
@@ -33,7 +33,9 @@ const tabs = [
       <div class="sec-head">
         <span class="kicker mono">{{ t('exp.kicker') }}</span>
         <h2>{{ t('exp.title') }}</h2>
-        <p class="sub">{{ t('exp.sub') }}</p>
+        <p class="sub">
+          {{ t('exp.sub') }}
+        </p>
       </div>
 
       <div class="code-card">

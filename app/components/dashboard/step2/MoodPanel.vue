@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import moods from '~/mock/moods.json'
 import type { MoodKey } from '~/utils/moods'
+
 const { t, locale } = useI18n()
 const wizard = useWizardStore()
 </script>
@@ -10,7 +11,9 @@ const wizard = useWizardStore()
     <header class="p-head">
       <span class="kicker mono">{{ t('dash.s2kicker') }}</span>
       <h2>{{ t('dash.s2title') }}</h2>
-      <p class="sub">{{ t('dash.s2sub') }}</p>
+      <p class="sub">
+        {{ t('dash.s2sub') }}
+      </p>
     </header>
 
     <div class="mgrid">

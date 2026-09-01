@@ -1,32 +1,31 @@
 <script setup lang="ts">
-import type { NuxtError } from "#app";
+import type { NuxtError } from '#app'
 
-const props = defineProps<{ error: NuxtError }>();
+const props = defineProps<{ error: NuxtError }>()
 
-const { t } = useI18n();
-const localePath = useLocalePath();
+const { t } = useI18n()
+const localePath = useLocalePath()
 
 // keep the saved theme (data-theme) applied on the error page too
-useTheme();
+useTheme()
 
-const is404 = computed(() => props.error?.status === 404);
-// On the error page useRequestURL() resolves to Nuxt's internal /__nuxt_error
-// render URL, so read the attempted path from the error payload instead.
+const is404 = computed(() => props.error?.status === 404)
+// useRequestURL() resolves to Nuxt's internal /__nuxt_error URL — read the path from the error payload instead.
 const requestedPath = computed(() => {
-  const data = props.error?.data as { path?: string } | undefined;
-  return data?.path || props.error?.statusText?.replace(/^Page not found:\s*/, "") || "/";
-});
+  const data = props.error?.data as { path?: string } | undefined
+  return data?.path || props.error?.statusText?.replace(/^Page not found:\s*/, '') || '/'
+})
 
 useSeoMeta({
-  title: () => `${t(is404.value ? "nf.title" : "nf.titleGeneric")} · Just CSS`,
-});
-useHead({ meta: [{ name: "robots", content: "noindex" }] });
+  title: () => `${t(is404.value ? 'nf.title' : 'nf.titleGeneric')} · Just CSS`,
+})
+useHead({ meta: [{ name: 'robots', content: 'noindex' }] })
 
 function goHome() {
-  clearError({ redirect: localePath("/") });
+  clearError({ redirect: localePath('/') })
 }
 function goDashboard() {
-  clearError({ redirect: localePath("/dashboard") });
+  clearError({ redirect: localePath('/dashboard') })
 }
 </script>
 
@@ -55,7 +54,9 @@ function goDashboard() {
       <p>{{ t(is404 ? "nf.text" : "nf.textGeneric") }}</p>
 
       <div class="cta">
-        <button class="btn" type="button" @click="goHome"><Icon name="carbon:arrow-left" /> {{ t("nf.home") }}</button>
+        <button class="btn" type="button" @click="goHome">
+          <Icon name="carbon:arrow-left" /> {{ t("nf.home") }}
+        </button>
         <button class="btn ghost" type="button" @click="goDashboard">
           {{ t("nf.dashboard") }}
         </button>
@@ -131,7 +132,6 @@ function goDashboard() {
   max-width: 560px;
 }
 
-/* giant 404 built from the logo tiles */
 .code {
   display: flex;
   align-items: center;
@@ -152,7 +152,6 @@ function goDashboard() {
 .code .num.b {
   color: var(--blue);
 }
-/* the middle 0 is the tumbled logo grid */
 .zero {
   display: grid;
   grid-template-columns: repeat(2, 1fr);

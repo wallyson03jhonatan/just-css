@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import components from '~/mock/components.json'
+
 const { t } = useI18n()
 </script>
 
@@ -9,13 +10,16 @@ const { t } = useI18n()
       <div class="sec-head">
         <span class="kicker mono">{{ t('comp.kicker') }}</span>
         <h2>{{ t('comp.title') }}</h2>
-        <p class="sub">{{ t('comp.sub') }}</p>
+        <p class="sub">
+          {{ t('comp.sub') }}
+        </p>
       </div>
 
       <div class="grid">
         <article v-for="c in components" :key="c.key" class="g-card">
           <header class="g-head">
             <span class="g-name">{{ t(`g.${c.key}`) }}</span>
+            <!-- eslint-disable-next-line vue/no-v-html -->
             <code class="mono" v-html="c.tag" />
           </header>
           <div class="g-body">

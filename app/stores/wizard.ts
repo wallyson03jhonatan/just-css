@@ -3,20 +3,16 @@ import type { HarmonyScheme } from '~/utils/palette'
 
 import type { MoodKey } from '~/utils/moods'
 
-/**
- * Shared state of the 3-step wizard (dashboard).
- * baseHue + scheme feed the OKLCH generation (scale, palette and contrast).
- */
 export const useWizardStore = defineStore('wizard', {
   state: () => ({
     step: 1 as 1 | 2 | 3,
     baseHue: 305,
     scheme: 'analogous' as HarmonyScheme,
-    mood: 'neobrutal' as MoodKey
+    mood: 'neobrutal' as MoodKey,
   }),
   getters: {
-    scale: (state) => buildScale(state.baseHue),
-    palette: (state) => buildPalette(state.baseHue, state.scheme),
+    scale: state => buildScale(state.baseHue),
+    palette: state => buildPalette(state.baseHue, state.scheme),
     primary(): string {
       return this.palette.colors[0]!.css
     },
@@ -25,7 +21,7 @@ export const useWizardStore = defineStore('wizard', {
     },
     accent2(): string {
       return this.palette.colors[2]!.css
-    }
+    },
   },
   actions: {
     setStep(s: 1 | 2 | 3) {
@@ -45,6 +41,6 @@ export const useWizardStore = defineStore('wizard', {
     },
     setMood(m: MoodKey) {
       this.mood = m
-    }
-  }
+    },
+  },
 })

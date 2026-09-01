@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import components from '~/mock/components.json'
+
 const { t } = useI18n()
 const wizard = useWizardStore()
 
@@ -11,7 +12,9 @@ const base = computed(() => `oklch(0.6 0.19 ${wizard.baseHue})`)
     <header class="p-head">
       <span class="kicker mono">{{ t('dash.s3kicker') }}</span>
       <h2>{{ t('dash.s3title') }}</h2>
-      <p class="sub">{{ t('dash.s3sub') }}</p>
+      <p class="sub">
+        {{ t('dash.s3sub') }}
+      </p>
     </header>
 
     <div class="toolbar">
@@ -30,15 +33,22 @@ const base = computed(() => `oklch(0.6 0.19 ${wizard.baseHue})`)
       <article v-for="c in components" :key="c.key" class="ccard">
         <header class="c-head">
           <span class="c-name">{{ t(`g.${c.key}`) }}</span>
+          <!-- eslint-disable-next-line vue/no-v-html -->
           <code class="mono" v-html="c.tag" />
         </header>
         <div class="c-body">
           <SharedComponentRender :render="c.render" />
         </div>
         <footer class="c-foot">
-          <button class="chip-btn" type="button"><Icon name="carbon:copy" /> {{ t('dash.copy') }}</button>
-          <button class="chip-btn" type="button"><Icon name="carbon:code" /> {{ t('dash.code') }}</button>
-          <button class="chip-btn" type="button"><Icon name="carbon:image" /> {{ t('dash.png') }}</button>
+          <button class="chip-btn" type="button">
+            <Icon name="carbon:copy" /> {{ t('dash.copy') }}
+          </button>
+          <button class="chip-btn" type="button">
+            <Icon name="carbon:code" /> {{ t('dash.code') }}
+          </button>
+          <button class="chip-btn" type="button">
+            <Icon name="carbon:image" /> {{ t('dash.png') }}
+          </button>
         </footer>
       </article>
     </div>
@@ -163,8 +173,7 @@ const base = computed(() => `oklch(0.6 0.19 ${wizard.baseHue})`)
   color: #fff;
 }
 
-/* mood theming: the demos consume the --m-* tokens defined in
-   assets/css/moods.css via the data-mood attribute on the section */
+/* Demos consume the --m-* tokens from assets/css/moods.css via the data-mood attribute on the section. */
 @media (max-width: 920px) {
   .cgrid {
     grid-template-columns: 1fr 1fr;

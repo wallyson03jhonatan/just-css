@@ -5,7 +5,7 @@ const wizard = useWizardStore()
 const steps = [
   { n: 1, key: 's1name' },
   { n: 2, key: 's2name' },
-  { n: 3, key: 's3name' }
+  { n: 3, key: 's3name' },
 ] as const
 </script>
 

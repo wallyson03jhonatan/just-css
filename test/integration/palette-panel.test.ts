@@ -1,12 +1,14 @@
-import { beforeEach, describe, expect, it } from 'vitest'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
+import { beforeEach, describe, expect, it } from 'vitest'
 import PalettePanel from '~/components/dashboard/step1/PalettePanel.vue'
 import { buildContrast, buildPalette, buildScale } from '~/utils/palette'
 
-// The swatches carry the color in both `style` and `title`. We assert on title:
-// it is a raw attribute, immune to happy-dom's CSS normalization.
-const titles = (wrapper: { findAll: (s: string) => { attributes: (a: string) => string | undefined }[] }, sel: string) =>
-  wrapper.findAll(sel).map((el) => el.attributes('title'))
+// Assert on `title`, not `style` — a raw attribute, immune to happy-dom's CSS normalization.
+const titles = (
+  wrapper: { findAll: (s: string) => { attributes: (a: string) => string | undefined }[] },
+  sel: string,
+) =>
+  wrapper.findAll(sel).map(el => el.attributes('title'))
 
 describe('step 1 palette panel', () => {
   beforeEach(() => {
@@ -18,9 +20,9 @@ describe('step 1 palette panel', () => {
     const wizard = useWizardStore()
 
     expect(wizard.baseHue).toBe(305)
-    expect(titles(wrapper, '.scale .chip')).toEqual(buildScale(305).map((s) => s.css))
+    expect(titles(wrapper, '.scale .chip')).toEqual(buildScale(305).map(s => s.css))
     expect(titles(wrapper, '.harmony .hcolor')).toEqual(
-      buildPalette(305, 'analogous').colors.map((c) => c.css)
+      buildPalette(305, 'analogous').colors.map(c => c.css),
     )
     expect(wrapper.findAll('.contrast .crow')).toHaveLength(3)
   })
@@ -35,7 +37,7 @@ describe('step 1 palette panel', () => {
     expect(wrapper.find('.hueval').text()).toBe('hue 120°')
 
     const after = titles(wrapper, '.scale .chip')
-    expect(after).toEqual(buildScale(120).map((s) => s.css))
+    expect(after).toEqual(buildScale(120).map(s => s.css))
     expect(after).not.toEqual(before)
 
     const tokens = wrapper.find('.tokens').text()
@@ -61,12 +63,12 @@ describe('step 1 palette panel', () => {
       await buttons[i]!.trigger('click')
 
       expect(useWizardStore().scheme).toBe(scheme)
-      expect(buttons.map((b) => b.attributes('aria-pressed'))).toEqual(
-        schemes.map((_, j) => String(j === i))
+      expect(buttons.map(b => b.attributes('aria-pressed'))).toEqual(
+        schemes.map((_, j) => String(j === i)),
       )
 
       const trio = titles(wrapper, '.harmony .hcolor')
-      expect(trio).toEqual(buildPalette(305, scheme).colors.map((c) => c.css))
+      expect(trio).toEqual(buildPalette(305, scheme).colors.map(c => c.css))
       seen.add(trio.join('|'))
     }
 
@@ -86,20 +88,20 @@ describe('step 1 palette panel', () => {
     const presets = wrapper.findAll('.presets .preset')
     expect(presets.length).toBeGreaterThan(1)
     // The default (305/analogous) is exactly the "Grape" preset — `.on` starts there.
-    expect(presets.map((p) => p.classes('on'))).toEqual([true, ...presets.slice(1).map(() => false)])
+    expect(presets.map(p => p.classes('on'))).toEqual([true, ...presets.slice(1).map(() => false)])
 
     // "Ocean": changes hue AND scheme at once.
     await presets[3]!.trigger('click')
     expect(wizard.baseHue).toBe(250)
     expect(wizard.scheme).toBe('split-complementary')
-    const marked = wrapper.findAll('.presets .preset').map((p) => p.classes('on'))
+    const marked = wrapper.findAll('.presets .preset').map(p => p.classes('on'))
     expect(marked.filter(Boolean)).toHaveLength(1)
     expect(marked[3]).toBe(true)
 
     await tabs[0]!.trigger('click')
     expect(wrapper.find('.hueval').text()).toBe('hue 250°')
     expect(titles(wrapper, '.harmony .hcolor')).toEqual(
-      buildPalette(250, 'split-complementary').colors.map((c) => c.css)
+      buildPalette(250, 'split-complementary').colors.map(c => c.css),
     )
   })
 })
