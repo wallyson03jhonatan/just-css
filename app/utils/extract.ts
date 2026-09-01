@@ -1,14 +1,7 @@
 import { converter } from 'culori'
 import { ROLES, normHue, oklchCss } from './palette'
 
-// K-means with zero DOM dependencies — that is what makes it testable in the
-// `unit` project (node), where canvas does not exist.
-//
-// DETERMINISM (the tests assert exact equality, so no RNG is allowed):
-//  1. init is weighted farthest-point, not randomized k-means++;
-//  2. a `Map` iterates in insertion order — here, the image's raster order;
-//  3. `Array.prototype.sort` is stable since ES2019 — a weight tie keeps the
-//     centroid order.
+// No DOM deps (node-testable), no RNG: farthest-point init, Map insertion order, stable sort keep output deterministic.
 
 export interface ExtractedColor {
   l: number
@@ -46,20 +39,12 @@ const sq = (n: number): number => n * n
 const round = (n: number, d: number): number => Math.round(n * 10 ** d) / 10 ** d
 const clamp01 = (n: number): number => (n < 0 ? 0 : n > 1 ? 1 : n)
 
-/**
- * Groups the pixels into up to `k` dominant colors, ordered by population.
- *
- * Never throws: empty, all-transparent or truncated input returns `[]`. A
- * transparent PNG is valid user input, not a programming error.
- */
+// Groups pixels into up to `k` dominant colors by population; never throws — bad input just returns `[]`.
 export function extractColors(data: ArrayLike<number>, options: ExtractOptions = {}): ExtractedColor[] {
   const stride = Math.max(1, Math.trunc(options.stride ?? 1))
   const alphaMin = options.alphaMin ?? 8
 
-  // Deduplicating here gives the `k > distinct colors` guard for free. The alpha
-  // threshold is 8 and not 128 because `getImageData` is not premultiplied: a 10%
-  // antialiased edge carries a legitimate color, and only alpha≈0 (which comes
-  // with RGB `0,0,0`) would inject phantom black.
+  // Dedup gives the k>distinct guard for free; alphaMin=8 not 128 since getImageData isn't premultiplied.
   const hist = new Map<number, number>()
   const step = 4 * stride
   for (let i = 0; i + 3 < data.length; i += step) {
@@ -70,9 +55,7 @@ export function extractColors(data: ArrayLike<number>, options: ExtractOptions =
   const n = hist.size
   if (n === 0) return []
 
-  // OKLab and not RGB: Euclidean distance here is ΔE-OK, so one threshold means
-  // the same perceptual difference at any lightness (Euclidean RGB over-weights
-  // green and separates darks badly, which is where photo shadows live).
+  // OKLab distance is ΔE-OK, uniform at any lightness — Euclidean RGB over-weights green, separates darks badly.
   const L = new Float64Array(n)
   const A = new Float64Array(n)
   const B = new Float64Array(n)
@@ -84,7 +67,7 @@ export function extractColors(data: ArrayLike<number>, options: ExtractOptions =
       mode: 'rgb',
       r: ((key >> 16) & 255) / 255,
       g: ((key >> 8) & 255) / 255,
-      b: (key & 255) / 255
+      b: (key & 255) / 255,
     })
     L[idx] = lab.l
     A[idx] = lab.a
@@ -94,9 +77,7 @@ export function extractColors(data: ArrayLike<number>, options: ExtractOptions =
     idx++
   }
 
-  // k-means++ with the weighted *sample* swapped for a weighted *argmax*: same
-  // separation, zero state. The `w * d²` factor (instead of plain `d²`) resists
-  // the stray hot-pink pixel that trips Gonzalez.
+  // Weighted-argmax k-means++ is deterministic; `w * d²` resists a stray hot-pink pixel tripping Gonzalez.
   const kk = Math.max(1, Math.min(Math.trunc(options.k ?? DEFAULT_K), n))
   let first = 0
   for (let j = 1; j < n; j++) if (W[j]! > W[first]!) first = j
@@ -131,13 +112,7 @@ export function extractColors(data: ArrayLike<number>, options: ExtractOptions =
     cb[q] = B[s]!
   }
 
-  // Lloyd weighted by the histogram count: exactly equivalent to clustering the
-  // raw pixels, but O(distinct colors) per iteration.
-  //
-  // `noUncheckedIndexedAccess` types every typed-array read as `number |
-  // undefined`, so the accumulators below cannot use `+=` and are written as
-  // `x[i] = x[i]! + …`. Every index here is in-bounds by construction (`j < n`,
-  // `q < m`, and `owner`/`best` only ever hold a centroid index).
+  // Weighted Lloyd = clustering raw pixels; `x[i]=x[i]!+…` not `+=` since noUncheckedIndexedAccess.
   const owner = new Int32Array(n)
   const sw = new Float64Array(m)
   const sl = new Float64Array(m)
@@ -176,8 +151,7 @@ export function extractColors(data: ArrayLike<number>, options: ExtractOptions =
     }
     let moved2 = 0
     for (let q = 0; q < m; q++) {
-      // An empty cluster is frozen (then dropped), not respawned: it is the
-      // honest answer — the image simply has fewer distinguishable colors.
+      // Empty cluster freezes (dropped later), not respawned — honest answer when the image has fewer distinct colors.
       if (sw[q] === 0) continue
       const nl = sl[q]! / sw[q]!
       const na = sa[q]! / sw[q]!
@@ -193,12 +167,7 @@ export function extractColors(data: ArrayLike<number>, options: ExtractOptions =
   // One last assign leaves the weights consistent with the final centroids.
   assign()
 
-  // The 8-bit quantization does three jobs: OKLab is a non-linear image of the
-  // sRGB cube, so the *mean* of two in-gamut points can leave it (the clamp
-  // catches that); it guarantees every swatch really exists in sRGB; and it makes
-  // l/c/h/css mutually consistent. `clampChroma` does NOT belong here — it would
-  // crush pure blue from c=0.313 to 0.269, and an already-quantized centroid
-  // needs no clamp.
+  // 8-bit quantization keeps l/c/h/css consistent; skip clampChroma here — it'd crush pure blue needlessly.
   const out: ExtractedColor[] = []
   for (let q = 0; q < m; q++) {
     if (sw[q] === 0) continue
@@ -207,15 +176,11 @@ export function extractColors(data: ArrayLike<number>, options: ExtractOptions =
       mode: 'rgb',
       r: Math.round(clamp01(rgb.r) * 255) / 255,
       g: Math.round(clamp01(rgb.g) * 255) / 255,
-      b: Math.round(clamp01(rgb.b) * 255) / 255
+      b: Math.round(clamp01(rgb.b) * 255) / 255,
     })
     const l = round(o.l, 3)
     const c = round(o.c, 3)
-    // Integer hue in ONE pass, straight from the raw value: `baseHue` is an
-    // integer across the whole app, so the swatch shows exactly the hue that
-    // reaches the store. Rounding in two steps would give a different number
-    // (pure green: 142.4954 → 142, but via round(…,1) → 142.5 → 143). culori
-    // returns `h: undefined` for achromatic colors.
+    // Round hue once from the raw value, not via round(h,1) first — two-step rounding differs (pure green: 142 vs 143).
     const h = normHue(Math.round(o.h ?? 0))
     out.push({ l, c, h, css: oklchCss(l, c, h), weight: round(sw[q]! / total, 3) })
   }
@@ -223,19 +188,7 @@ export function extractColors(data: ArrayLike<number>, options: ExtractOptions =
   return out
 }
 
-/**
- * Labels the clusters `primary` / `accent` / `accent-2` and puts the primary
- * first — it is the one that seeds `baseHue`, and from there the scale and the
- * harmony.
- *
- * `primary` is the highest `weight × chroma`, not the most populous: in a real
- * photo the largest cluster is desaturated wall/sky/skin, whose hue is numeric
- * noise. Achromatic clusters stay in the list (they just cannot be primary)
- * because the list is what the UI paints next to the thumbnail — dropping the
- * wall makes the strip stop looking like the photo. Returns `[]` when no cluster
- * has enough color, so the caller can warn the user instead of applying an
- * invented hue.
- */
+// Primary = highest weight×chroma, not most populous — skips numeric-noise hues; achromatic clusters stay as accents.
 export function toImagePalette(colors: ExtractedColor[]): ImageColor[] {
   let primary = -1
   let bestScore = 0

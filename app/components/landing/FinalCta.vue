@@ -7,10 +7,12 @@ const localePath = useLocalePath()
   <section class="final">
     <div class="wrap final-inner">
       <h2>
-        {{ t('final.titleA') }}<br >
+        {{ t('final.titleA') }}<br>
         <span class="hl">{{ t('final.titleB') }}</span>
       </h2>
-      <p class="sub">{{ t('final.sub') }}</p>
+      <p class="sub">
+        {{ t('final.sub') }}
+      </p>
       <NuxtLink :to="localePath('/dashboard')" class="btn big">{{ t('final.cta') }}</NuxtLink>
     </div>
   </section>

@@ -9,12 +9,15 @@
     "preview": "nuxt preview",
     "prepare": "husky",
     "postinstall": "nuxt prepare",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:unit": "vitest run --project unit",
     "test:integration": "vitest run --project integration"
   },
   "dependencies": {
+    "@nuxt/eslint": "^1.17.0",
     "@nuxt/fonts": "^0.14.0",
     "@nuxt/icon": "^2.2.5",
     "@nuxt/image": "^2.0.0",
@@ -24,6 +27,7 @@
     "@pinia/nuxt": "^0.11.3",
     "@vueuse/nuxt": "^14.3.0",
     "culori": "^4.0.2",
+    "eslint": "^10.9.1",
     "nuxt": "^4.4.8",
     "pinia": "^3.0.4",
     "typescript": "^6.0.3",

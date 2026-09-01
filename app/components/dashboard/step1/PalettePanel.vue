@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import presetsData from '~/mock/presets.json'
 import type { HarmonyScheme, Preset } from '~/utils/palette'
+
 const { t } = useI18n()
 const wizard = useWizardStore()
 
@@ -9,23 +10,23 @@ const scale = computed(() => buildScale(wizard.baseHue))
 const contrast = computed(() => buildContrast(wizard.baseHue))
 const base = computed(() => wizard.primary)
 
-const schemes: { key: HarmonyScheme; labelKey: string }[] = [
+const schemes: { key: HarmonyScheme, labelKey: string }[] = [
   { key: 'analogous', labelKey: 'scheme.analogous' },
   { key: 'triadic', labelKey: 'scheme.triadic' },
-  { key: 'split-complementary', labelKey: 'scheme.split' }
+  { key: 'split-complementary', labelKey: 'scheme.split' },
 ]
 
 // Presets are static — resolve each seed's 3-color palette once at module init.
-const presetList = (presetsData as Preset[]).map((p) => ({
+const presetList = (presetsData as Preset[]).map(p => ({
   ...p,
-  chips: buildPalette(p.hue, p.scheme).colors.map((c) => c.css)
+  chips: buildPalette(p.hue, p.scheme).colors.map(c => c.css),
 }))
 
 const tokens = computed(() =>
-  ':root {\n' +
-  scale.value.map((s) => `  --primary-${s.step}: ${s.css};`).join('\n') +
-  `\n  --accent: ${wizard.accent};` +
-  `\n  --accent-2: ${wizard.accent2};\n}`
+  ':root {\n'
+  + scale.value.map(s => `  --primary-${s.step}: ${s.css};`).join('\n')
+  + `\n  --accent: ${wizard.accent};`
+  + `\n  --accent-2: ${wizard.accent2};\n}`,
 )
 
 const dropRef = ref<HTMLElement | null>(null)
@@ -36,10 +37,8 @@ async function onFile(f?: File | null) {
   if (hue !== null) wizard.setHue(hue)
 }
 const { isOverDropZone } = useDropZone(dropRef, {
-  // No `dataTypes`: useDropZone rejects BEFORE onDrop, so a filtered drop would
-  // be a silent no-op. We want a visible error — the MIME is validated in the
-  // composable.
-  onDrop: (files) => onFile(files?.[0])
+  // No `dataTypes` — useDropZone rejects BEFORE onDrop as a silent no-op; MIME is validated in the composable instead.
+  onDrop: files => onFile(files?.[0]),
 })
 
 function onPick(e: Event) {
@@ -55,8 +54,7 @@ function onClear(e: Event) {
 }
 
 const { copy, copied } = useClipboard()
-// Track WHICH region was copied (unique key), not the css value — two regions
-// can share the same color string (harmony primary == scale 500).
+// Track WHICH region was copied (unique key), not the css value — two regions can share the same color string.
 const copiedKey = ref('')
 function copyValue(value: string, key: string) {
   copy(value)
@@ -69,7 +67,9 @@ function copyValue(value: string, key: string) {
     <header class="p-head">
       <span class="kicker mono">{{ t('dash.s1kicker') }}</span>
       <h2>{{ t('dash.s1title') }}</h2>
-      <p class="sub">{{ t('dash.s1sub') }}</p>
+      <p class="sub">
+        {{ t('dash.s1sub') }}
+      </p>
     </header>
 
     <div class="grid">
@@ -77,13 +77,21 @@ function copyValue(value: string, key: string) {
       <div class="card gen">
         <h3>{{ t('dash.s1gen') }}</h3>
         <div class="seg">
-          <button :aria-pressed="tab === 'base'" @click="tab = 'base'">{{ t('dash.s1base') }}</button>
-          <button :aria-pressed="tab === 'image'" @click="tab = 'image'">{{ t('dash.s1image') }}</button>
-          <button :aria-pressed="tab === 'preset'" @click="tab = 'preset'">{{ t('dash.s1preset') }}</button>
+          <button :aria-pressed="tab === 'base'" @click="tab = 'base'">
+            {{ t('dash.s1base') }}
+          </button>
+          <button :aria-pressed="tab === 'image'" @click="tab = 'image'">
+            {{ t('dash.s1image') }}
+          </button>
+          <button :aria-pressed="tab === 'preset'" @click="tab = 'preset'">
+            {{ t('dash.s1preset') }}
+          </button>
         </div>
 
         <div v-if="tab === 'base'" class="gen-body">
-          <p class="muted">{{ t('dash.s1pickbase') }}</p>
+          <p class="muted">
+            {{ t('dash.s1pickbase') }}
+          </p>
           <div class="bigswatch" :style="{ background: base }" />
           <input
             v-model.number="wizard.baseHue"
@@ -110,17 +118,34 @@ function copyValue(value: string, key: string) {
             <span class="muted">{{ t('dash.s1drophint') }}</span>
             <label class="img-pick btn sm ghost">
               {{ t('dash.s1imgpick') }}
-              <input class="img-file" type="file" accept="image/*" @change="onPick">
+              <input
+                class="img-file"
+                type="file"
+                accept="image/*"
+                @change="onPick"
+              >
             </label>
-            <p v-if="busy" class="img-busy mono">{{ t('dash.s1imgbusy') }}</p>
-            <p v-else-if="error" class="img-error" :data-err="error" role="alert">
+            <p v-if="busy" class="img-busy mono">
+              {{ t('dash.s1imgbusy') }}
+            </p>
+            <p
+              v-else-if="error"
+              class="img-error"
+              :data-err="error"
+              role="alert"
+            >
               {{ t('dash.s1imgerr' + error) }}
             </p>
           </template>
 
           <template v-else>
             <div class="img-head">
-              <img v-if="previewUrl" class="img-thumb" :src="previewUrl" :alt="t('dash.s1imgalt')">
+              <img
+                v-if="previewUrl"
+                class="img-thumb"
+                :src="previewUrl"
+                :alt="t('dash.s1imgalt')"
+              >
               <div class="img-info">
                 <span class="mono">{{ t('dash.s1imgcolors') }}</span>
                 <span class="muted">{{ t('dash.s1imgapply') }}</span>
@@ -345,7 +370,6 @@ function copyValue(value: string, key: string) {
   font-size: 15px;
   color: var(--ink);
 }
-/* ---------- image tab ---------- */
 /* `:not(.drop)` so it does not fight the centered layout of the empty state. */
 .imgtab:not(.drop) {
   display: grid;

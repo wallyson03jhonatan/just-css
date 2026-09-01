@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import moods from '~/mock/moods.json'
 import type { MoodKey } from '~/utils/moods'
+
 const { t, locale } = useI18n()
 
 const active = ref<MoodKey>('neobrutal')
-const current = computed(() => moods.find((m) => m.key === active.value) ?? moods[0])
+const current = computed(() => moods.find(m => m.key === active.value) ?? moods[0])
 const tags = computed(() => (locale.value === 'pt' ? current.value.tagsPt : current.value.tags))
 </script>
 
@@ -14,7 +15,9 @@ const tags = computed(() => (locale.value === 'pt' ? current.value.tagsPt : curr
       <div class="sec-head">
         <span class="kicker mono">{{ t('mood.kicker') }}</span>
         <h2>{{ t('mood.title') }}</h2>
-        <p class="sub">{{ t('mood.sub') }}</p>
+        <p class="sub">
+          {{ t('mood.sub') }}
+        </p>
       </div>
 
       <div class="tabs">
@@ -42,11 +45,17 @@ const tags = computed(() => (locale.value === 'pt' ? current.value.tagsPt : curr
         <div class="preview" :data-mood="current.key">
           <div class="pv-card">
             <h4>{{ t('pv.title') }}</h4>
-            <p class="pv-sub">{{ t('pv.sub') }}</p>
-            <label class="pv-field">{{ t('pv.email') }}<input type="email" disabled ></label>
-            <label class="pv-field">{{ t('pv.pass') }}<input type="password" disabled ></label>
-            <button class="pv-btn" type="button">{{ t('pv.btn') }}</button>
-            <p class="pv-meta">{{ t('pv.meta') }} <a href="#">{{ t('pv.link') }}</a></p>
+            <p class="pv-sub">
+              {{ t('pv.sub') }}
+            </p>
+            <label class="pv-field">{{ t('pv.email') }}<input type="email" disabled></label>
+            <label class="pv-field">{{ t('pv.pass') }}<input type="password" disabled></label>
+            <button class="pv-btn" type="button">
+              {{ t('pv.btn') }}
+            </button>
+            <p class="pv-meta">
+              {{ t('pv.meta') }} <a href="#">{{ t('pv.link') }}</a>
+            </p>
           </div>
         </div>
       </div>
@@ -129,8 +138,7 @@ const tags = computed(() => (locale.value === 'pt' ? current.value.tagsPt : curr
   color: var(--ink-soft);
 }
 
-/* ---- preview card: consumes the --m-* tokens from assets/css/moods.css
-   via data-mood on .preview itself (fallback = neobrutal) ---- */
+/* Consumes the --m-* tokens from assets/css/moods.css via data-mood on .preview itself (fallback = neobrutal). */
 .preview {
   display: grid;
   place-items: center;

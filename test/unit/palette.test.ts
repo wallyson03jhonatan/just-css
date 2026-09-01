@@ -4,7 +4,7 @@ import {
   buildScale,
   buildPalette,
   buildContrast,
-  type HarmonyScheme
+  type HarmonyScheme,
 } from '../../app/utils/palette'
 
 const rgbInGamut = inGamut('rgb')
@@ -13,11 +13,11 @@ const displayable = (css: string) => rgbInGamut(parse(css)!)
 describe('buildScale', () => {
   it('returns the 11 fixed steps in order', () => {
     const scale = buildScale(305)
-    expect(scale.map((s) => s.step)).toEqual([50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950])
+    expect(scale.map(s => s.step)).toEqual([50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950])
   })
 
   it('has strictly descending lightness', () => {
-    const ls = buildScale(200).map((s) => s.l)
+    const ls = buildScale(200).map(s => s.l)
     for (let i = 1; i < ls.length; i++) expect(ls[i]!).toBeLessThan(ls[i - 1]!)
   })
 
@@ -38,11 +38,11 @@ describe('buildScale', () => {
 
 describe('buildPalette', () => {
   const hues = (scheme: HarmonyScheme, base: number) =>
-    buildPalette(base, scheme).colors.map((c) => c.hue)
+    buildPalette(base, scheme).colors.map(c => c.hue)
 
   it('returns exactly 3 roles', () => {
     const p = buildPalette(305, 'triadic')
-    expect(p.colors.map((c) => c.role)).toEqual(['primary', 'accent', 'accent-2'])
+    expect(p.colors.map(c => c.role)).toEqual(['primary', 'accent', 'accent-2'])
   })
 
   it('applies the correct hue offsets per scheme', () => {
@@ -66,7 +66,7 @@ describe('buildContrast', () => {
   it('returns the three named rows and picks the higher-contrast foreground', () => {
     const ink = 'oklch(0.22 0.03 285)'
     const rows = buildContrast(305)
-    expect(rows.map((r) => r.nameKey)).toEqual(['text', 'large', 'ui'])
+    expect(rows.map(r => r.nameKey)).toEqual(['text', 'large', 'ui'])
     for (const r of rows) {
       expect(['#fff', ink]).toContain(r.fg)
       expect(r.ratio).toBeGreaterThan(1)
@@ -81,8 +81,8 @@ describe('buildContrast', () => {
     for (const hue of [0, 95, 200, 250, 305]) {
       for (const row of buildContrast(hue)) {
         const [aaa, aa] = thresholds[row.nameKey as keyof typeof thresholds]
-        const expected =
-          row.nameKey === 'ui'
+        const expected
+          = row.nameKey === 'ui'
             ? row.ratio >= aa ? 'AA' : 'fail'
             : row.ratio >= aaa ? 'AAA' : row.ratio >= aa ? 'AA' : 'fail'
         expect(row.grade).toBe(expected)

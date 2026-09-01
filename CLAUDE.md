@@ -62,6 +62,10 @@ Nuxt 4 with `srcDir` = `app/`. Rely on auto-imports — do **not** add manual im
 
 **Mood system:** 6 moods (`MOOD_KEYS` in `app/utils/moods.ts`, synced with `app/mock/moods.json` by a unit test). Each `[data-mood='<key>']` block in `app/assets/css/moods.css` (single source of truth) defines the full `--m-*` token contract; previews (landing `MoodSystem`, dashboard step 2 `MoodPanel`, step 3 demos via `SharedComponentRender`) consume `var(--m-*, <neobrutal fallback>)` in their own scoped CSS. Never add per-mood CSS inside components — extend `moods.css`. Details in [CLAUDE-DESIGN.md](CLAUDE-DESIGN.md).
 
+## Comments
+
+Comments are forbidden unless strictly necessary. When one is necessary, it must fit on a single line, and it must say *why*, never *what*.
+
 ## Mock vs. real (important)
 
 **Real — `app/utils/palette.ts`.** Color generation is no longer mocked. It runs at runtime on `culori`:

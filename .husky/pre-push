@@ -69,4 +69,10 @@ if ! npx vitest run </dev/null; then
   exit 1
 fi
 
+# ---- Eslint ------------------------------------------------------------------
+if ! npx eslint . --max-warnings=0 </dev/null; then
+  error "Eslint failed."
+  exit 1
+fi
+
 ok "pre-push checks passed"

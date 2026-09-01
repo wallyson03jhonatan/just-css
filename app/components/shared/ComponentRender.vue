@@ -1,6 +1,6 @@
 <script setup lang="ts">
-defineProps<{ render: string }>();
-const { t } = useI18n();
+defineProps<{ render: string }>()
+const { t } = useI18n()
 </script>
 
 <template>
@@ -12,13 +12,15 @@ const { t } = useI18n();
       </p>
       <label class="r-field">
         {{ t("pv.email") }}
-        <input type="email" autocomplete="email" />
+        <input type="email" autocomplete="email">
       </label>
       <label class="r-field">
         {{ t("pv.pass") }}
-        <input type="password" autocomplete="current-password" />
+        <input type="password" autocomplete="current-password">
       </label>
-      <button class="r-btn" type="submit">{{ t("pv.btn") }}</button>
+      <button class="r-btn" type="submit">
+        {{ t("pv.btn") }}
+      </button>
     </form>
 
     <!-- signup -->
@@ -30,17 +32,19 @@ const { t } = useI18n();
       </p>
       <label class="r-field">
         {{ t("g.name") }}
-        <input type="text" autocomplete="name" />
+        <input type="text" autocomplete="name">
       </label>
       <label class="r-field">
         {{ t("pv.email") }}
-        <input type="email" autocomplete="email" />
+        <input type="email" autocomplete="email">
       </label>
       <label class="r-field">
         {{ t("pv.pass") }}
-        <input type="password" autocomplete="new-password" />
+        <input type="password" autocomplete="new-password">
       </label>
-      <button class="r-btn" type="submit">{{ t("g.create") }}</button>
+      <button class="r-btn" type="submit">
+        {{ t("g.create") }}
+      </button>
     </form>
 
     <!-- recover / code -->
@@ -51,9 +55,17 @@ const { t } = useI18n();
         </b>
       </p>
       <div class="otp">
-        <input v-for="n in 4" :key="n" maxlength="1" inputmode="numeric" :aria-label="`Digit ${n}`" />
+        <input
+          v-for="n in 4"
+          :key="n"
+          maxlength="1"
+          inputmode="numeric"
+          :aria-label="`Digit ${n}`"
+        >
       </div>
-      <button class="r-btn" type="submit">{{ t("g.verify") }}</button>
+      <button class="r-btn" type="submit">
+        {{ t("g.verify") }}
+      </button>
     </form>
 
     <!-- carousel -->
@@ -63,13 +75,19 @@ const { t } = useI18n();
         <span style="background: var(--blue)" />
         <span style="background: var(--green)" />
       </div>
-      <div class="dots"><i class="on" /><i /><i /></div>
+      <div class="dots">
+        <i class="on" /><i /><i />
+      </div>
     </div>
 
     <!-- buttons -->
     <div v-else-if="render === 'buttons'" class="stack">
-      <button class="r-btn">{{ t("g.primary") }}</button>
-      <button class="r-btn ghost">{{ t("g.secondary") }}</button>
+      <button class="r-btn">
+        {{ t("g.primary") }}
+      </button>
+      <button class="r-btn ghost">
+        {{ t("g.secondary") }}
+      </button>
     </div>
 
     <!-- badges -->

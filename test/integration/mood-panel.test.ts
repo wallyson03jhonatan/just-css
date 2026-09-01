@@ -8,7 +8,7 @@ describe('DashboardStep2MoodPanel', () => {
     const wrapper = await mountSuspended(MoodPanel)
     const cards = wrapper.findAll('.mcard')
     expect(cards).toHaveLength(MOOD_KEYS.length)
-    expect(cards.map((c) => c.attributes('data-mood'))).toEqual([...MOOD_KEYS])
+    expect(cards.map(c => c.attributes('data-mood'))).toEqual([...MOOD_KEYS])
   })
 
   it('selecting a card updates the wizard store and marks it active', async () => {
@@ -16,7 +16,7 @@ describe('DashboardStep2MoodPanel', () => {
     const wizard = useWizardStore()
     expect(wizard.mood).toBe('neobrutal')
 
-    const terminalCard = wrapper.find("[data-mood='terminal']")
+    const terminalCard = wrapper.find('[data-mood=\'terminal\']')
     await terminalCard.find('button').trigger('click')
 
     expect(wizard.mood).toBe('terminal')
