@@ -165,7 +165,7 @@ function copyValue(value: string, key: string) {
                 :title="s.css"
                 :data-role="s.role"
                 :aria-label="s.css"
-                @click="wizard.setHue(s.h)"
+                @click="wizard.setHue(s.h); copyValue(s.css, 'harmony-' + s.role)"
               >
                 <span class="hrole mono">{{ t('role.' + s.role) }}</span>
               </button>

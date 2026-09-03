@@ -118,6 +118,8 @@ const base = computed(() => `oklch(0.6 0.19 ${wizard.baseHue})`)
   gap: 22px;
 }
 .ccard {
+  display: flex;
+  flex-direction: column;
   border: 2px solid var(--ink);
   border-radius: var(--radius);
   background: var(--surface);
@@ -141,6 +143,10 @@ const base = computed(() => `oklch(0.6 0.19 ${wizard.baseHue})`)
   color: var(--ink-soft);
 }
 .c-body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 auto;
   padding: 22px;
   background: var(--m-scene-bg, var(--bg));
 }
