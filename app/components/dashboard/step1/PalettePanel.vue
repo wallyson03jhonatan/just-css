@@ -196,7 +196,15 @@ function copyValue(value: string, key: string) {
           <span class="lock mono">🔒 {{ t('dash.s1locked') }}</span>
         </div>
         <div class="pv-demo">
-          <SharedComponentRender render="login" />
+          <div class="pv-demo-item">
+            <SharedComponentRender render="login" />
+          </div>
+          <div class="pv-demo-item">
+            <SharedComponentRender render="signup" />
+          </div>
+          <div class="pv-demo-item">
+            <SharedComponentRender render="carousel" />
+          </div>
         </div>
       </div>
     </div>
@@ -500,11 +508,36 @@ function copyValue(value: string, key: string) {
   font-size: 12px;
   color: var(--ink-soft);
 }
+
+.preview {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
 .pv-demo {
   background: var(--bg);
   border-radius: 12px;
   padding: 20px;
+
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+
+  scrollbar-width: none; /* firefox */
+
+  ::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera */
+  }
+
+  &-item {
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+    margin-right: 12px;
+  }
 }
+
 .schemeseg {
   flex: 0 0 auto;
 }
