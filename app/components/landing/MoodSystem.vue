@@ -48,8 +48,8 @@ const tags = computed(() => (locale.value === 'pt' ? current.value.tagsPt : curr
             <p class="pv-sub">
               {{ t('pv.sub') }}
             </p>
-            <label class="pv-field">{{ t('pv.email') }}<input type="email" disabled></label>
-            <label class="pv-field">{{ t('pv.pass') }}<input type="password" disabled></label>
+            <label class="pv-field">{{ t('pv.email') }}<input type="email" disabled /></label>
+            <label class="pv-field">{{ t('pv.pass') }}<input type="password" disabled /></label>
             <button class="pv-btn" type="button">
               {{ t('pv.btn') }}
             </button>

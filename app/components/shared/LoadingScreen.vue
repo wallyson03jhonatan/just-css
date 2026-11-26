@@ -1,6 +1,7 @@
 <script setup lang="ts">
 const { t } = useI18n()
-const props = withDefaults(defineProps<{ status?: string, duration?: number }>(), {
+const props = withDefaults(defineProps<{ status?: string; duration?: number }>(), {
+  status: undefined,
   duration: 1100,
 })
 
@@ -15,29 +16,18 @@ onMounted(() => {
 
 <template>
   <Transition name="jc-fade">
-    <div
-      v-if="visible"
-      class="loading"
-      role="status"
-      :aria-label="t('loading.label')"
-    >
+    <div v-if="visible" class="loading" role="status" :aria-label="t('loading.label')">
       <span class="blob b1" aria-hidden="true" />
       <span class="blob b2" aria-hidden="true" />
       <span class="blob b3" aria-hidden="true" />
 
       <div class="stage">
-        <div class="spinner" aria-hidden="true">
-          <i /><i /><i /><i />
-        </div>
-        <div class="wordmark">
-          <span class="dot" />Just CSS
-        </div>
+        <div class="spinner" aria-hidden="true"><i /><i /><i /><i /></div>
+        <div class="wordmark"><span class="dot" />Just CSS</div>
         <div class="track">
           <div class="fill" />
         </div>
-        <div class="jc-status">
-          {{ props.status ?? t('loading.status') }}<span class="load-dots" />
-        </div>
+        <div class="jc-status">{{ props.status ?? t('loading.status') }}<span class="load-dots" /></div>
       </div>
     </div>
   </Transition>

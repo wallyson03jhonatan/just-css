@@ -49,21 +49,19 @@ function goDashboard() {
         <span v-else class="num a">{{ error.status }}</span>
       </div>
 
-      <span class="eyebrow">{{ t(is404 ? "nf.eyebrow" : "nf.eyebrowGeneric") }}</span>
-      <h1>{{ t(is404 ? "nf.title" : "nf.titleGeneric") }}</h1>
-      <p>{{ t(is404 ? "nf.text" : "nf.textGeneric") }}</p>
+      <span class="eyebrow">{{ t(is404 ? 'nf.eyebrow' : 'nf.eyebrowGeneric') }}</span>
+      <h1>{{ t(is404 ? 'nf.title' : 'nf.titleGeneric') }}</h1>
+      <p>{{ t(is404 ? 'nf.text' : 'nf.textGeneric') }}</p>
 
       <div class="cta">
-        <button class="btn" type="button" @click="goHome">
-          <Icon name="carbon:arrow-left" /> {{ t("nf.home") }}
-        </button>
+        <button class="btn" type="button" @click="goHome"><Icon name="carbon:arrow-left" /> {{ t('nf.home') }}</button>
         <button class="btn ghost" type="button" @click="goDashboard">
-          {{ t("nf.dashboard") }}
+          {{ t('nf.dashboard') }}
         </button>
       </div>
 
       <div v-if="is404" class="path">
-        {{ t("nf.requested") }} <code>{{ requestedPath }}</code>
+        {{ t('nf.requested') }} <code>{{ requestedPath }}</code>
       </div>
     </div>
   </div>

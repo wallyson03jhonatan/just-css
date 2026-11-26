@@ -22,7 +22,7 @@ describe('mood keys', () => {
 describe('mood i18n', () => {
   const locales = { pt, en } as const
 
-  it.each(Object.keys(locales))('%s.json has label, Name and Text for every mood', (loc) => {
+  it.each(Object.keys(locales))('%s.json has label, Name and Text for every mood', loc => {
     const mood = locales[loc as keyof typeof locales].mood as Record<string, string>
     for (const key of MOOD_KEYS) {
       expect(mood[key], `mood.${key}`).toBeTruthy()

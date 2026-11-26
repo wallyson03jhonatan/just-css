@@ -70,11 +70,7 @@
   --m-glow: none;
   --m-link: var(--accent);
   --m-surface: var(--surface);
-  --m-surface-img: linear-gradient(
-    160deg,
-    color-mix(in oklch, var(--accent) 6%, transparent),
-    transparent 55%
-  );
+  --m-surface-img: linear-gradient(160deg, color-mix(in oklch, var(--accent) 6%, transparent), transparent 55%);
   --m-border: none;
   --m-radius: 22px;
   --m-shadow:
@@ -98,9 +94,7 @@
   --m-badge-shadow: 3px 3px 8px color-mix(in oklch, var(--ink) 18%, transparent);
 }
 html[data-theme='dark'] [data-mood='soft'] {
-  --m-shadow:
-    10px 10px 24px oklch(0 0 0 / 0.45),
-    -8px -8px 20px oklch(1 0 0 / 0.04);
+  --m-shadow: 10px 10px 24px oklch(0 0 0 / 0.45), -8px -8px 20px oklch(1 0 0 / 0.04);
   --m-input-shadow: inset 3px 3px 7px oklch(0 0 0 / 0.4);
 }
 
@@ -116,9 +110,7 @@ html[data-theme='dark'] [data-mood='soft'] {
   --m-surface-img: linear-gradient(135deg, oklch(1 0 0 / 0.25), oklch(1 0 0 / 0.05));
   --m-border: 1px solid oklch(1 0 0 / 0.5);
   --m-radius: 20px;
-  --m-shadow:
-    0 8px 32px oklch(0.2 0.03 285 / 0.2),
-    inset 0 1px 0 oklch(1 0 0 / 0.5);
+  --m-shadow: 0 8px 32px oklch(0.2 0.03 285 / 0.2), inset 0 1px 0 oklch(1 0 0 / 0.5);
   --m-backdrop: blur(20px) saturate(1.6);
   /* Crisp structure (hard blobs + stripes) — the frost only reads when there's detail behind the glass for it to melt. */
   --m-scene-bg:
@@ -153,9 +145,7 @@ html[data-theme='dark'] [data-mood='glass'] {
   --m-surface: color-mix(in oklch, var(--surface) 30%, transparent);
   --m-surface-img: linear-gradient(135deg, oklch(1 0 0 / 0.08), transparent);
   --m-border: 1px solid oklch(1 0 0 / 0.16);
-  --m-shadow:
-    0 8px 32px oklch(0 0 0 / 0.45),
-    inset 0 1px 0 oklch(1 0 0 / 0.14);
+  --m-shadow: 0 8px 32px oklch(0 0 0 / 0.45), inset 0 1px 0 oklch(1 0 0 / 0.14);
   --m-scene-bg:
     repeating-linear-gradient(45deg, oklch(1 0 0 / 0.07) 0 6px, transparent 6px 14px),
     radial-gradient(55% 45% at 18% 12%, color-mix(in oklch, var(--accent) 55%, transparent) 0 42%, transparent 46%),
@@ -178,16 +168,10 @@ html[data-theme='dark'] [data-mood='glass'] {
   --m-glow: 0 0 6px color-mix(in oklch, var(--m-phos) 55%, transparent);
   --m-link: var(--m-phos);
   --m-surface: oklch(0.18 0.02 150);
-  --m-surface-img: repeating-linear-gradient(
-    to bottom,
-    transparent 0 2px,
-    oklch(0 0 0 / 0.25) 2px 3px
-  );
+  --m-surface-img: repeating-linear-gradient(to bottom, transparent 0 2px, oklch(0 0 0 / 0.25) 2px 3px);
   --m-border: 1px solid oklch(0.45 0.12 145);
   --m-radius: 6px;
-  --m-shadow:
-    0 0 0 3px oklch(0.28 0.05 150),
-    0 0 24px color-mix(in oklch, var(--m-phos) 22%, transparent);
+  --m-shadow: 0 0 0 3px oklch(0.28 0.05 150), 0 0 24px color-mix(in oklch, var(--m-phos) 22%, transparent);
   --m-backdrop: none;
   --m-scene-bg: initial;
   --m-btn-bg: oklch(0.26 0.06 150);
@@ -218,9 +202,7 @@ html[data-theme='dark'] [data-mood='glass'] {
   --m-surface-img: none;
   --m-border: 1px solid color-mix(in oklch, var(--line) 80%, var(--ink));
   --m-radius: 8px;
-  --m-shadow:
-    0 1px 2px oklch(0.2 0.02 285 / 0.06),
-    0 1px 3px oklch(0.2 0.02 285 / 0.1);
+  --m-shadow: 0 1px 2px oklch(0.2 0.02 285 / 0.06), 0 1px 3px oklch(0.2 0.02 285 / 0.1);
   --m-backdrop: none;
   --m-scene-bg: initial;
   --m-btn-bg: var(--accent);
@@ -239,7 +221,5 @@ html[data-theme='dark'] [data-mood='glass'] {
   --m-badge-shadow: 0 1px 2px oklch(0 0 0 / 0.08);
 }
 html[data-theme='dark'] [data-mood='natural'] {
-  --m-shadow:
-    0 1px 2px oklch(0 0 0 / 0.35),
-    0 1px 3px oklch(0 0 0 / 0.45);
+  --m-shadow: 0 1px 2px oklch(0 0 0 / 0.35), 0 1px 3px oklch(0 0 0 / 0.45);
 }

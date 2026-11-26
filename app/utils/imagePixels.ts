@@ -2,10 +2,7 @@
 export const SAMPLE_MAX_SIDE = 128
 
 // Only place touching canvas — happy-dom has no canvas adapter, so this is the sole test-mock seam.
-export async function decodeImagePixels(
-  file: Blob,
-  maxSide: number = SAMPLE_MAX_SIDE,
-): Promise<Uint8ClampedArray> {
+export async function decodeImagePixels(file: Blob, maxSide: number = SAMPLE_MAX_SIDE): Promise<Uint8ClampedArray> {
   // createImageBitmap decodes off-thread; its rejection is already the "undecodable image" signal.
   const bitmap = await createImageBitmap(file)
   try {
@@ -27,8 +24,7 @@ export async function decodeImagePixels(
     ctx.drawImage(bitmap, 0, 0, w, h)
 
     return ctx.getImageData(0, 0, w, h).data
-  }
-  finally {
+  } finally {
     bitmap.close?.()
   }
 }

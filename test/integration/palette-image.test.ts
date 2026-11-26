@@ -34,8 +34,7 @@ const EXPECTED_HUE = EXPECTED[0]!.h
 const titles = (
   wrapper: { findAll: (s: string) => { attributes: (a: string) => string | undefined }[] },
   sel: string,
-) =>
-  wrapper.findAll(sel).map(el => el.attributes('title'))
+) => wrapper.findAll(sel).map(el => el.attributes('title'))
 
 const imageFile = (type = 'image/png') => new File(['x'], 'shot.png', { type })
 
@@ -103,11 +102,7 @@ describe('step 1 image extraction', () => {
     expect(wizard.baseHue).toBe(EXPECTED_HUE)
     expect(wizard.baseHue).not.toBe(305)
     // The PRIMARY is what seeds the base, so only it starts marked.
-    expect(wrapper.findAll('.img-swatch').map(s => s.classes('on'))).toEqual([
-      true,
-      false,
-      false,
-    ])
+    expect(wrapper.findAll('.img-swatch').map(s => s.classes('on'))).toEqual([true, false, false])
     expect(wrapper.find('.imgtab').classes()).not.toContain('drop')
     expect(wrapper.find('.img-thumb').exists()).toBe(true)
     expect(wrapper.find('.img-busy').exists()).toBe(false)

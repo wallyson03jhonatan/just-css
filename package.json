@@ -11,6 +11,8 @@
     "postinstall": "nuxt prepare",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:unit": "vitest run --project unit",
@@ -38,8 +40,10 @@
     "@types/culori": "^4.0.1",
     "@types/node": "^26.1.1",
     "@vue/test-utils": "^2.4.11",
+    "eslint-config-prettier": "^10.1.8",
     "happy-dom": "^20.10.6",
     "husky": "^9.1.7",
+    "prettier": "^3.10.1",
     "vitest": "^4.1.9"
   }
 }
