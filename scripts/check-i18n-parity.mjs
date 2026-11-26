@@ -1,7 +1,6 @@
 import { readFileSync } from 'node:fs'
 
-const load = locale =>
-  JSON.parse(readFileSync(new URL(`../i18n/locales/${locale}.json`, import.meta.url), 'utf8'))
+const load = locale => JSON.parse(readFileSync(new URL(`../i18n/locales/${locale}.json`, import.meta.url), 'utf8'))
 
 const flatten = (obj, prefix = '') =>
   Object.entries(obj).flatMap(([key, value]) =>

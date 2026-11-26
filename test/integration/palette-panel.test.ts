@@ -7,8 +7,7 @@ import { buildContrast, buildPalette, buildScale } from '~/utils/palette'
 const titles = (
   wrapper: { findAll: (s: string) => { attributes: (a: string) => string | undefined }[] },
   sel: string,
-) =>
-  wrapper.findAll(sel).map(el => el.attributes('title'))
+) => wrapper.findAll(sel).map(el => el.attributes('title'))
 
 describe('step 1 palette panel', () => {
   beforeEach(() => {
@@ -21,9 +20,7 @@ describe('step 1 palette panel', () => {
 
     expect(wizard.baseHue).toBe(305)
     expect(titles(wrapper, '.scale .chip')).toEqual(buildScale(305).map(s => s.css))
-    expect(titles(wrapper, '.harmony .hcolor')).toEqual(
-      buildPalette(305, 'analogous').colors.map(c => c.css),
-    )
+    expect(titles(wrapper, '.harmony .hcolor')).toEqual(buildPalette(305, 'analogous').colors.map(c => c.css))
     expect(wrapper.findAll('.contrast .crow')).toHaveLength(3)
   })
 
@@ -63,9 +60,7 @@ describe('step 1 palette panel', () => {
       await buttons[i]!.trigger('click')
 
       expect(useWizardStore().scheme).toBe(scheme)
-      expect(buttons.map(b => b.attributes('aria-pressed'))).toEqual(
-        schemes.map((_, j) => String(j === i)),
-      )
+      expect(buttons.map(b => b.attributes('aria-pressed'))).toEqual(schemes.map((_, j) => String(j === i)))
 
       const trio = titles(wrapper, '.harmony .hcolor')
       expect(trio).toEqual(buildPalette(305, scheme).colors.map(c => c.css))
@@ -100,8 +95,6 @@ describe('step 1 palette panel', () => {
 
     await tabs[0]!.trigger('click')
     expect(wrapper.find('.hueval').text()).toBe('hue 250°')
-    expect(titles(wrapper, '.harmony .hcolor')).toEqual(
-      buildPalette(250, 'split-complementary').colors.map(c => c.css),
-    )
+    expect(titles(wrapper, '.harmony .hcolor')).toEqual(buildPalette(250, 'split-complementary').colors.map(c => c.css))
   })
 })

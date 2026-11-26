@@ -63,7 +63,9 @@ const features = [
   background: var(--surface);
   padding: 28px;
   box-shadow: 5px 5px 0 var(--ink);
-  transition: transform 0.2s, box-shadow 0.2s;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
 }
 .card:hover {
   transform: translate(-2px, -2px);

@@ -69,6 +69,15 @@ if ! npx vitest run </dev/null; then
   exit 1
 fi
 
+# ---- Prettier ----------------------------------------------------------------
+UNFORMATTED=$(npx prettier --list-different . 2>/dev/null </dev/null || true)
+if [ -n "$UNFORMATTED" ]; then
+  error "Files not formatted with Prettier."
+  printf '%s\n' "$UNFORMATTED" | while read -r l; do hint "$l"; done
+  hint  "Run: npm run format"
+  exit 1
+fi
+
 # ---- Eslint ------------------------------------------------------------------
 if ! npx eslint . --max-warnings=0 </dev/null; then
   error "Eslint failed."

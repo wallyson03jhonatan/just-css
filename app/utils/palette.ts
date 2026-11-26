@@ -98,7 +98,7 @@ function grade(ratio: number, kind: 'text' | 'large' | 'ui'): ContrastGrade {
   return ratio >= 3 ? 'AA' : 'fail'
 }
 
-const CONTRAST_ROWS: { nameKey: string, l: number, kind: 'text' | 'large' | 'ui' }[] = [
+const CONTRAST_ROWS: { nameKey: string; l: number; kind: 'text' | 'large' | 'ui' }[] = [
   { nameKey: 'text', l: 0.6, kind: 'text' },
   { nameKey: 'large', l: 0.68, kind: 'large' },
   { nameKey: 'ui', l: 0.52, kind: 'ui' },

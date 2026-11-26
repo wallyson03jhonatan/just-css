@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-**Related docs:** [README.md](README.md) (overview + quickstart) · [CLAUDE-DESIGN.md](CLAUDE-DESIGN.md) (visual design-system reference) 
+**Related docs:** [README.md](README.md) (overview + quickstart) · [CLAUDE-DESIGN.md](CLAUDE-DESIGN.md) (visual design-system reference)
 
 ## What this is
 
@@ -25,7 +25,13 @@ npm run test             # single run, both projects
 npm run test:watch       # watch mode
 npm run test:unit        # only the `unit` project (node env, pure logic)
 npm run test:integration # only the `integration` project (Nuxt runtime, real flows)
+
+npm run lint             # eslint (code quality only, no formatting rules)
+npm run format           # prettier --write .
+npm run format:check     # prettier --check . (also enforced by the pre-push hook)
 ```
+
+**Formatting is Prettier's job, linting is ESLint's** — the split the Nuxt ESLint docs recommend. `.prettierrc` holds the style (no semicolons, single quotes, trailing commas, width 120); `eslint-config-prettier` is the last entry in `eslint.config.mjs` and switches off every ESLint rule that would fight it. Don't re-add `eslint.config.stylistic` in `nuxt.config.ts` or layout rules like `max-len` / `vue/max-attributes-per-line`.
 
 Run a single test file: `npx vitest run test/unit/palette.test.ts`. Filter by name: `npx vitest -t "each harmony scheme yields its own trio"`.
 
@@ -36,7 +42,7 @@ Run a single test file: `npx vitest run test/unit/palette.test.ts`. Filter by na
 - **`unit`** (`test/unit/`, node) — pure functions and data contracts in isolation. No Nuxt runtime. Has its own `test/unit/tsconfig.json` (extends the generated node config, re-enables `types: ['node']` for `node:fs`).
 - **`integration`** (`test/integration/`, `environment: 'nuxt'` via `defineVitestProject` + happy-dom) — runs inside a simulated Nuxt runtime with **auto-imports** available (`useI18n`, `useWizardStore`, …). Mount with `mountSuspended` / stub imports with `mockNuxtImport`, both from `@nuxt/test-utils/runtime`. No real server.
 
-`environment: 'nuxt'` is the *environment* name from `@nuxt/test-utils` — unrelated to the project name, which is `integration`.
+`environment: 'nuxt'` is the _environment_ name from `@nuxt/test-utils` — unrelated to the project name, which is `integration`.
 
 **Writing integration tests:** assert **multiple states**, not one render. A test drives the real store and checks what the DOM does across the transitions (`wizard-flow.test.ts` walks steps 1→2→3 and back; `palette-panel.test.ts` moves the hue slider, cycles all 3 harmony schemes, applies a preset). Two rules:
 
@@ -64,7 +70,7 @@ Nuxt 4 with `srcDir` = `app/`. Rely on auto-imports — do **not** add manual im
 
 ## Comments
 
-Comments are forbidden unless strictly necessary. When one is necessary, it must fit on a single line, and it must say *why*, never *what*.
+Comments are forbidden unless strictly necessary. When one is necessary, it must fit on a single line, and it must say _why_, never _what_.
 
 ## Mock vs. real (important)
 
@@ -91,5 +97,8 @@ All three are pure and deterministic — that is what `test/unit/palette.test.ts
 - **`baseHue` is an integer everywhere.** The slider is `step=1`, preset/swatch highlighting compares it with `===`, and `.hueval` prints it raw. `extractColors` already emits an integer `h`, so nothing downstream needs to round — keep it that way, or the auto-selected swatch silently stops matching `.on`. Round **once, from the raw hue**: pure green is `142.4954`, so `Math.round` gives 142 but rounding through `round(h, 1)` first gives 143. Related: `palette.ts` clamps chroma at full hue precision but prints `round(h, 1)`, so a fractional hue could print a color just outside the gamut; integers avoid it entirely.
 - **`URL.createObjectURL` in the integration env is Node's**, not happy-dom's, and it rejects a happy-dom `File`. `test/integration/palette-image.test.ts` shims it in two lines — needed by any test that mounts something using `useObjectUrl`.
 - **OG image is disabled** (`ogImage: { enabled: false }` in `nuxt.config.ts`) — `@nuxtjs/seo` → `nuxt-og-image` needs a native renderer (`@takumi-rs/core`) that isn't installed. Re-enable once an OG template is defined.
-- **`typescript.tsConfig.include` in `nuxt.config.ts` is load-bearing.** `@nuxt/kit` hardcodes `test/nuxt/**/*` into the generated `.nuxt/tsconfig.app.json`; since our tests live in `test/integration/`, that entry adds them back. Remove it and every auto-import in `test/integration/` loses its types (the tests still *run* — only TS/editor breaks).
+- **`typescript.tsConfig.include` in `nuxt.config.ts` is load-bearing.** `@nuxt/kit` hardcodes `test/nuxt/**/*` into the generated `.nuxt/tsconfig.app.json`; since our tests live in `test/integration/`, that entry adds them back. Remove it and every auto-import in `test/integration/` loses its types (the tests still _run_ — only TS/editor breaks).
+- **No multi-statement inline handlers in templates.** With `semi: false`, Prettier splits `@click="a(); b()"` into one statement per line, which the Vue compiler rejects (`Error parsing JavaScript expression`). Move them into a function in `<script setup>` (e.g. `pickSwatch` / `applyPreset` in `PalettePanel.vue`).
+- **On Windows, run Vitest from an uppercase drive path (`C:\…`).** Launched from `c:\…` (Git Bash's `/c/…` resolves to lowercase), Vite loads two copies of Vitest and every suite fails with `Vitest failed to find the runner` / `Cannot read properties of undefined (reading 'config')`.
+- **The step 1 preview carousel lists every entry in `components.json`** (`DashboardStep1PreviewCarousel`). Its interval starts in `onMounted` on purpose — one started during SSR would never be cleared. Integration tests fake only `setInterval`/`clearInterval`, so `mountSuspended` still resolves.
 - `vite.optimizeDeps.include` in `nuxt.config.ts` pre-bundles `@unhead/schema-org/vue` + Vue devtools to silence the dev-time "discovered new dependencies at runtime" reload. Leave it unless those deps change.

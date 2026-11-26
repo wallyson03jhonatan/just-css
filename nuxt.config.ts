@@ -1,5 +1,4 @@
 export default defineNuxtConfig({
-
   modules: [
     '@nuxt/image',
     '@nuxt/icon',
@@ -32,12 +31,7 @@ export default defineNuxtConfig({
   // Pre-bundles deps Vite only discovers at runtime, avoiding the dev-time "discovered new dependencies" reload.
   vite: {
     optimizeDeps: {
-      include: [
-        '@unhead/schema-org/vue',
-        '@vue/devtools-core',
-        '@vue/devtools-kit',
-        'culori',
-      ],
+      include: ['@unhead/schema-org/vue', '@vue/devtools-core', '@vue/devtools-kit', 'culori'],
     },
   },
 
@@ -45,17 +39,6 @@ export default defineNuxtConfig({
   typescript: {
     tsConfig: { include: ['../test/integration/**/*'] },
     strict: true,
-  },
-
-  eslint: {
-    config: {
-      stylistic: {
-        indent: 2,
-        semi: false,
-        quotes: 'single',
-
-      },
-    },
   },
 
   fonts: {

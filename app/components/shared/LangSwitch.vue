@@ -30,7 +30,7 @@ const switchLocalePath = useSwitchLocalePath()
   height: 40px;
   transition: 0.2s;
 }
-.seg-link[aria-current="true"] {
+.seg-link[aria-current='true'] {
   background: var(--accent);
   color: #fff;
 }

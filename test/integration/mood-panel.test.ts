@@ -16,7 +16,7 @@ describe('DashboardStep2MoodPanel', () => {
     const wizard = useWizardStore()
     expect(wizard.mood).toBe('neobrutal')
 
-    const terminalCard = wrapper.find('[data-mood=\'terminal\']')
+    const terminalCard = wrapper.find("[data-mood='terminal']")
     await terminalCard.find('button').trigger('click')
 
     expect(wizard.mood).toBe('terminal')

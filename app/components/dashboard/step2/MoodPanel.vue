@@ -17,13 +17,7 @@ const wizard = useWizardStore()
     </header>
 
     <div class="mgrid">
-      <article
-        v-for="m in moods"
-        :key="m.key"
-        class="mcard"
-        :class="{ on: wizard.mood === m.key }"
-        :data-mood="m.key"
-      >
+      <article v-for="m in moods" :key="m.key" class="mcard" :class="{ on: wizard.mood === m.key }" :data-mood="m.key">
         <div class="mprev">
           <span class="mp-card">
             <i class="mp-line w1" />
@@ -35,11 +29,7 @@ const wizard = useWizardStore()
           <h3>{{ t(`mood.${m.key}Name`) }}</h3>
           <p>{{ t(`mood.${m.key}Text`) }}</p>
           <div class="tags">
-            <span
-              v-for="tag in (locale === 'pt' ? m.tagsPt : m.tags)"
-              :key="tag"
-              class="tag-chip mono"
-            >{{ tag }}</span>
+            <span v-for="tag in locale === 'pt' ? m.tagsPt : m.tags" :key="tag" class="tag-chip mono">{{ tag }}</span>
           </div>
           <button
             class="btn sm"
@@ -88,7 +78,9 @@ const wizard = useWizardStore()
   background: var(--surface);
   overflow: hidden;
   box-shadow: 5px 5px 0 var(--ink);
-  transition: transform 0.2s, box-shadow 0.2s;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
 }
 .mcard.on {
   box-shadow: 8px 8px 0 var(--accent);

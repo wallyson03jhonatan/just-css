@@ -10,7 +10,7 @@ const scale = computed(() => buildScale(wizard.baseHue))
 const contrast = computed(() => buildContrast(wizard.baseHue))
 const base = computed(() => wizard.primary)
 
-const schemes: { key: HarmonyScheme, labelKey: string }[] = [
+const schemes: { key: HarmonyScheme; labelKey: string }[] = [
   { key: 'analogous', labelKey: 'scheme.analogous' },
   { key: 'triadic', labelKey: 'scheme.triadic' },
   { key: 'split-complementary', labelKey: 'scheme.split' },
@@ -22,11 +22,12 @@ const presetList = (presetsData as Preset[]).map(p => ({
   chips: buildPalette(p.hue, p.scheme).colors.map(c => c.css),
 }))
 
-const tokens = computed(() =>
-  ':root {\n'
-  + scale.value.map(s => `  --primary-${s.step}: ${s.css};`).join('\n')
-  + `\n  --accent: ${wizard.accent};`
-  + `\n  --accent-2: ${wizard.accent2};\n}`,
+const tokens = computed(
+  () =>
+    ':root {\n' +
+    scale.value.map(s => `  --primary-${s.step}: ${s.css};`).join('\n') +
+    `\n  --accent: ${wizard.accent};` +
+    `\n  --accent-2: ${wizard.accent2};\n}`,
 )
 
 const dropRef = ref<HTMLElement | null>(null)
@@ -47,9 +48,7 @@ function onPick(e: Event) {
 function onClear(e: Event) {
   clear()
   // Without this, re-picking the SAME file fires no `change`.
-  const input = (e.currentTarget as HTMLElement)
-    .closest('.imgtab')
-    ?.querySelector<HTMLInputElement>('.img-file')
+  const input = (e.currentTarget as HTMLElement).closest('.imgtab')?.querySelector<HTMLInputElement>('.img-file')
   if (input) input.value = ''
 }
 
@@ -59,6 +58,15 @@ const copiedKey = ref('')
 function copyValue(value: string, key: string) {
   copy(value)
   copiedKey.value = key
+}
+
+function pickSwatch(s: { h: number; css: string; role: string }) {
+  wizard.setHue(s.h)
+  copyValue(s.css, 'harmony-' + s.role)
+}
+function applyPreset(p: Preset) {
+  wizard.setHue(p.hue)
+  wizard.setScheme(p.scheme)
 }
 </script>
 
@@ -100,7 +108,7 @@ function copyValue(value: string, key: string) {
             max="360"
             :style="{ accentColor: base }"
             aria-label="hue"
-          >
+          />
           <code class="mono hueval">hue {{ wizard.baseHue }}°</code>
         </div>
 
@@ -118,34 +126,19 @@ function copyValue(value: string, key: string) {
             <span class="muted">{{ t('dash.s1drophint') }}</span>
             <label class="img-pick btn sm ghost">
               {{ t('dash.s1imgpick') }}
-              <input
-                class="img-file"
-                type="file"
-                accept="image/*"
-                @change="onPick"
-              >
+              <input class="img-file" type="file" accept="image/*" @change="onPick" />
             </label>
             <p v-if="busy" class="img-busy mono">
               {{ t('dash.s1imgbusy') }}
             </p>
-            <p
-              v-else-if="error"
-              class="img-error"
-              :data-err="error"
-              role="alert"
-            >
+            <p v-else-if="error" class="img-error" :data-err="error" role="alert">
               {{ t('dash.s1imgerr' + error) }}
             </p>
           </template>
 
           <template v-else>
             <div class="img-head">
-              <img
-                v-if="previewUrl"
-                class="img-thumb"
-                :src="previewUrl"
-                :alt="t('dash.s1imgalt')"
-              >
+              <img v-if="previewUrl" class="img-thumb" :src="previewUrl" :alt="t('dash.s1imgalt')" />
               <div class="img-info">
                 <span class="mono">{{ t('dash.s1imgcolors') }}</span>
                 <span class="muted">{{ t('dash.s1imgapply') }}</span>
@@ -165,7 +158,7 @@ function copyValue(value: string, key: string) {
                 :title="s.css"
                 :data-role="s.role"
                 :aria-label="s.css"
-                @click="wizard.setHue(s.h); copyValue(s.css, 'harmony-' + s.role)"
+                @click="pickSwatch(s)"
               >
                 <span class="hrole mono">{{ t('role.' + s.role) }}</span>
               </button>
@@ -179,7 +172,7 @@ function copyValue(value: string, key: string) {
             :key="p.name"
             class="preset"
             :class="{ on: wizard.baseHue === p.hue && wizard.scheme === p.scheme }"
-            @click="wizard.setHue(p.hue); wizard.setScheme(p.scheme)"
+            @click="applyPreset(p)"
           >
             <span class="chips">
               <i v-for="(c, i) in p.chips" :key="i" :style="{ background: c }" />
@@ -195,9 +188,7 @@ function copyValue(value: string, key: string) {
           <h3>{{ t('dash.s1preview') }}</h3>
           <span class="lock mono">🔒 {{ t('dash.s1locked') }}</span>
         </div>
-        <div class="pv-demo">
-          <SharedComponentRender render="login" />
-        </div>
+        <DashboardStep1PreviewCarousel />
       </div>
     </div>
 
@@ -500,11 +491,14 @@ function copyValue(value: string, key: string) {
   font-size: 12px;
   color: var(--ink-soft);
 }
-.pv-demo {
-  background: var(--bg);
-  border-radius: 12px;
-  padding: 20px;
+
+.preview {
+  width: 100%;
+  min-width: 0;
+  max-width: 600px;
+  margin: 0 auto;
 }
+
 .schemeseg {
   flex: 0 0 auto;
 }

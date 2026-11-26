@@ -10,13 +10,9 @@ const code = computed(() => {
     return ':root {\n' + scale.map(s => `  --primary-${s.step}: ${s.css};`).join('\n') + '\n}'
   }
   if (fmt.value === 'tw') {
-    return 'colors: {\n  primary: {\n'
-      + scale.map(s => `    ${s.step}: '${s.css}',`).join('\n')
-      + '\n  }\n}'
+    return 'colors: {\n  primary: {\n' + scale.map(s => `    ${s.step}: '${s.css}',`).join('\n') + '\n  }\n}'
   }
-  return '{\n  "primary": {\n'
-    + scale.map(s => `    "${s.step}": { "value": "${s.css}" },`).join('\n')
-    + '\n  }\n}'
+  return '{\n  "primary": {\n' + scale.map(s => `    "${s.step}": { "value": "${s.css}" },`).join('\n') + '\n  }\n}'
 })
 
 const { copy, copied } = useClipboard({ source: code })
@@ -41,12 +37,7 @@ const tabs = [
       <div class="code-card">
         <div class="code-bar">
           <div class="seg">
-            <button
-              v-for="tb in tabs"
-              :key="tb.key"
-              :aria-pressed="fmt === tb.key"
-              @click="fmt = tb.key"
-            >
+            <button v-for="tb in tabs" :key="tb.key" :aria-pressed="fmt === tb.key" @click="fmt = tb.key">
               {{ tb.label }}
             </button>
           </div>

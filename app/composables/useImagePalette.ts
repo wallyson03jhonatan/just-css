@@ -3,7 +3,7 @@ import type { ImageColor } from '~/utils/extract'
 export type ImagePaletteError = '' | 'type' | 'decode' | 'gray'
 
 // `file` is only set on success — `file !== null` ⟺ swatches exist. Doesn't touch the store; `accept` returns the hue.
-export function useImagePalette(options: { k?: number, maxSide?: number } = {}) {
+export function useImagePalette(options: { k?: number; maxSide?: number } = {}) {
   const file = ref<File | null>(null)
   const swatches = ref<ImageColor[]>([])
   const busy = ref(false)
@@ -30,12 +30,10 @@ export function useImagePalette(options: { k?: number, maxSide?: number } = {}) 
       swatches.value = palette
       error.value = ''
       return palette[0]!.h
-    }
-    catch {
+    } catch {
       error.value = 'decode'
       return null
-    }
-    finally {
+    } finally {
       busy.value = false
     }
   }

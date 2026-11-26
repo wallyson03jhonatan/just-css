@@ -24,9 +24,7 @@ const base = computed(() => `oklch(0.6 0.19 ${wizard.baseHue})`)
         <span class="mlabel mono">{{ t('dash.s3mood') }}</span>
         <span class="moodpill">{{ t(`mood.${wizard.mood}Name`) }}</span>
       </div>
-      <button class="btn sm" type="button">
-        <Icon name="carbon:download" /> {{ t('dash.s3dlall') }}
-      </button>
+      <button class="btn sm" type="button"><Icon name="carbon:download" /> {{ t('dash.s3dlall') }}</button>
     </div>
 
     <div class="cgrid">
@@ -40,15 +38,9 @@ const base = computed(() => `oklch(0.6 0.19 ${wizard.baseHue})`)
           <SharedComponentRender :render="c.render" />
         </div>
         <footer class="c-foot">
-          <button class="chip-btn" type="button">
-            <Icon name="carbon:copy" /> {{ t('dash.copy') }}
-          </button>
-          <button class="chip-btn" type="button">
-            <Icon name="carbon:code" /> {{ t('dash.code') }}
-          </button>
-          <button class="chip-btn" type="button">
-            <Icon name="carbon:image" /> {{ t('dash.png') }}
-          </button>
+          <button class="chip-btn" type="button"><Icon name="carbon:copy" /> {{ t('dash.copy') }}</button>
+          <button class="chip-btn" type="button"><Icon name="carbon:code" /> {{ t('dash.code') }}</button>
+          <button class="chip-btn" type="button"><Icon name="carbon:image" /> {{ t('dash.png') }}</button>
         </footer>
       </article>
     </div>

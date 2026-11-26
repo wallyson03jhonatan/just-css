@@ -1,11 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { inGamut, parse, wcagContrast } from 'culori'
-import {
-  buildScale,
-  buildPalette,
-  buildContrast,
-  type HarmonyScheme,
-} from '../../app/utils/palette'
+import { buildScale, buildPalette, buildContrast, type HarmonyScheme } from '../../app/utils/palette'
 
 const rgbInGamut = inGamut('rgb')
 const displayable = (css: string) => rgbInGamut(parse(css)!)
@@ -37,8 +32,7 @@ describe('buildScale', () => {
 })
 
 describe('buildPalette', () => {
-  const hues = (scheme: HarmonyScheme, base: number) =>
-    buildPalette(base, scheme).colors.map(c => c.hue)
+  const hues = (scheme: HarmonyScheme, base: number) => buildPalette(base, scheme).colors.map(c => c.hue)
 
   it('returns exactly 3 roles', () => {
     const p = buildPalette(305, 'triadic')
@@ -81,10 +75,16 @@ describe('buildContrast', () => {
     for (const hue of [0, 95, 200, 250, 305]) {
       for (const row of buildContrast(hue)) {
         const [aaa, aa] = thresholds[row.nameKey as keyof typeof thresholds]
-        const expected
-          = row.nameKey === 'ui'
-            ? row.ratio >= aa ? 'AA' : 'fail'
-            : row.ratio >= aaa ? 'AAA' : row.ratio >= aa ? 'AA' : 'fail'
+        const expected =
+          row.nameKey === 'ui'
+            ? row.ratio >= aa
+              ? 'AA'
+              : 'fail'
+            : row.ratio >= aaa
+              ? 'AAA'
+              : row.ratio >= aa
+                ? 'AA'
+                : 'fail'
         expect(row.grade).toBe(expected)
       }
     }

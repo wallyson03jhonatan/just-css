@@ -6,21 +6,11 @@ const wizard = useWizardStore()
 <template>
   <nav class="bnav">
     <div class="wrap bnav-inner">
-      <button
-        class="btn ghost"
-        type="button"
-        :disabled="wizard.step === 1"
-        @click="wizard.prev()"
-      >
+      <button class="btn ghost" type="button" :disabled="wizard.step === 1" @click="wizard.prev()">
         ← {{ t('dash.back') }}
       </button>
       <span class="prog mono">{{ wizard.step }} / 3</span>
-      <button
-        class="btn"
-        type="button"
-        :disabled="wizard.step === 3"
-        @click="wizard.next()"
-      >
+      <button class="btn" type="button" :disabled="wizard.step === 3" @click="wizard.next()">
         {{ t('dash.next') }} →
       </button>
     </div>

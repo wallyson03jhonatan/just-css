@@ -2,7 +2,7 @@
 
 Visual design-system reference for Just CSS. Read this before touching styles so new UI stays consistent. Source of truth is the CSS itself — [app/assets/css/tokens.css](app/assets/css/tokens.css) and [app/assets/css/base.css](app/assets/css/base.css); this doc summarizes it.
 
-> **Two color systems, don't confuse them.** The tokens below style *the app*. The palette the user *generates* (OKLCH 50–950) is separate, produced at runtime from `useWizardStore().baseHue` — currently mocked in [app/utils/palette.ts](app/utils/palette.ts).
+> **Two color systems, don't confuse them.** The tokens below style _the app_. The palette the user _generates_ (OKLCH 50–950) is separate, produced at runtime from `useWizardStore().baseHue` — currently mocked in [app/utils/palette.ts](app/utils/palette.ts).
 
 ## Design tokens
 
@@ -10,15 +10,15 @@ All colors are OKLCH. Defined in `:root`; dark mode re-declares the **same names
 
 ### Semantic tokens (theme-aware)
 
-| Token | Light | Role |
-|---|---|---|
-| `--bg` | `oklch(0.99 0.012 95)` | page background |
-| `--surface` | `oklch(1 0 0)` | cards / containers |
-| `--surface-2` | `oklch(0.975 0.014 95)` | secondary surface, alt sections |
-| `--ink` | `oklch(0.22 0.03 285)` | primary text + neobrutal borders/shadow |
-| `--ink-soft` | `oklch(0.46 0.03 285)` | muted text |
-| `--line` | `oklch(0.9 0.02 285)` | thin borders, dividers |
-| `--shadow` | `oklch(0.22 0.03 285 / 0.1)` | soft shadow base |
+| Token         | Light                        | Role                                    |
+| ------------- | ---------------------------- | --------------------------------------- |
+| `--bg`        | `oklch(0.99 0.012 95)`       | page background                         |
+| `--surface`   | `oklch(1 0 0)`               | cards / containers                      |
+| `--surface-2` | `oklch(0.975 0.014 95)`      | secondary surface, alt sections         |
+| `--ink`       | `oklch(0.22 0.03 285)`       | primary text + neobrutal borders/shadow |
+| `--ink-soft`  | `oklch(0.46 0.03 285)`       | muted text                              |
+| `--line`      | `oklch(0.9 0.02 285)`        | thin borders, dividers                  |
+| `--shadow`    | `oklch(0.22 0.03 285 / 0.1)` | soft shadow base                        |
 
 Dark overrides: `--bg` `oklch(0.19 0.025 285)`, `--surface` `oklch(0.235 0.028 285)`, `--surface-2` `oklch(0.27 0.03 285)`, `--ink` `oklch(0.96 0.01 285)`, `--ink-soft` `oklch(0.74 0.02 285)`, `--line` `oklch(0.34 0.03 285)`, `--shadow` `oklch(0 0 0 / 0.4)`.
 
@@ -55,14 +55,14 @@ Used in [HeroSection.vue](app/components/landing/HeroSection.vue), [step1/Palett
 
 Six moods restyle the same markup via a `data-mood="..."` attribute on a wrapper. **Single source of truth: [moods.css](app/assets/css/moods.css)** — each `[data-mood='<key>']` block defines the full `--m-*` token contract (surface, border, radius, shadow, backdrop, font, ink, glow, link, scene-bg, btn-\*, input-\*, badge-\*). Preview components consume `var(--m-*, <neobrutal fallback>)` in their own scoped CSS; **no per-mood CSS lives outside moods.css**. Keys come from `MOOD_KEYS` in [app/utils/moods.ts](app/utils/moods.ts), kept in sync with [app/mock/moods.json](app/mock/moods.json) by a unit test.
 
-| Mood | Identity | Card treatment |
-|---|---|---|
-| `minimal` | whitespace, thin lines, calm | `1px solid var(--line)`, 14px radius, **no shadow** |
-| `neobrutal` | thick borders, offset shadow, solid color | `2px solid var(--ink)`, offset `Npx Npx 0 var(--ink)` (also the `var()` fallback everywhere) |
-| `soft` | gradients, inner shadow, pastels | **borderless**, 22px radius, neumorphic dual shadow + `inset` input shadows via `color-mix(in oklch, …)` |
-| `glass` | blur, transparency, depth | translucent surface + `backdrop-filter: blur(16px)`, 1px white-alpha border, gradient scene behind (`--m-scene-bg`); `@supports not (backdrop-filter…)` falls back to near-opaque surface |
-| `terminal` | monospace, scanlines, phosphor green | self-dark (same in both themes): `--mono` font, phosphor green ~11:1 on near-black (AAA), static scanlines via `repeating-linear-gradient` background, glow `text-shadow` — no flicker animation |
-| `natural` | subtle borders, small radius, muted tones | shadcn-like: `1px` subtle border, 8px radius, small layered shadow |
+| Mood        | Identity                                  | Card treatment                                                                                                                                                                                   |
+| ----------- | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `minimal`   | whitespace, thin lines, calm              | `1px solid var(--line)`, 14px radius, **no shadow**                                                                                                                                              |
+| `neobrutal` | thick borders, offset shadow, solid color | `2px solid var(--ink)`, offset `Npx Npx 0 var(--ink)` (also the `var()` fallback everywhere)                                                                                                     |
+| `soft`      | gradients, inner shadow, pastels          | **borderless**, 22px radius, neumorphic dual shadow + `inset` input shadows via `color-mix(in oklch, …)`                                                                                         |
+| `glass`     | blur, transparency, depth                 | translucent surface + `backdrop-filter: blur(16px)`, 1px white-alpha border, gradient scene behind (`--m-scene-bg`); `@supports not (backdrop-filter…)` falls back to near-opaque surface        |
+| `terminal`  | monospace, scanlines, phosphor green      | self-dark (same in both themes): `--mono` font, phosphor green ~11:1 on near-black (AAA), static scanlines via `repeating-linear-gradient` background, glow `text-shadow` — no flicker animation |
+| `natural`   | subtle borders, small radius, muted tones | shadcn-like: `1px` subtle border, 8px radius, small layered shadow                                                                                                                               |
 
 Dark theme: `soft`, `glass`, `natural` re-declare shadow/alpha tokens under `html[data-theme='dark'] [data-mood='…']`; `terminal` is self-contained; `minimal`/`neobrutal` use theme-aware semantic vars.
 
@@ -70,15 +70,15 @@ Consumers: [MoodSystem.vue](app/components/landing/MoodSystem.vue) (landing demo
 
 ## Buttons & controls (`base.css`)
 
-| Class | Use | Key styles |
-|---|---|---|
-| `.btn` | primary | `2px solid var(--ink)`, `var(--accent)` bg, `#fff`, radius 12px, shadow `4px 4px 0`, `11px 20px` |
-| `.btn.ghost` | secondary | `var(--surface)` bg, `var(--ink)` text |
-| `.btn.sm` | compact | `8px 14px`, 14px, shadow `3px 3px 0` |
-| `.btn:disabled` | — | opacity `0.45`, no transform |
-| `.icon-btn` | icon-only | `40×40`, radius 11px, **`1px solid var(--line)`** (thin, not neobrutal); hover → border `var(--accent)` |
-| `.seg` + `.seg button` | segmented tabs | `1px solid var(--line)` group; mono 12.5px; `[aria-pressed='true']` → `var(--accent)` bg, `#fff` |
-| `.r-btn` / `.r-btn.ghost` | inside rendered demos | neobrutal button, shadow `3px 3px 0` |
+| Class                     | Use                   | Key styles                                                                                              |
+| ------------------------- | --------------------- | ------------------------------------------------------------------------------------------------------- |
+| `.btn`                    | primary               | `2px solid var(--ink)`, `var(--accent)` bg, `#fff`, radius 12px, shadow `4px 4px 0`, `11px 20px`        |
+| `.btn.ghost`              | secondary             | `var(--surface)` bg, `var(--ink)` text                                                                  |
+| `.btn.sm`                 | compact               | `8px 14px`, 14px, shadow `3px 3px 0`                                                                    |
+| `.btn:disabled`           | —                     | opacity `0.45`, no transform                                                                            |
+| `.icon-btn`               | icon-only             | `40×40`, radius 11px, **`1px solid var(--line)`** (thin, not neobrutal); hover → border `var(--accent)` |
+| `.seg` + `.seg button`    | segmented tabs        | `1px solid var(--line)` group; mono 12.5px; `[aria-pressed='true']` → `var(--accent)` bg, `#fff`        |
+| `.r-btn` / `.r-btn.ghost` | inside rendered demos | neobrutal button, shadow `3px 3px 0`                                                                    |
 
 ## Utility / text classes
 
@@ -94,4 +94,4 @@ Consumers: [MoodSystem.vue](app/components/landing/MoodSystem.vue) (landing demo
 
 - [moods.json](app/mock/moods.json) — `{ key, i18n, tags[], tagsPt[] }`. `key` drives `data-mood` + i18n lookups; tags are localized (EN `tags`, PT `tagsPt`).
 - [presets.json](app/mock/presets.json) — `{ name, hue, chips[] }` (e.g. `Grape` 305, `Sunset` 52, `Forest` 155, `Ocean` 250, `Bubblegum` 350). `chips` are `var(--brand)` refs for the preview dots; clicking calls `wizard.setHue(hue)`.
-- [components.json](app/mock/components.json) — `{ key, tag, render }`. `render` is a string (`login`/`signup`/`recover`/`carousel`/`buttons`/`badges`) matched to a `v-if` branch in [SharedComponentRender](app/components/shared/ComponentRender.vue); `key` maps to i18n `g.*` labels.
+- [components.json](app/mock/components.json) — `{ key, tag, render }`. `render` is a string (`login`/`signup`/`recover`/`carousel`/`buttons`/`badges`/`alert`/`progress`/`tabs`/`accordion`/`pricing`) matched to a `v-if` branch in [SharedComponentRender](app/components/shared/ComponentRender.vue); `key` maps to i18n `g.*` labels.
