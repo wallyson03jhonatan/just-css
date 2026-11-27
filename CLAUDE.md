@@ -90,7 +90,7 @@ All three are pure and deterministic — that is what `test/unit/palette.test.ts
 
 **`decodeImagePixels` (`app/utils/imagePixels.ts`) is the only code in the extraction path that touches canvas** — deliberately isolated, because happy-dom has no canvas adapter here (`getContext('2d')` returns `null`, `createImageBitmap` throws for a Blob). It is therefore the single `mockNuxtImport` seam in `test/integration/palette-image.test.ts`, which keeps `extractColors`/`toImagePalette`/store/render all real. Anything pixel-related belongs in `extract.ts` (node-testable), never in the decode file.
 
-**Still mock — `app/mock/*.json`.** `{moods,presets,components}.json` feed the mood list, the preset seeds and the component gallery.
+**Still mock — `app/mock/*.json`.** `{moods,presets,components}.json` feed the mood list, the preset seeds and the component gallery (`landing: true` picks which components the landing shows).
 
 ## Gotchas
 

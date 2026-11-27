@@ -112,8 +112,7 @@ function applyPreset(p: Preset) {
           <code class="mono hueval">hue {{ wizard.baseHue }}°</code>
         </div>
 
-        <!-- The tab root is the drop target itself (bigger target), and keeps
-             `.drop` only while empty. -->
+        <!-- The whole tab is the drop target, for a bigger hit area. -->
         <div
           v-else-if="tab === 'image'"
           ref="dropRef"

@@ -5,6 +5,15 @@ const { t } = useI18n()
 const wizard = useWizardStore()
 
 const base = computed(() => `oklch(0.6 0.19 ${wizard.baseHue})`)
+const motion = usePreferredReducedMotion()
+
+// Scroll without writing the hash: the wizard step is not in the URL, so a reloaded #comp-* would target a hidden panel.
+function jumpTo(key: string) {
+  const card = document.getElementById(`comp-${key}`)
+  if (!card) return
+  card.scrollIntoView({ behavior: motion.value === 'reduce' ? 'instant' : 'smooth', block: 'start' })
+  card.focus({ preventScroll: true })
+}
 </script>
 
 <template>
@@ -27,8 +36,17 @@ const base = computed(() => `oklch(0.6 0.19 ${wizard.baseHue})`)
       <button class="btn sm" type="button"><Icon name="carbon:download" /> {{ t('dash.s3dlall') }}</button>
     </div>
 
+    <nav class="cmap" :aria-label="t('dash.s3map')">
+      <span class="mlabel mono" aria-hidden="true">{{ t('dash.s3map') }}</span>
+      <ul>
+        <li v-for="c in components" :key="c.key">
+          <a class="cmap-chip" :href="`#comp-${c.key}`" @click.prevent="jumpTo(c.key)">{{ t(`g.${c.key}`) }}</a>
+        </li>
+      </ul>
+    </nav>
+
     <div class="cgrid">
-      <article v-for="c in components" :key="c.key" class="ccard">
+      <article v-for="c in components" :id="`comp-${c.key}`" :key="c.key" class="ccard" tabindex="-1">
         <header class="c-head">
           <span class="c-name">{{ t(`g.${c.key}`) }}</span>
           <!-- eslint-disable-next-line vue/no-v-html -->
@@ -104,12 +122,46 @@ const base = computed(() => `oklch(0.6 0.19 ${wizard.baseHue})`)
   background: var(--accent);
   color: #fff;
 }
+.cmap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-bottom: 24px;
+}
+.cmap ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  list-style: none;
+}
+.cmap-chip {
+  display: inline-block;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 700;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  transition: 0.2s;
+}
+.cmap-chip:hover,
+.cmap-chip:focus-visible {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 2px 2px 0 var(--ink);
+  transform: translate(-1px, -1px);
+}
 .cgrid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 22px;
 }
 .ccard {
+  /* Clears the sticky app header when a map link jumps here. */
+  scroll-margin-top: 96px;
   display: flex;
   flex-direction: column;
   border: 2px solid var(--ink);
