@@ -35,7 +35,19 @@ describe('step 1 preview carousel', () => {
 
     expect(wrapper.findAll('.pv-slide')).toHaveLength(components.length)
     expect(wrapper.findAll('.pv-dot')).toHaveLength(components.length)
-    for (const sel of ['.r-alert', '.r-progress progress', '.r-tabs', '.r-accordion details', '.r-pricing']) {
+    for (const sel of [
+      '.r-alert',
+      '.r-progress progress',
+      '.r-tabs',
+      '.r-accordion details',
+      '.r-pricing',
+      '.r-nav',
+      '.r-chart',
+      '.r-spinners',
+      '.r-skeleton',
+      '.r-dp',
+      '.r-attach',
+    ]) {
       expect(wrapper.find(sel).exists(), sel).toBe(true)
     }
   })

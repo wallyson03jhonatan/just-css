@@ -174,8 +174,9 @@ onMounted(() => {
   text-overflow: ellipsis;
 }
 .pv-dots {
-  flex: none;
   display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
   margin-left: auto;
 }
 /* The button is the 24×24 hit area (WCAG 2.5.8); the visible dot is drawn by ::before. */
