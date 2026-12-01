@@ -10,15 +10,14 @@ const localePath = useLocalePath()
 useTheme()
 
 const is404 = computed(() => props.error?.status === 404)
-// On the error page useRequestURL() resolves to Nuxt's internal /__nuxt_error
-// render URL, so read the attempted path from the error payload instead.
+// useRequestURL() resolves to Nuxt's internal /__nuxt_error URL — read the path from the error payload instead.
 const requestedPath = computed(() => {
   const data = props.error?.data as { path?: string } | undefined
   return data?.path || props.error?.statusText?.replace(/^Page not found:\s*/, '') || '/'
 })
 
 useSeoMeta({
-  title: () => `${t(is404.value ? 'nf.title' : 'nf.titleGeneric')} · Just CSS`
+  title: () => `${t(is404.value ? 'nf.title' : 'nf.titleGeneric')} · Just CSS`,
 })
 useHead({ meta: [{ name: 'robots', content: 'noindex' }] })
 
@@ -55,9 +54,7 @@ function goDashboard() {
       <p>{{ t(is404 ? 'nf.text' : 'nf.textGeneric') }}</p>
 
       <div class="cta">
-        <button class="btn" type="button" @click="goHome">
-          <Icon name="carbon:arrow-left" /> {{ t('nf.home') }}
-        </button>
+        <button class="btn" type="button" @click="goHome"><Icon name="carbon:arrow-left" /> {{ t('nf.home') }}</button>
         <button class="btn ghost" type="button" @click="goDashboard">
           {{ t('nf.dashboard') }}
         </button>
@@ -133,7 +130,6 @@ function goDashboard() {
   max-width: 560px;
 }
 
-/* giant 404 built from the logo tiles */
 .code {
   display: flex;
   align-items: center;
@@ -154,7 +150,6 @@ function goDashboard() {
 .code .num.b {
   color: var(--blue);
 }
-/* the middle 0 is the tumbled logo grid */
 .zero {
   display: grid;
   grid-template-columns: repeat(2, 1fr);

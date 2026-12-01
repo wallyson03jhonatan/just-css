@@ -4,7 +4,7 @@ const { t } = useI18n()
 const features = [
   { icon: 'carbon:color-palette', tKey: 'f1' },
   { icon: 'carbon:moon', tKey: 'f2' },
-  { icon: 'carbon:checkmark-outline', tKey: 'f3' }
+  { icon: 'carbon:checkmark-outline', tKey: 'f3' },
 ]
 </script>
 
@@ -14,7 +14,9 @@ const features = [
       <div class="sec-head">
         <span class="kicker mono">{{ t('feat.kicker') }}</span>
         <h2>{{ t('feat.title') }}</h2>
-        <p class="sub">{{ t('feat.sub') }}</p>
+        <p class="sub">
+          {{ t('feat.sub') }}
+        </p>
       </div>
 
       <div class="grid">
@@ -61,7 +63,9 @@ const features = [
   background: var(--surface);
   padding: 28px;
   box-shadow: 5px 5px 0 var(--ink);
-  transition: transform 0.2s, box-shadow 0.2s;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
 }
 .card:hover {
   transform: translate(-2px, -2px);

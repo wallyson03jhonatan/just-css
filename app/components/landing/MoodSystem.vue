@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import moods from '~/mock/moods.json'
+import type { MoodKey } from '~/utils/moods'
+
 const { t, locale } = useI18n()
 
-const active = ref<string>('neobrutal')
-const current = computed(() => moods.find((m) => m.key === active.value) ?? moods[0])
+const active = ref<MoodKey>('neobrutal')
+const current = computed(() => moods.find(m => m.key === active.value) ?? moods[0])
 const tags = computed(() => (locale.value === 'pt' ? current.value.tagsPt : current.value.tags))
 </script>
 
@@ -13,7 +15,9 @@ const tags = computed(() => (locale.value === 'pt' ? current.value.tagsPt : curr
       <div class="sec-head">
         <span class="kicker mono">{{ t('mood.kicker') }}</span>
         <h2>{{ t('mood.title') }}</h2>
-        <p class="sub">{{ t('mood.sub') }}</p>
+        <p class="sub">
+          {{ t('mood.sub') }}
+        </p>
       </div>
 
       <div class="tabs">
@@ -22,7 +26,7 @@ const tags = computed(() => (locale.value === 'pt' ? current.value.tagsPt : curr
           :key="m.key"
           class="tab"
           :aria-pressed="active === m.key"
-          @click="active = m.key"
+          @click="active = m.key as MoodKey"
         >
           {{ t(`mood.${m.key}`) }}
         </button>
@@ -41,11 +45,17 @@ const tags = computed(() => (locale.value === 'pt' ? current.value.tagsPt : curr
         <div class="preview" :data-mood="current.key">
           <div class="pv-card">
             <h4>{{ t('pv.title') }}</h4>
-            <p class="pv-sub">{{ t('pv.sub') }}</p>
-            <label class="pv-field">{{ t('pv.email') }}<input type="email" disabled ></label>
-            <label class="pv-field">{{ t('pv.pass') }}<input type="password" disabled ></label>
-            <button class="pv-btn" type="button">{{ t('pv.btn') }}</button>
-            <p class="pv-meta">{{ t('pv.meta') }} <a href="#">{{ t('pv.link') }}</a></p>
+            <p class="pv-sub">
+              {{ t('pv.sub') }}
+            </p>
+            <label class="pv-field">{{ t('pv.email') }}<input type="email" disabled /></label>
+            <label class="pv-field">{{ t('pv.pass') }}<input type="password" disabled /></label>
+            <button class="pv-btn" type="button">
+              {{ t('pv.btn') }}
+            </button>
+            <p class="pv-meta">
+              {{ t('pv.meta') }} <a href="#">{{ t('pv.link') }}</a>
+            </p>
           </div>
         </div>
       </div>
@@ -128,26 +138,38 @@ const tags = computed(() => (locale.value === 'pt' ? current.value.tagsPt : curr
   color: var(--ink-soft);
 }
 
-/* ---- preview card base ---- */
+/* Consumes the --m-* tokens from assets/css/moods.css via data-mood on .preview itself (fallback = neobrutal). */
 .preview {
   display: grid;
   place-items: center;
+  background: var(--m-scene-bg, transparent);
+  border-radius: var(--radius);
+  padding: 24px;
 }
 .pv-card {
   width: 100%;
   max-width: 360px;
-  background: var(--surface);
   padding: 28px;
   display: flex;
   flex-direction: column;
   gap: 12px;
+  font-family: var(--m-font, var(--body));
+  color: var(--m-ink, var(--ink));
+  text-shadow: var(--m-glow, none);
+  background-color: var(--m-surface, var(--surface));
+  background-image: var(--m-surface-img, none);
+  border: var(--m-border, 2px solid var(--ink));
+  border-radius: var(--m-radius, 16px);
+  box-shadow: var(--m-shadow, 7px 7px 0 var(--ink));
+  backdrop-filter: var(--m-backdrop, none);
 }
 .pv-card h4 {
   font-size: 22px;
+  font-family: var(--m-font-display, var(--display));
 }
 .pv-sub,
 .pv-meta {
-  color: var(--ink-soft);
+  color: var(--m-ink-soft, var(--ink-soft));
   font-size: 14px;
 }
 .pv-field {
@@ -160,65 +182,29 @@ const tags = computed(() => (locale.value === 'pt' ? current.value.tagsPt : curr
 .pv-field input {
   padding: 10px 12px;
   font-size: 15px;
-  background: var(--bg);
-  color: var(--ink);
+  font-family: inherit;
+  background: var(--m-input-bg, var(--bg));
+  border: var(--m-input-border, 2px solid var(--ink));
+  border-radius: var(--m-input-radius, 8px);
+  box-shadow: var(--m-input-shadow, none);
+  color: inherit;
 }
 .pv-btn {
   margin-top: 6px;
   padding: 11px;
   font-weight: 700;
   font-size: 15px;
-  background: var(--accent);
-  color: #fff;
+  font-family: inherit;
+  background: var(--m-btn-bg, var(--accent));
+  color: var(--m-btn-ink, #fff);
+  border: var(--m-btn-border, 2px solid var(--ink));
+  border-radius: var(--m-btn-radius, 8px);
+  box-shadow: var(--m-btn-shadow, 3px 3px 0 var(--ink));
   cursor: pointer;
 }
 .pv-meta a {
-  color: var(--accent);
+  color: var(--m-link, var(--accent));
   font-weight: 700;
-}
-
-/* ---- mood: minimal ---- */
-[data-mood='minimal'] .pv-card {
-  border: 1px solid var(--line);
-  border-radius: 14px;
-}
-[data-mood='minimal'] .pv-field input,
-[data-mood='minimal'] .pv-btn {
-  border: 1px solid var(--line);
-  border-radius: 9px;
-}
-
-/* ---- mood: neobrutal ---- */
-[data-mood='neobrutal'] .pv-card {
-  border: 2.5px solid var(--ink);
-  border-radius: 16px;
-  box-shadow: 7px 7px 0 var(--ink);
-}
-[data-mood='neobrutal'] .pv-field input,
-[data-mood='neobrutal'] .pv-btn {
-  border: 2px solid var(--ink);
-  border-radius: 8px;
-}
-[data-mood='neobrutal'] .pv-btn {
-  box-shadow: 3px 3px 0 var(--ink);
-}
-
-/* ---- mood: soft ---- */
-[data-mood='soft'] .pv-card {
-  border: none;
-  border-radius: 22px;
-  box-shadow: 12px 12px 28px color-mix(in oklch, var(--ink) 16%, transparent),
-    -10px -10px 24px color-mix(in oklch, var(--bg) 70%, white);
-}
-[data-mood='soft'] .pv-field input {
-  border: none;
-  border-radius: 12px;
-  box-shadow: inset 3px 3px 7px color-mix(in oklch, var(--ink) 12%, transparent);
-}
-[data-mood='soft'] .pv-btn {
-  border: none;
-  border-radius: 14px;
-  box-shadow: 5px 5px 12px color-mix(in oklch, var(--accent) 45%, transparent);
 }
 
 @media (max-width: 820px) {

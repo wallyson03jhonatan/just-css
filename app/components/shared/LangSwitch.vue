@@ -9,8 +9,9 @@ const switchLocalePath = useSwitchLocalePath()
       v-for="l in locales"
       :key="l.code"
       :to="switchLocalePath(l.code)"
-      :aria-pressed="locale === l.code"
       class="seg-link"
+      :aria-label="`Switch language to ${l.name}`"
+      :aria-current="locale === l.code ? 'true' : undefined"
     >
       {{ l.code.toUpperCase() }}
     </NuxtLink>
@@ -29,7 +30,7 @@ const switchLocalePath = useSwitchLocalePath()
   height: 40px;
   transition: 0.2s;
 }
-.seg-link[aria-pressed='true'] {
+.seg-link[aria-current='true'] {
   background: var(--accent);
   color: #fff;
 }

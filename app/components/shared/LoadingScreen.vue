@@ -1,7 +1,8 @@
 <script setup lang="ts">
 const { t } = useI18n()
 const props = withDefaults(defineProps<{ status?: string; duration?: number }>(), {
-  duration: 1100
+  status: undefined,
+  duration: 1100,
 })
 
 const visible = ref(true)
@@ -21,11 +22,11 @@ onMounted(() => {
       <span class="blob b3" aria-hidden="true" />
 
       <div class="stage">
-        <div class="spinner" aria-hidden="true">
-          <i /><i /><i /><i />
-        </div>
+        <div class="spinner" aria-hidden="true"><i /><i /><i /><i /></div>
         <div class="wordmark"><span class="dot" />Just CSS</div>
-        <div class="track"><div class="fill" /></div>
+        <div class="track">
+          <div class="fill" />
+        </div>
         <div class="jc-status">{{ props.status ?? t('loading.status') }}<span class="load-dots" /></div>
       </div>
     </div>
@@ -43,7 +44,6 @@ onMounted(() => {
   overflow: hidden;
 }
 
-/* self-fade on hide */
 .jc-fade-leave-active {
   transition: opacity 0.45s ease;
 }
@@ -51,7 +51,7 @@ onMounted(() => {
   opacity: 0;
 }
 
-/* soft color blobs to match landing */
+/* Soft color blobs, to match the landing page. */
 .blob {
   position: absolute;
   border-radius: 50%;
@@ -101,7 +101,6 @@ onMounted(() => {
   text-align: center;
 }
 
-/* ---- logo-dot spinner ---- */
 .spinner {
   position: relative;
   width: 104px;
@@ -200,7 +199,6 @@ onMounted(() => {
   }
 }
 
-/* progress track */
 .track {
   width: 220px;
   height: 8px;

@@ -6,7 +6,7 @@ definePageMeta({ layout: 'dashboard' })
 
 useSeoMeta({
   title: () => `${t('dash.s' + wizard.step + 'name')} · Just CSS`,
-  robots: 'noindex'
+  robots: 'noindex',
 })
 </script>
 

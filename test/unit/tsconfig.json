@@ -1,0 +1,8 @@
+{
+  // Nuxt's generated tsconfigs use `types: []`; re-enable `node` here since this project needs node:fs, process, etc.
+  "extends": "../../.nuxt/tsconfig.node.json",
+  "compilerOptions": {
+    "types": ["node"]
+  },
+  "include": ["./**/*"]
+}

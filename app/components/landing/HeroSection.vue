@@ -4,7 +4,7 @@ const localePath = useLocalePath()
 
 const hue = ref(305)
 const scale = computed(() => buildScale(hue.value))
-const contrast = computed(() => mockContrast(hue.value))
+const contrast = computed(() => buildContrast(hue.value))
 const base = computed(() => `oklch(0.6 0.19 ${hue.value})`)
 </script>
 
@@ -14,15 +14,19 @@ const base = computed(() => `oklch(0.6 0.19 ${hue.value})`)
       <div class="hero-copy">
         <span class="eyebrow mono">{{ t('hero.eyebrow') }}</span>
         <h1 class="hero-title">
-          {{ t('hero.titleA') }}<br >
+          {{ t('hero.titleA') }}<br />
           <span class="hl">{{ t('hero.titleHl') }}</span>
         </h1>
-        <p class="lead">{{ t('hero.lead') }}</p>
+        <p class="lead">
+          {{ t('hero.lead') }}
+        </p>
         <div class="hero-cta">
           <NuxtLink :to="localePath('/dashboard')" class="btn">{{ t('hero.cta1') }}</NuxtLink>
           <a href="#moods" class="btn ghost">{{ t('hero.cta2') }}</a>
         </div>
-        <p class="note mono">{{ t('hero.note') }}</p>
+        <p class="note mono">
+          {{ t('hero.note') }}
+        </p>
       </div>
 
       <!-- Playground card -->
@@ -37,7 +41,7 @@ const base = computed(() => `oklch(0.6 0.19 ${hue.value})`)
             class="hue"
             :style="{ accentColor: base }"
             aria-label="hue"
-          >
+          />
         </div>
 
         <div class="swatch" :style="{ background: base }" />
@@ -56,7 +60,7 @@ const base = computed(() => `oklch(0.6 0.19 ${hue.value})`)
         </div>
 
         <div class="contrast">
-          <div v-for="c in contrast" :key="c.nameKey" class="cpill" :style="{ background: c.bg }">
+          <div v-for="c in contrast" :key="c.nameKey" class="cpill" :style="{ background: c.bg, color: c.fg }">
             <span>{{ t(`play.${c.nameKey === 'text' ? 'text' : c.nameKey === 'large' ? 'large' : 'ui'}`) }}</span>
             <b>{{ c.grade }}</b>
           </div>

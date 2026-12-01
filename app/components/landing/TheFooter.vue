@@ -7,18 +7,24 @@ const { t } = useI18n()
     <div class="wrap foot-inner">
       <div class="foot-brand">
         <SharedBrandLogo />
-        <p class="tag">{{ t('foot.tag') }}</p>
+        <p class="tag">
+          {{ t('foot.tag') }}
+        </p>
       </div>
 
-      <div class="foot-col">
-        <h4>{{ t('foot.product') }}</h4>
+      <nav class="foot-col">
+        <p class="foot-col-title">
+          {{ t('foot.product') }}
+        </p>
         <a href="#features">{{ t('nav.palette') }}</a>
         <a href="#moods">{{ t('nav.moods') }}</a>
         <a href="#components">{{ t('nav.components') }}</a>
-      </div>
+      </nav>
 
       <div class="foot-col">
-        <h4>{{ t('foot.community') }}</h4>
+        <p class="foot-col-title">
+          {{ t('foot.community') }}
+        </p>
         <a href="https://github.com/wallyson03jhonatan/just-css" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://www.linkedin.com/in/wallyson03jhonatan/" target="_blank" rel="noopener noreferrer">Linkedin</a>
       </div>
@@ -49,7 +55,7 @@ const { t } = useI18n()
   font-size: 15px;
   max-width: 36ch;
 }
-.foot-col h4 {
+.foot-col-title {
   font-size: 13px;
   text-transform: uppercase;
   letter-spacing: 0.08em;

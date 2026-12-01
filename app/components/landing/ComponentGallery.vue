@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import components from '~/mock/components.json'
+
 const { t } = useI18n()
+const featured = components.filter(c => c.landing)
 </script>
 
 <template>
@@ -9,13 +11,16 @@ const { t } = useI18n()
       <div class="sec-head">
         <span class="kicker mono">{{ t('comp.kicker') }}</span>
         <h2>{{ t('comp.title') }}</h2>
-        <p class="sub">{{ t('comp.sub') }}</p>
+        <p class="sub">
+          {{ t('comp.sub') }}
+        </p>
       </div>
 
       <div class="grid">
-        <article v-for="c in components" :key="c.key" class="g-card">
+        <article v-for="c in featured" :key="c.key" class="g-card">
           <header class="g-head">
             <span class="g-name">{{ t(`g.${c.key}`) }}</span>
+            <!-- eslint-disable-next-line vue/no-v-html -->
             <code class="mono" v-html="c.tag" />
           </header>
           <div class="g-body">
@@ -55,6 +60,8 @@ const { t } = useI18n()
   gap: 22px;
 }
 .g-card {
+  display: flex;
+  flex-direction: column;
   border: 2px solid var(--ink);
   border-radius: var(--radius);
   background: var(--surface);
@@ -78,6 +85,10 @@ const { t } = useI18n()
   color: var(--ink-soft);
 }
 .g-body {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
   padding: 24px;
   background: var(--bg);
 }

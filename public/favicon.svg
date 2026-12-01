@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <style>
+    circle { stroke: #191928; stroke-width: 2; }
+    @media (prefers-color-scheme: dark) { circle { stroke: #f1f1f8; } }
+  </style>
+  <circle cx="7" cy="7" r="6" fill="#c63c8a" />
+  <circle cx="25" cy="7" r="6" fill="#ff8d39" />
+  <circle cx="7" cy="25" r="6" fill="#006e2f" />
+  <circle cx="25" cy="25" r="6" fill="#2896f5" />
+</svg>

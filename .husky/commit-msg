@@ -1,0 +1,100 @@
+#!/usr/bin/env sh
+. ./scripts/utils.sh
+
+# Enforces: I-<issue> <emoji> <type>: <description>
+
+MSG_FILE="$1"
+
+SUBJECT=$(grep -v '^#' "$MSG_FILE" | sed '/^[[:space:]]*$/d' | head -n 1)
+
+case "$SUBJECT" in
+  "Merge "*|"Revert "*|"fixup! "*|"squash! "*|"amend! "*) exit 0 ;;
+esac
+
+BRANCH=$(git rev-parse --abbrev-ref HEAD 2>/dev/null || true)
+
+case "$BRANCH" in
+  dev|main|master|HEAD) exit 0 ;;
+esac
+
+emoji_for() {
+  case "$1" in
+    feat)     echo ':sparkles:|✨' ;;
+    fix)      echo ':bug:|🐛' ;;
+    docs)     echo ':books:|📚' ;;
+    test)     echo ':test_tube:|🧪' ;;
+    build)    echo ':package:|📦' ;;
+    perf)     echo ':zap:|⚡' ;;
+    style)    echo ':lipstick:|💄' ;;
+    refactor) echo ':recycle:|♻' ;;
+    chore)    echo ':wrench:|🔧' ;;
+    ci)       echo ':construction_worker:|👷' ;;
+    raw)      echo ':bricks:|🧱' ;;
+    cleanup)  echo ':broom:|🧹' ;;
+    remove)   echo ':wastebasket:|🗑' ;;
+    *)        return 1 ;;
+  esac
+}
+
+TYPES='feat fix docs test build perf style refactor chore ci raw cleanup remove'
+
+usage() {
+  hint "Expected: I-<issue> <emoji> <type>: <description>"
+  hint "Example:  I-33 :sparkles: feat: extract image colors with k-means"
+  hint "Types:    $TYPES"
+  hint "Table:    https://github.com/iuricode/padroes-de-commits"
+}
+
+if ! printf '%s' "$SUBJECT" | grep -qE '^I-[0-9]+ [^ ]+ [a-z]+: .+'; then
+  error "Commit message does not match the required format."
+  hint  "Got: \"$SUBJECT\""
+  usage
+  exit 1
+fi
+
+ISSUE=$(printf '%s' "$SUBJECT" | cut -d' ' -f1)
+EMOJI=$(printf '%s' "$SUBJECT" | cut -d' ' -f2)
+TYPE=$(printf '%s'  "$SUBJECT" | cut -d' ' -f3 | sed 's/:$//')
+DESC=$(printf '%s'  "$SUBJECT" | cut -d' ' -f4-)
+
+if ! PAIR=$(emoji_for "$TYPE"); then
+  error "Unknown commit type \"$TYPE\"."
+  usage
+  exit 1
+fi
+
+SHORTCODE=${PAIR%%|*}
+UNICODE=${PAIR##*|}
+case "$EMOJI" in
+  "$SHORTCODE"|*"$UNICODE"*) : ;;
+  *)
+    error "Type \"$TYPE\" requires $SHORTCODE (or $UNICODE), got \"$EMOJI\"."
+    usage
+    exit 1
+    ;;
+esac
+
+# Take the segment after the last slash, then its leading digits:
+# feature/33-slug -> 33, 33-slug -> 33, feature/no-id -> "" (check skipped).
+BRANCH_ISSUE=$(printf '%s' "$BRANCH" | sed 's|.*/||' | grep -oE '^[0-9]+' || true)
+
+if [ -n "$BRANCH_ISSUE" ] && [ "$ISSUE" != "I-$BRANCH_ISSUE" ]; then
+  error "Issue id \"$ISSUE\" does not match the branch."
+  hint  "Branch \"$BRANCH\" is issue I-$BRANCH_ISSUE."
+  exit 1
+fi
+
+if [ -z "$BRANCH_ISSUE" ]; then
+  warn "Branch \"$BRANCH\" carries no issue number; \"$ISSUE\" was not verified."
+fi
+
+# Advisory only: long subjects get truncated in git log and GitHub listings.
+if [ "${#SUBJECT}" -gt 72 ]; then
+  warn "Subject is ${#SUBJECT} chars; under 72 keeps it readable in git log."
+fi
+
+case "$DESC" in
+  *.) warn "Description ends with a period; the convention omits it." ;;
+esac
+
+exit 0

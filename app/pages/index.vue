@@ -5,7 +5,7 @@ useSeoMeta({
   title: () => `Just CSS — ${t('hero.titleHl')}`,
   description: () => t('hero.lead'),
   ogTitle: 'Just CSS',
-  ogDescription: () => t('hero.lead')
+  ogDescription: () => t('hero.lead'),
 })
 </script>
 

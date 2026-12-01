@@ -1,9 +1,19 @@
 <script setup lang="ts">
 import components from '~/mock/components.json'
+
 const { t } = useI18n()
 const wizard = useWizardStore()
 
 const base = computed(() => `oklch(0.6 0.19 ${wizard.baseHue})`)
+const motion = usePreferredReducedMotion()
+
+// Scroll without writing the hash: the wizard step is not in the URL, so a reloaded #comp-* would target a hidden panel.
+function jumpTo(key: string) {
+  const card = document.getElementById(`comp-${key}`)
+  if (!card) return
+  card.scrollIntoView({ behavior: motion.value === 'reduce' ? 'instant' : 'smooth', block: 'start' })
+  card.focus({ preventScroll: true })
+}
 </script>
 
 <template>
@@ -11,7 +21,9 @@ const base = computed(() => `oklch(0.6 0.19 ${wizard.baseHue})`)
     <header class="p-head">
       <span class="kicker mono">{{ t('dash.s3kicker') }}</span>
       <h2>{{ t('dash.s3title') }}</h2>
-      <p class="sub">{{ t('dash.s3sub') }}</p>
+      <p class="sub">
+        {{ t('dash.s3sub') }}
+      </p>
     </header>
 
     <div class="toolbar">
@@ -21,15 +33,23 @@ const base = computed(() => `oklch(0.6 0.19 ${wizard.baseHue})`)
         <span class="mlabel mono">{{ t('dash.s3mood') }}</span>
         <span class="moodpill">{{ t(`mood.${wizard.mood}Name`) }}</span>
       </div>
-      <button class="btn sm" type="button">
-        <Icon name="carbon:download" /> {{ t('dash.s3dlall') }}
-      </button>
+      <button class="btn sm" type="button"><Icon name="carbon:download" /> {{ t('dash.s3dlall') }}</button>
     </div>
 
+    <nav class="cmap" :aria-label="t('dash.s3map')">
+      <span class="mlabel mono" aria-hidden="true">{{ t('dash.s3map') }}</span>
+      <ul>
+        <li v-for="c in components" :key="c.key">
+          <a class="cmap-chip" :href="`#comp-${c.key}`" @click.prevent="jumpTo(c.key)">{{ t(`g.${c.key}`) }}</a>
+        </li>
+      </ul>
+    </nav>
+
     <div class="cgrid">
-      <article v-for="c in components" :key="c.key" class="ccard">
+      <article v-for="c in components" :id="`comp-${c.key}`" :key="c.key" class="ccard" tabindex="-1">
         <header class="c-head">
           <span class="c-name">{{ t(`g.${c.key}`) }}</span>
+          <!-- eslint-disable-next-line vue/no-v-html -->
           <code class="mono" v-html="c.tag" />
         </header>
         <div class="c-body">
@@ -102,12 +122,48 @@ const base = computed(() => `oklch(0.6 0.19 ${wizard.baseHue})`)
   background: var(--accent);
   color: #fff;
 }
+.cmap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-bottom: 24px;
+}
+.cmap ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  list-style: none;
+}
+.cmap-chip {
+  display: inline-block;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 700;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  transition: 0.2s;
+}
+.cmap-chip:hover,
+.cmap-chip:focus-visible {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 2px 2px 0 var(--ink);
+  transform: translate(-1px, -1px);
+}
 .cgrid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 22px;
 }
 .ccard {
+  /* Clears the sticky app header when a map link jumps here. */
+  scroll-margin-top: 96px;
+  display: flex;
+  flex-direction: column;
   border: 2px solid var(--ink);
   border-radius: var(--radius);
   background: var(--surface);
@@ -131,8 +187,12 @@ const base = computed(() => `oklch(0.6 0.19 ${wizard.baseHue})`)
   color: var(--ink-soft);
 }
 .c-body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 auto;
   padding: 22px;
-  background: var(--bg);
+  background: var(--m-scene-bg, var(--bg));
 }
 .c-foot {
   display: flex;
@@ -163,27 +223,7 @@ const base = computed(() => `oklch(0.6 0.19 ${wizard.baseHue})`)
   color: #fff;
 }
 
-/* mood theming applies to ComponentRender's neobrutal default;
-   override per mood for the rendered demos */
-[data-mood='minimal'] .c-body :deep(.r-card) {
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  box-shadow: none;
-}
-[data-mood='minimal'] .c-body :deep(.r-btn) {
-  border: 1px solid var(--line);
-  box-shadow: none;
-}
-[data-mood='soft'] .c-body :deep(.r-card) {
-  border: none;
-  border-radius: 18px;
-  box-shadow: 8px 8px 18px color-mix(in oklch, var(--ink) 16%, transparent);
-}
-[data-mood='soft'] .c-body :deep(.r-btn) {
-  border: none;
-  border-radius: 12px;
-  box-shadow: 4px 4px 10px color-mix(in oklch, var(--accent) 45%, transparent);
-}
+/* Demos consume the --m-* tokens from assets/css/moods.css via the data-mood attribute on the section. */
 @media (max-width: 920px) {
   .cgrid {
     grid-template-columns: 1fr 1fr;
