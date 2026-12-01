@@ -33,14 +33,12 @@ export default defineNuxtConfig({
   },
   compatibilityDate: '2025-07-15',
 
-  // Pre-bundles deps Vite only discovers at runtime, avoiding the dev-time "discovered new dependencies" reload.
   vite: {
     optimizeDeps: {
       include: ['@unhead/schema-org/vue', '@vue/devtools-core', '@vue/devtools-kit', 'culori'],
     },
   },
 
-  // @nuxt/kit hardcodes `test/nuxt/**/*`; defu merges arrays, so this adds our dir instead of replacing it.
   typescript: {
     tsConfig: { include: ['../test/integration/**/*'] },
     strict: true,
@@ -63,6 +61,5 @@ export default defineNuxtConfig({
     ],
   },
 
-  // OG image rendering needs a native renderer (@takumi-rs/core).
   ogImage: { enabled: false },
 })

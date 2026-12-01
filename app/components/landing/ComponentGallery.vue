@@ -20,8 +20,7 @@ const featured = components.filter(c => c.landing)
         <article v-for="c in featured" :key="c.key" class="g-card">
           <header class="g-head">
             <span class="g-name">{{ t(`g.${c.key}`) }}</span>
-            <!-- eslint-disable-next-line vue/no-v-html -->
-            <code class="mono" v-html="c.tag" />
+            <code class="mono">{{ c.tag }}</code>
           </header>
           <div class="g-body">
             <SharedComponentRender :render="c.render" />

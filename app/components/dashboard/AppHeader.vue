@@ -2,11 +2,7 @@
 const { t } = useI18n()
 const wizard = useWizardStore()
 
-const steps = [
-  { n: 1, key: 's1name' },
-  { n: 2, key: 's2name' },
-  { n: 3, key: 's3name' },
-] as const
+const steps = [1, 2, 3] as const
 </script>
 
 <template>
@@ -15,15 +11,10 @@ const steps = [
       <SharedBrandLogo />
 
       <ol class="stepper" :aria-label="t('dash.step')">
-        <li
-          v-for="s in steps"
-          :key="s.n"
-          class="step"
-          :class="{ active: wizard.step === s.n, done: wizard.step > s.n }"
-        >
-          <button type="button" @click="wizard.setStep(s.n)">
-            <span class="dot">{{ s.n }}</span>
-            <span class="lbl">{{ t(`dash.${s.key}`) }}</span>
+        <li v-for="n in steps" :key="n" class="step" :class="{ active: wizard.step === n, done: wizard.step > n }">
+          <button type="button" @click="wizard.setStep(n)">
+            <span class="dot">{{ n }}</span>
+            <span class="lbl">{{ t(`dash.s${n}name`) }}</span>
           </button>
         </li>
       </ol>

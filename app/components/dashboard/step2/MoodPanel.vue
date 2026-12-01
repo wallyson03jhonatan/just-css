@@ -93,8 +93,6 @@ const wizard = useWizardStore()
   background: var(--m-scene-bg, var(--surface-2));
   border-bottom: 1px solid var(--line);
 }
-/* mini preview: consumes the --m-* tokens from assets/css/moods.css
-   via the card's data-mood (fallback = neobrutal look) */
 .mp-card {
   width: 140px;
   display: flex;
@@ -133,7 +131,6 @@ const wizard = useWizardStore()
   flex: 1;
   padding: 20px;
 }
-/* anchors the button to the card's bottom regardless of text length */
 .minfo .btn {
   margin-top: auto;
   align-self: flex-start;

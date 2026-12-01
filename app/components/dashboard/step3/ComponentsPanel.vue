@@ -4,10 +4,8 @@ import components from '~/mock/components.json'
 const { t } = useI18n()
 const wizard = useWizardStore()
 
-const base = computed(() => `oklch(0.6 0.19 ${wizard.baseHue})`)
 const motion = usePreferredReducedMotion()
 
-// Scroll without writing the hash: the wizard step is not in the URL, so a reloaded #comp-* would target a hidden panel.
 function jumpTo(key: string) {
   const card = document.getElementById(`comp-${key}`)
   if (!card) return
@@ -17,7 +15,7 @@ function jumpTo(key: string) {
 </script>
 
 <template>
-  <section class="panel" :data-mood="wizard.mood" :style="{ '--accent': base }">
+  <section class="panel" :data-mood="wizard.mood" :style="{ '--accent': wizard.primary }">
     <header class="p-head">
       <span class="kicker mono">{{ t('dash.s3kicker') }}</span>
       <h2>{{ t('dash.s3title') }}</h2>
@@ -29,7 +27,7 @@ function jumpTo(key: string) {
     <div class="toolbar">
       <div class="meta">
         <span class="mlabel mono">{{ t('dash.s3palette') }}</span>
-        <span class="swatch" :style="{ background: base }" />
+        <span class="swatch" :style="{ background: wizard.primary }" />
         <span class="mlabel mono">{{ t('dash.s3mood') }}</span>
         <span class="moodpill">{{ t(`mood.${wizard.mood}Name`) }}</span>
       </div>
@@ -49,8 +47,7 @@ function jumpTo(key: string) {
       <article v-for="c in components" :id="`comp-${c.key}`" :key="c.key" class="ccard" tabindex="-1">
         <header class="c-head">
           <span class="c-name">{{ t(`g.${c.key}`) }}</span>
-          <!-- eslint-disable-next-line vue/no-v-html -->
-          <code class="mono" v-html="c.tag" />
+          <code class="mono">{{ c.tag }}</code>
         </header>
         <div class="c-body">
           <SharedComponentRender :render="c.render" />
@@ -160,7 +157,6 @@ function jumpTo(key: string) {
   gap: 22px;
 }
 .ccard {
-  /* Clears the sticky app header when a map link jumps here. */
   scroll-margin-top: 96px;
   display: flex;
   flex-direction: column;
@@ -223,7 +219,6 @@ function jumpTo(key: string) {
   color: #fff;
 }
 
-/* Demos consume the --m-* tokens from assets/css/moods.css via the data-mood attribute on the section. */
 @media (max-width: 920px) {
   .cgrid {
     grid-template-columns: 1fr 1fr;

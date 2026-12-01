@@ -2,7 +2,6 @@
 defineProps<{ render: string }>()
 const { t } = useI18n()
 
-// The same render can be mounted several times on one page (carousel + gallery), so radio and details groups need unique names.
 const uid = useId()
 const tabs = ['tabOverview', 'tabTokens', 'tabCode'] as const
 const faqs = [
@@ -17,7 +16,6 @@ const chartValues = [42, 58, 51, 74, 96, 63, 38]
 const chartPeak = chartValues.indexOf(Math.max(...chartValues))
 const chartDays = computed(() => t('g.chartDays').split(','))
 
-// Fixed demo month (November 2026 starts on a Sunday), so SSR and client always render the same grid.
 const DP_DAYS = 30
 const DP_OFFSET = 0
 const DP_SELECTED = 18
@@ -37,7 +35,6 @@ const attFiles = [
 
 <template>
   <div class="render">
-    <!-- login -->
     <form v-if="render === 'login'" class="r-card" @submit.prevent>
       <p>
         <b>{{ t('pv.title') }}</b>
@@ -55,7 +52,6 @@ const attFiles = [
       </button>
     </form>
 
-    <!-- signup -->
     <form v-else-if="render === 'signup'" class="r-card" @submit.prevent>
       <p>
         <b>
@@ -79,7 +75,6 @@ const attFiles = [
       </button>
     </form>
 
-    <!-- recover / code -->
     <form v-else-if="render === 'recover'" class="r-card" @submit.prevent>
       <p>
         <b>
@@ -94,7 +89,6 @@ const attFiles = [
       </button>
     </form>
 
-    <!-- carousel -->
     <div v-else-if="render === 'carousel'" class="carousel">
       <div class="slides">
         <span style="background: var(--pink)" />
@@ -104,7 +98,6 @@ const attFiles = [
       <div class="dots"><i class="on" /><i /><i /></div>
     </div>
 
-    <!-- buttons -->
     <div v-else-if="render === 'buttons'" class="stack">
       <button class="r-btn">
         {{ t('g.primary') }}
@@ -114,7 +107,6 @@ const attFiles = [
       </button>
     </div>
 
-    <!-- badges -->
     <div v-else-if="render === 'badges'" class="badges">
       <span class="badge b1">New</span>
       <span class="badge b2">Beta</span>
@@ -122,7 +114,6 @@ const attFiles = [
       <span class="badge b4">v4.0</span>
     </div>
 
-    <!-- alert -->
     <div v-else-if="render === 'alert'" class="r-alert" role="status">
       <Icon name="carbon:checkmark-filled" class="r-alert-icon" />
       <div>
@@ -131,7 +122,6 @@ const attFiles = [
       </div>
     </div>
 
-    <!-- progress -->
     <div v-else-if="render === 'progress'" class="r-progress">
       <label class="r-progress-head" :for="`${uid}-progress`">
         <span>{{ t('g.progressLabel') }}</span>
@@ -140,7 +130,6 @@ const attFiles = [
       <progress :id="`${uid}-progress`" max="100" value="68">68%</progress>
     </div>
 
-    <!-- tabs -->
     <div v-else-if="render === 'tabs'" class="r-tabs">
       <div class="r-tablist" role="radiogroup" :aria-label="t('g.tabs')">
         <template v-for="(tab, i) in tabs" :key="tab">
@@ -160,7 +149,6 @@ const attFiles = [
       </p>
     </div>
 
-    <!-- accordion -->
     <div v-else-if="render === 'accordion'" class="r-accordion">
       <details v-for="(faq, i) in faqs" :key="faq.q" :name="`${uid}-faq`" :open="i === 0">
         <summary>{{ t(`g.${faq.q}`) }}</summary>
@@ -168,7 +156,6 @@ const attFiles = [
       </details>
     </div>
 
-    <!-- pricing -->
     <article v-else-if="render === 'pricing'" class="r-card r-pricing">
       <span class="r-plan mono">{{ t('g.plan') }}</span>
       <p class="r-price">
@@ -183,7 +170,6 @@ const attFiles = [
       </button>
     </article>
 
-    <!-- navigation menu -->
     <nav v-else-if="render === 'navmenu'" class="r-nav" :aria-label="t('g.navLabel')">
       <ul class="r-navbar">
         <li>
@@ -205,7 +191,6 @@ const attFiles = [
       </ul>
     </nav>
 
-    <!-- chart -->
     <figure v-else-if="render === 'chart'" class="r-card r-chart">
       <figcaption class="r-chart-head">
         <span>{{ t('g.chartTitle') }}</span>
@@ -228,7 +213,6 @@ const attFiles = [
       </div>
     </figure>
 
-    <!-- spinner -->
     <div v-else-if="render === 'spinner'" class="r-spinners">
       <span class="r-spin" role="status" :aria-label="t('g.spinnerLabel')" />
       <span class="r-spin-dots" aria-hidden="true"><i /><i /><i /></span>
@@ -238,7 +222,6 @@ const attFiles = [
       </button>
     </div>
 
-    <!-- skeleton -->
     <div
       v-else-if="render === 'skeleton'"
       class="r-card r-skeleton"
@@ -258,7 +241,6 @@ const attFiles = [
       <span class="sk sk-line w80" />
     </div>
 
-    <!-- datepicker -->
     <div v-else-if="render === 'datepicker'" class="r-card r-dp">
       <div class="r-dp-head">
         <span class="r-dp-arrow" aria-hidden="true">‹</span>
@@ -287,7 +269,6 @@ const attFiles = [
       </div>
     </div>
 
-    <!-- attachment -->
     <div v-else-if="render === 'attachment'" class="r-attach">
       <ul class="r-att-tiles">
         <li v-for="(img, i) in attImages" :key="img.name" class="r-att-tile">
@@ -325,13 +306,12 @@ const attFiles = [
   color: var(--m-ink, var(--ink));
   text-shadow: var(--m-glow, none);
 }
-.r-card {
-  width: 100%;
-  max-width: 260px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 18px;
+.r-card,
+.r-alert,
+.r-tab-panel,
+.r-accordion details,
+.r-navbar,
+.r-nav-drop {
   background-color: var(--m-surface, var(--surface));
   background-image: var(--m-surface-img, none);
   border: var(--m-border, 2px solid var(--ink));
@@ -339,9 +319,13 @@ const attFiles = [
   box-shadow: var(--m-shadow, 4px 4px 0 var(--ink));
   backdrop-filter: var(--m-backdrop, none);
 }
-.r-card h5 {
-  font-family: var(--display);
-  font-size: 18px;
+.r-card {
+  width: 100%;
+  max-width: 260px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px;
 }
 .r-field {
   display: flex;
@@ -467,13 +451,7 @@ const attFiles = [
   padding: 14px 16px;
   font-size: 14px;
   text-align: left;
-  background-color: var(--m-surface, var(--surface));
-  background-image: var(--m-surface-img, none);
-  border: var(--m-border, 2px solid var(--ink));
   border-left: 6px solid var(--m-link, var(--accent));
-  border-radius: var(--m-radius, 14px);
-  box-shadow: var(--m-shadow, 4px 4px 0 var(--ink));
-  backdrop-filter: var(--m-backdrop, none);
 }
 .r-alert-icon {
   flex: 0 0 auto;
@@ -525,7 +503,6 @@ const attFiles = [
   display: flex;
   gap: 6px;
 }
-/* Clip instead of display:none, so the radios stay keyboard-reachable. */
 .r-tab-input,
 .r-dp-input {
   position: absolute;
@@ -560,12 +537,6 @@ const attFiles = [
   padding: 14px;
   font-size: 14px;
   text-align: left;
-  background-color: var(--m-surface, var(--surface));
-  background-image: var(--m-surface-img, none);
-  border: var(--m-border, 2px solid var(--ink));
-  border-radius: var(--m-radius, 14px);
-  box-shadow: var(--m-shadow, 4px 4px 0 var(--ink));
-  backdrop-filter: var(--m-backdrop, none);
 }
 .r-tabs:has(.r-tab-input[value='tabOverview']:checked) [data-tab='tabOverview'],
 .r-tabs:has(.r-tab-input[value='tabTokens']:checked) [data-tab='tabTokens'],
@@ -583,12 +554,6 @@ const attFiles = [
 .r-accordion details {
   padding: 12px 14px;
   font-size: 14px;
-  background-color: var(--m-surface, var(--surface));
-  background-image: var(--m-surface-img, none);
-  border: var(--m-border, 2px solid var(--ink));
-  border-radius: var(--m-radius, 14px);
-  box-shadow: var(--m-shadow, 4px 4px 0 var(--ink));
-  backdrop-filter: var(--m-backdrop, none);
 }
 .r-accordion summary {
   display: flex;
@@ -663,12 +628,6 @@ const attFiles = [
   gap: 4px;
   padding: 6px;
   list-style: none;
-  background-color: var(--m-surface, var(--surface));
-  background-image: var(--m-surface-img, none);
-  border: var(--m-border, 2px solid var(--ink));
-  border-radius: var(--m-radius, 14px);
-  box-shadow: var(--m-shadow, 4px 4px 0 var(--ink));
-  backdrop-filter: var(--m-backdrop, none);
 }
 .r-navbar > li {
   position: relative;
@@ -710,12 +669,6 @@ const attFiles = [
   min-width: 150px;
   padding: 6px;
   list-style: none;
-  background-color: var(--m-surface, var(--surface));
-  background-image: var(--m-surface-img, none);
-  border: var(--m-border, 2px solid var(--ink));
-  border-radius: var(--m-radius, 14px);
-  box-shadow: var(--m-shadow, 4px 4px 0 var(--ink));
-  backdrop-filter: var(--m-backdrop, none);
 }
 
 .r-chart {

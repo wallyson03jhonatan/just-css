@@ -51,7 +51,6 @@ onMounted(() => {
   opacity: 0;
 }
 
-/* Soft color blobs, to match the landing page. */
 .blob {
   position: absolute;
   border-radius: 50%;
@@ -224,9 +223,7 @@ onMounted(() => {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .spinner {
-    animation: none;
-  }
+  .spinner,
   .spinner i {
     animation: none;
   }

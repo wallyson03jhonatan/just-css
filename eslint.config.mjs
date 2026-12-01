@@ -1,4 +1,3 @@
-// @ts-check
 import prettier from 'eslint-config-prettier/flat'
 import withNuxt from './.nuxt/eslint.config.mjs'
 
@@ -33,7 +32,6 @@ export default withNuxt(
   {
     files: ['**/*.vue'],
     rules: {
-      // 'vue/multi-word-component-names': 'warn',
       'vue/no-unused-vars': 'warn',
       'vue/no-v-html': 'warn',
       'vue/require-v-for-key': 'error',

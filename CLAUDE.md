@@ -26,10 +26,16 @@ npm run test:watch       # watch mode
 npm run test:unit        # only the `unit` project (node env, pure logic)
 npm run test:integration # only the `integration` project (Nuxt runtime, real flows)
 
-npm run lint             # eslint (code quality only, no formatting rules)
-npm run format           # prettier --write .
-npm run format:check     # prettier --check . (also enforced by the pre-push hook)
+npm run lint:eslint:check    # eslint (code quality only, no formatting rules)
+npm run lint:eslint:fix
+npm run lint:prettier:check  # prettier --check .
+npm run lint:prettier:fix    # prettier --write .
+npm run typecheck            # nuxt typecheck (vue-tsc: .ts + .vue templates, app + both test projects)
+
+npm run commit           # commitizen prompt (adapter @commitlint/cz-commitlint)
 ```
+
+**Node** is pinned in `.nvmrc` (`nvm use`); CI reads the same file. **Commits** follow Conventional Commits (`@commitlint/config-conventional` in `commitlint.config.js`), checked by the husky `commit-msg` hook and again in CI. **CI** (`.github/workflows/`, on `pull_request`): `linting.yaml` runs the Prettier check, the ESLint check, the typecheck and commitlint over the PR's commits; `tests.yaml` runs `npm test`, which includes the PT/EN catalogue parity check (`test/unit/i18n.test.ts`: same keys and same `{placeholders}` per key). The root `tsconfig.json` references `test/unit/tsconfig.json`, which is how the typecheck reaches the unit tests; integration tests get there via `typescript.tsConfig.include`.
 
 **Formatting is Prettier's job, linting is ESLint's** — the split the Nuxt ESLint docs recommend. `.prettierrc` holds the style (no semicolons, single quotes, trailing commas, width 120); `eslint-config-prettier` is the last entry in `eslint.config.mjs` and switches off every ESLint rule that would fight it. Don't re-add `eslint.config.stylistic` in `nuxt.config.ts` or layout rules like `max-len` / `vue/max-attributes-per-line`.
 
@@ -70,7 +76,7 @@ Nuxt 4 with `srcDir` = `app/`. Rely on auto-imports — do **not** add manual im
 
 ## Comments
 
-Comments are forbidden unless strictly necessary. When one is necessary, it must fit on a single line, and it must say _why_, never _what_.
+Comments are forbidden — no exceptions, including tool directives (`eslint-disable`, `@ts-check`, `@ts-expect-error`). If a lint rule fires, change the code instead of silencing it (e.g. component tags in `components.json` are plain text rendered with `{{ }}`, so no `v-html`). Non-obvious _why_ belongs in this file or in [CLAUDE-DESIGN.md](CLAUDE-DESIGN.md), not in the code.
 
 ## Mock vs. real (important)
 
@@ -102,3 +108,19 @@ All three are pure and deterministic — that is what `test/unit/palette.test.ts
 - **On Windows, run Vitest from an uppercase drive path (`C:\…`).** Launched from `c:\…` (Git Bash's `/c/…` resolves to lowercase), Vite loads two copies of Vitest and every suite fails with `Vitest failed to find the runner` / `Cannot read properties of undefined (reading 'config')`.
 - **The step 1 preview carousel lists every entry in `components.json`** (`DashboardStep1PreviewCarousel`). Its interval starts in `onMounted` on purpose — one started during SSR would never be cleared. Integration tests fake only `setInterval`/`clearInterval`, so `mountSuspended` still resolves.
 - `vite.optimizeDeps.include` in `nuxt.config.ts` pre-bundles `@unhead/schema-org/vue` + Vue devtools to silence the dev-time "discovered new dependencies at runtime" reload. Leave it unless those deps change.
+
+## Implementation notes
+
+The _why_ behind code that looks odd but is deliberate. Read before "simplifying" any of it.
+
+- **`palette.ts`** — `oklchCss` receives `c` already floored by `gamutChroma` and must not round it again (rounding up can leave the sRGB gamut). Its `round`/`floor` helpers stay private: `app/utils/` is auto-imported, so a global `round()` would leak everywhere. `ROLES` is shared with `extract.ts` so the two role lists can't drift.
+- **`extract.ts`** — `alphaMin` is 8, not 128, because `getImageData` is not premultiplied. Extracted colors skip `clampChroma` (it would crush pure blue). An empty cluster freezes and is dropped rather than respawned, and ties go to the lowest centroid index — both keep the output deterministic.
+- **`imagePixels.ts`** — 128px max side keeps K-means in single-digit ms. The canvas is filled white before `drawImage` so alpha composites the way the user sees it on `--bg`; `willReadFrequently` avoids a GPU readback on the single `getImageData`.
+- **`useImagePalette`** — each `accept` call gets a request id and only the latest may write `file`/`swatches`/`error`/`busy` or return a hue, so a slow earlier decode can't overwrite a newer pick. `useObjectUrl` already revokes old URLs; never revoke by hand.
+- **`PalettePanel.vue`** — `useDropZone` gets no `dataTypes`: with it, a non-matching drop is rejected _before_ `onDrop`, silently; MIME is validated in the composable instead. `onPick` clears the input after reading it, or re-picking the same file fires no `change`. Image swatches use their own `image-<role>` copy key, distinct from the harmony cards'.
+- **`ComponentsPanel.vue`** — the map scrolls with `scrollIntoView` and never writes `#comp-*` to the URL: the wizard step isn't in the URL, so a reloaded hash would target a hidden panel. Reduced motion uses `behavior: 'instant'` because `html` has a global `scroll-behavior: smooth` that `'auto'` would inherit.
+- **`ComponentRender.vue`** — radio/`details` group names come from `useId()` because the same render is mounted several times on one page. The datepicker month is fixed (November 2026, starts on a Sunday) so SSR and client render the same grid.
+- **`PreviewCarousel.vue`** — a swipe moves the track without touching `index`; `useScroll`'s `onStop` resyncs it. A resize re-snaps to the current slide. Reduced motion starts paused instead of disabling autoplay, so the toggle still means what it says.
+- **`error.vue`** — `useRequestURL()` resolves to Nuxt's internal `/__nuxt_error`; read the path from the error payload.
+- **Accent color** — every surface takes the accent from the gamut-clamped palette (`wizard.primary`, or `buildPalette(hue, …).colors[0]` where the hue is local, as in the hero). Never hand-build `oklch(0.6 0.19 ${hue})`: it can fall outside sRGB and differ from step 1.
+- **Tests** — `palette-image.test.ts` resolves the decode promise by hand where `busy` must be observed (an already-resolved mock races Vue's scheduler). Label-activation tests mount with `attachTo: document.body`, since `for` resolves through the document.

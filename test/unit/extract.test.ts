@@ -9,7 +9,6 @@ type Rgba = [number, number, number, number?]
 const px = (...cols: Rgba[]) => cols.flatMap(([r, g, b, a = 255]) => [r, g, b, a])
 const rep = (v: Rgba, n: number): Rgba[] => Array(n).fill(v) as Rgba[]
 
-// Hues of the sRGB primaries (culori 4.0.2): green sits on the rounding boundary (142.4954, not 143).
 const RED: Rgba = [255, 0, 0]
 const GREEN: Rgba = [0, 255, 0]
 const BLUE: Rgba = [0, 0, 255]
@@ -59,7 +58,6 @@ describe('extractColors', () => {
   it('returns an empty array when no pixel is usable', () => {
     expect(extractColors(px([255, 0, 0, 0], [0, 0, 255, 0]))).toEqual([])
     expect(extractColors([])).toEqual([])
-    // A 3-element array is a truncated pixel (missing alpha).
     expect(extractColors([255, 0, 0])).toEqual([])
   })
 
@@ -71,7 +69,6 @@ describe('extractColors', () => {
   })
 
   it('keeps l, c and h consistent with the css string', () => {
-    // Don't reuse `displayable()` from palette.test.ts — culori's inGamut is epsilon-free, rejects the round-trip.
     for (const col of extractColors(px(...rep(RED, 3), ...rep(GREEN, 2), GRAY))) {
       const back = toOklch(parse(col.css)!)
       expect([back.l, back.c, back.h ?? 0]).toEqual([col.l, col.c, col.h])
@@ -108,7 +105,6 @@ describe('toImagePalette', () => {
 
   it('makes the weight × chroma winner primary even when it is not the most populous', () => {
     const out = toImagePalette(extractColors(px(...rep(WALL, 12), ...rep(LOGO, 4))))
-    // The wall dominates by population (0.75), but its chroma is 0.012 vs 0.175.
     expect(out[0]!.role).toBe('primary')
     expect(out[0]!.h).toBe(52)
     expect(out[0]!.weight).toBe(0.25)

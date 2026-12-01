@@ -58,7 +58,6 @@ describe('landing gallery', () => {
 
 describe('new component renders', () => {
   it('datepicker starts on the 18th and moves the selection on click', async () => {
-    // Label activation resolves `for` through the document, so the tree must be attached.
     const wrapper = await mountSuspended(ComponentRender, { props: { render: 'datepicker' }, attachTo: document.body })
     const checked = () =>
       wrapper.findAll<HTMLInputElement>('.r-dp-input').flatMap(i => (i.element.checked ? [i.element.value] : []))
