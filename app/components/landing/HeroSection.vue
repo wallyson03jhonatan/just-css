@@ -5,7 +5,7 @@ const localePath = useLocalePath()
 const hue = ref(305)
 const scale = computed(() => buildScale(hue.value))
 const contrast = computed(() => buildContrast(hue.value))
-const base = computed(() => `oklch(0.6 0.19 ${hue.value})`)
+const base = computed(() => buildPalette(hue.value, 'analogous').colors[0]!.css)
 </script>
 
 <template>
@@ -29,7 +29,6 @@ const base = computed(() => `oklch(0.6 0.19 ${hue.value})`)
         </p>
       </div>
 
-      <!-- Playground card -->
       <div class="play" :style="{ '--accent': base }">
         <div class="play-row">
           <label class="play-label mono">{{ t('play.step1') }}</label>
@@ -61,7 +60,7 @@ const base = computed(() => `oklch(0.6 0.19 ${hue.value})`)
 
         <div class="contrast">
           <div v-for="c in contrast" :key="c.nameKey" class="cpill" :style="{ background: c.bg, color: c.fg }">
-            <span>{{ t(`play.${c.nameKey === 'text' ? 'text' : c.nameKey === 'large' ? 'large' : 'ui'}`) }}</span>
+            <span>{{ t(`play.${c.nameKey}`) }}</span>
             <b>{{ c.grade }}</b>
           </div>
         </div>

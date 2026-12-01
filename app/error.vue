@@ -6,11 +6,9 @@ const props = defineProps<{ error: NuxtError }>()
 const { t } = useI18n()
 const localePath = useLocalePath()
 
-// keep the saved theme (data-theme) applied on the error page too
 useTheme()
 
 const is404 = computed(() => props.error?.status === 404)
-// useRequestURL() resolves to Nuxt's internal /__nuxt_error URL — read the path from the error payload instead.
 const requestedPath = computed(() => {
   const data = props.error?.data as { path?: string } | undefined
   return data?.path || props.error?.statusText?.replace(/^Page not found:\s*/, '') || '/'
@@ -77,7 +75,6 @@ function goDashboard() {
   overflow: hidden;
 }
 
-/* soft color blobs to match landing */
 .blob {
   position: absolute;
   border-radius: 50%;

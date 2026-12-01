@@ -39,7 +39,6 @@ function onDot(i: number) {
   restart()
 }
 
-// Swipe moves the track without touching `index`; resync once scrolling settles so the dots follow the user.
 useScroll(track, {
   onStop: () => {
     const el = track.value
@@ -52,12 +51,9 @@ useScroll(track, {
   },
 })
 
-// A resize keeps the old scrollLeft, which would leave the track between two slides.
 useResizeObserver(track, scrollToIndex)
 
-// Client-only: an interval started during SSR would never be cleared.
 onMounted(() => {
-  // Reduced motion starts paused instead of disabling autoplay, so the toggle still means what it says.
   watch(
     motion,
     m => {
@@ -179,7 +175,6 @@ onMounted(() => {
   justify-content: flex-end;
   margin-left: auto;
 }
-/* The button is the 24×24 hit area (WCAG 2.5.8); the visible dot is drawn by ::before. */
 .pv-dot {
   display: grid;
   place-items: center;

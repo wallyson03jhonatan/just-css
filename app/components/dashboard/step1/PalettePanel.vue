@@ -5,10 +5,9 @@ import type { HarmonyScheme, Preset } from '~/utils/palette'
 const { t } = useI18n()
 const wizard = useWizardStore()
 
-const tab = ref<'base' | 'image' | 'preset'>('base')
-const scale = computed(() => buildScale(wizard.baseHue))
+const tabs = ['base', 'image', 'preset'] as const
+const tab = ref<(typeof tabs)[number]>('base')
 const contrast = computed(() => buildContrast(wizard.baseHue))
-const base = computed(() => wizard.primary)
 
 const schemes: { key: HarmonyScheme; labelKey: string }[] = [
   { key: 'analogous', labelKey: 'scheme.analogous' },
@@ -16,7 +15,6 @@ const schemes: { key: HarmonyScheme; labelKey: string }[] = [
   { key: 'split-complementary', labelKey: 'scheme.split' },
 ]
 
-// Presets are static — resolve each seed's 3-color palette once at module init.
 const presetList = (presetsData as Preset[]).map(p => ({
   ...p,
   chips: buildPalette(p.hue, p.scheme).colors.map(c => c.css),
@@ -25,7 +23,7 @@ const presetList = (presetsData as Preset[]).map(p => ({
 const tokens = computed(
   () =>
     ':root {\n' +
-    scale.value.map(s => `  --primary-${s.step}: ${s.css};`).join('\n') +
+    wizard.scale.map(s => `  --primary-${s.step}: ${s.css};`).join('\n') +
     `\n  --accent: ${wizard.accent};` +
     `\n  --accent-2: ${wizard.accent2};\n}`,
 )
@@ -38,31 +36,28 @@ async function onFile(f?: File | null) {
   if (hue !== null) wizard.setHue(hue)
 }
 const { isOverDropZone } = useDropZone(dropRef, {
-  // No `dataTypes` — useDropZone rejects BEFORE onDrop as a silent no-op; MIME is validated in the composable instead.
   onDrop: files => onFile(files?.[0]),
 })
 
 function onPick(e: Event) {
-  onFile((e.target as HTMLInputElement).files?.[0])
-}
-function onClear(e: Event) {
-  clear()
-  // Without this, re-picking the SAME file fires no `change`.
-  const input = (e.currentTarget as HTMLElement).closest('.imgtab')?.querySelector<HTMLInputElement>('.img-file')
-  if (input) input.value = ''
+  const input = e.target as HTMLInputElement
+  onFile(input.files?.[0])
+  input.value = ''
 }
 
 const { copy, copied } = useClipboard()
-// Track WHICH region was copied (unique key), not the css value — two regions can share the same color string.
 const copiedKey = ref('')
 function copyValue(value: string, key: string) {
   copy(value)
   copiedKey.value = key
 }
+function isCopied(key: string) {
+  return copied.value && copiedKey.value === key
+}
 
 function pickSwatch(s: { h: number; css: string; role: string }) {
   wizard.setHue(s.h)
-  copyValue(s.css, 'harmony-' + s.role)
+  copyValue(s.css, 'image-' + s.role)
 }
 function applyPreset(p: Preset) {
   wizard.setHue(p.hue)
@@ -81,18 +76,11 @@ function applyPreset(p: Preset) {
     </header>
 
     <div class="grid">
-      <!-- generator -->
       <div class="card gen">
         <h3>{{ t('dash.s1gen') }}</h3>
         <div class="seg">
-          <button :aria-pressed="tab === 'base'" @click="tab = 'base'">
-            {{ t('dash.s1base') }}
-          </button>
-          <button :aria-pressed="tab === 'image'" @click="tab = 'image'">
-            {{ t('dash.s1image') }}
-          </button>
-          <button :aria-pressed="tab === 'preset'" @click="tab = 'preset'">
-            {{ t('dash.s1preset') }}
+          <button v-for="k in tabs" :key="k" :aria-pressed="tab === k" @click="tab = k">
+            {{ t(`dash.s1${k}`) }}
           </button>
         </div>
 
@@ -100,19 +88,18 @@ function applyPreset(p: Preset) {
           <p class="muted">
             {{ t('dash.s1pickbase') }}
           </p>
-          <div class="bigswatch" :style="{ background: base }" />
+          <div class="bigswatch" :style="{ background: wizard.primary }" />
           <input
             v-model.number="wizard.baseHue"
             type="range"
             min="0"
             max="360"
-            :style="{ accentColor: base }"
+            :style="{ accentColor: wizard.primary }"
             aria-label="hue"
           />
           <code class="mono hueval">hue {{ wizard.baseHue }}°</code>
         </div>
 
-        <!-- The whole tab is the drop target, for a bigger hit area. -->
         <div
           v-else-if="tab === 'image'"
           ref="dropRef"
@@ -127,12 +114,6 @@ function applyPreset(p: Preset) {
               {{ t('dash.s1imgpick') }}
               <input class="img-file" type="file" accept="image/*" @change="onPick" />
             </label>
-            <p v-if="busy" class="img-busy mono">
-              {{ t('dash.s1imgbusy') }}
-            </p>
-            <p v-else-if="error" class="img-error" :data-err="error" role="alert">
-              {{ t('dash.s1imgerr' + error) }}
-            </p>
           </template>
 
           <template v-else>
@@ -141,7 +122,7 @@ function applyPreset(p: Preset) {
               <div class="img-info">
                 <span class="mono">{{ t('dash.s1imgcolors') }}</span>
                 <span class="muted">{{ t('dash.s1imgapply') }}</span>
-                <button class="img-clear btn sm ghost" type="button" @click="onClear">
+                <button class="img-clear btn sm ghost" type="button" @click="clear">
                   <Icon name="carbon:reset" /> {{ t('dash.s1imgclear') }}
                 </button>
               </div>
@@ -160,9 +141,17 @@ function applyPreset(p: Preset) {
                 @click="pickSwatch(s)"
               >
                 <span class="hrole mono">{{ t('role.' + s.role) }}</span>
+                <span v-if="isCopied('image-' + s.role)" class="ok">{{ t('exp.copied') }}</span>
               </button>
             </div>
           </template>
+
+          <p v-if="busy" class="img-busy mono">
+            {{ t('dash.s1imgbusy') }}
+          </p>
+          <p v-else-if="error" class="img-error" :data-err="error" role="alert">
+            {{ t('dash.s1imgerr' + error) }}
+          </p>
         </div>
 
         <div v-else class="gen-body presets">
@@ -181,8 +170,7 @@ function applyPreset(p: Preset) {
         </div>
       </div>
 
-      <!-- live preview -->
-      <div class="card preview" :style="{ '--accent': base }">
+      <div class="card preview" :style="{ '--accent': wizard.primary }">
         <div class="pv-bar">
           <h3>{{ t('dash.s1preview') }}</h3>
           <span class="lock mono">🔒 {{ t('dash.s1locked') }}</span>
@@ -191,7 +179,6 @@ function applyPreset(p: Preset) {
       </div>
     </div>
 
-    <!-- harmony palette -->
     <div class="card">
       <div class="card-bar">
         <h3>{{ t('dash.s1palette') }}</h3>
@@ -216,12 +203,11 @@ function applyPreset(p: Preset) {
           @click="copyValue(c.css, 'harmony-' + c.role)"
         >
           <span class="hrole mono">{{ t('role.' + c.role) }}</span>
-          <span v-if="copied && copiedKey === 'harmony-' + c.role" class="ok">{{ t('exp.copied') }}</span>
+          <span v-if="isCopied('harmony-' + c.role)" class="ok">{{ t('exp.copied') }}</span>
         </button>
       </div>
     </div>
 
-    <!-- scale -->
     <div class="card">
       <div class="card-bar">
         <h3>{{ t('dash.s1scale') }}</h3>
@@ -229,7 +215,7 @@ function applyPreset(p: Preset) {
       </div>
       <div class="scale">
         <button
-          v-for="s in scale"
+          v-for="s in wizard.scale"
           :key="s.step"
           class="chip"
           :style="{ background: s.css }"
@@ -237,13 +223,12 @@ function applyPreset(p: Preset) {
           @click="copyValue(s.css, 'scale-' + s.step)"
         >
           <span class="step mono" :class="{ light: s.l < 0.55 }">{{ s.step }}</span>
-          <span v-if="copied && copiedKey === 'scale-' + s.step" class="ok">{{ t('exp.copied') }}</span>
+          <span v-if="isCopied('scale-' + s.step)" class="ok">{{ t('exp.copied') }}</span>
         </button>
       </div>
     </div>
 
     <div class="row2">
-      <!-- contrast -->
       <div class="card">
         <h3>{{ t('dash.s1contrast') }}</h3>
         <div class="contrast">
@@ -255,12 +240,11 @@ function applyPreset(p: Preset) {
         </div>
       </div>
 
-      <!-- tokens -->
       <div class="card">
         <div class="card-bar">
           <h3>{{ t('dash.s1tokens') }}</h3>
           <button class="btn sm" type="button" @click="copyValue(tokens, 'tokens')">
-            {{ copied && copiedKey === 'tokens' ? t('exp.copied') : t('exp.copy') }}
+            {{ isCopied('tokens') ? t('exp.copied') : t('exp.copy') }}
           </button>
         </div>
         <pre class="tokens mono"><code>{{ tokens }}</code></pre>
@@ -360,7 +344,6 @@ function applyPreset(p: Preset) {
   font-size: 15px;
   color: var(--ink);
 }
-/* `:not(.drop)` so it does not fight the centered layout of the empty state. */
 .imgtab:not(.drop) {
   display: grid;
   gap: 14px;
@@ -374,7 +357,6 @@ function applyPreset(p: Preset) {
   position: relative;
   margin-top: 6px;
 }
-/* Clip instead of display:none — the input stays keyboard-focusable. */
 .img-file {
   position: absolute;
   width: 1px;
@@ -388,7 +370,6 @@ function applyPreset(p: Preset) {
   box-shadow: 3px 3px 0 var(--ink);
   transform: translate(-1px, -1px);
 }
-/* Two-class specificity, to beat `.drop p`. */
 .imgtab .img-busy {
   font-size: 13px;
   color: var(--ink-soft);
@@ -436,8 +417,8 @@ function applyPreset(p: Preset) {
   grid-template-columns: repeat(3, 1fr);
   gap: 10px;
 }
-/* Same layout as the harmony's `.hcolor`, so the `.hrole` label can be reused. */
 .img-swatch {
+  position: relative;
   display: flex;
   align-items: flex-end;
   aspect-ratio: 1.4;
@@ -523,7 +504,9 @@ function applyPreset(p: Preset) {
   color: #fff;
   text-shadow: 0 1px 2px color-mix(in oklch, var(--ink) 60%, transparent);
 }
-.hcolor .ok {
+.hcolor .ok,
+.img-swatch .ok,
+.chip .ok {
   position: absolute;
   inset: 0;
   display: grid;
@@ -557,14 +540,7 @@ function applyPreset(p: Preset) {
   color: #fff;
 }
 .chip .ok {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  background: color-mix(in oklch, var(--ink) 55%, transparent);
-  color: #fff;
   border-radius: 8px;
-  font-weight: 700;
 }
 .contrast {
   display: flex;

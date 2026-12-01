@@ -3,7 +3,6 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import PalettePanel from '~/components/dashboard/step1/PalettePanel.vue'
 import { buildContrast, buildPalette, buildScale } from '~/utils/palette'
 
-// Assert on `title`, not `style` — a raw attribute, immune to happy-dom's CSS normalization.
 const titles = (
   wrapper: { findAll: (s: string) => { attributes: (a: string) => string | undefined }[] },
   sel: string,
@@ -82,10 +81,8 @@ describe('step 1 palette panel', () => {
     await tabs[2]!.trigger('click')
     const presets = wrapper.findAll('.presets .preset')
     expect(presets.length).toBeGreaterThan(1)
-    // The default (305/analogous) is exactly the "Grape" preset — `.on` starts there.
     expect(presets.map(p => p.classes('on'))).toEqual([true, ...presets.slice(1).map(() => false)])
 
-    // "Ocean": changes hue AND scheme at once.
     await presets[3]!.trigger('click')
     expect(wizard.baseHue).toBe(250)
     expect(wizard.scheme).toBe('split-complementary')

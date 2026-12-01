@@ -17,7 +17,6 @@ describe('buildScale', () => {
   })
 
   it('produces only sRGB-displayable colors for a hard-to-fit hue', () => {
-    // Blue around 250° is the classic OKLCH out-of-gamut offender.
     for (const stop of buildScale(250)) expect(displayable(stop.css)).toBe(true)
   })
 
@@ -64,27 +63,19 @@ describe('buildContrast', () => {
     for (const r of rows) {
       expect(['#fff', ink]).toContain(r.fg)
       expect(r.ratio).toBeGreaterThan(1)
-      // The chosen fg must be at least as readable as the alternative.
       const other = r.fg === '#fff' ? ink : '#fff'
       expect(wcagContrast(r.bg, r.fg)).toBeGreaterThanOrEqual(wcagContrast(r.bg, other))
     }
   })
 
   it('grades each row consistently with its WCAG threshold', () => {
-    const thresholds = { text: [7, 4.5], large: [4.5, 3], ui: [3, 3] } as const
+    const thresholds = { text: [7, 4.5], large: [4.5, 3], ui: [Infinity, 3] } as const
     for (const hue of [0, 95, 200, 250, 305]) {
       for (const row of buildContrast(hue)) {
         const [aaa, aa] = thresholds[row.nameKey as keyof typeof thresholds]
-        const expected =
-          row.nameKey === 'ui'
-            ? row.ratio >= aa
-              ? 'AA'
-              : 'fail'
-            : row.ratio >= aaa
-              ? 'AAA'
-              : row.ratio >= aa
-                ? 'AA'
-                : 'fail'
+        let expected = 'fail'
+        if (row.ratio >= aa) expected = 'AA'
+        if (row.ratio >= aaa) expected = 'AAA'
         expect(row.grade).toBe(expected)
       }
     }

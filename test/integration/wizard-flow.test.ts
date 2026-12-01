@@ -3,12 +3,10 @@ import { mountSuspended } from '@nuxt/test-utils/runtime'
 import DashboardPage from '~/pages/dashboard.vue'
 import BottomNav from '~/components/dashboard/BottomNav.vue'
 
-// All 3 panels always mount and toggle via `v-show` — visibility lives in `style.display` of the root <section>.
 const visibility = (wrapper: { findAll: (s: string) => { element: HTMLElement }[] }) =>
   wrapper.findAll('.wrap > .panel').map(p => p.element.style.display !== 'none')
 
 describe('dashboard wizard flow', () => {
-  // The store is a singleton within the file — without a reset, state leaks between its.
   beforeEach(() => {
     useWizardStore().$reset()
   })

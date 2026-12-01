@@ -5,7 +5,7 @@ import type { MoodKey } from '~/utils/moods'
 const { t, locale } = useI18n()
 
 const active = ref<MoodKey>('neobrutal')
-const current = computed(() => moods.find(m => m.key === active.value) ?? moods[0])
+const current = computed(() => moods.find(m => m.key === active.value) ?? moods[0]!)
 const tags = computed(() => (locale.value === 'pt' ? current.value.tagsPt : current.value.tags))
 </script>
 
@@ -41,7 +41,6 @@ const tags = computed(() => (locale.value === 'pt' ? current.value.tagsPt : curr
           </div>
         </div>
 
-        <!-- Preview re-stylable card -->
         <div class="preview" :data-mood="current.key">
           <div class="pv-card">
             <h4>{{ t('pv.title') }}</h4>
@@ -138,7 +137,6 @@ const tags = computed(() => (locale.value === 'pt' ? current.value.tagsPt : curr
   color: var(--ink-soft);
 }
 
-/* Consumes the --m-* tokens from assets/css/moods.css via data-mood on .preview itself (fallback = neobrutal). */
 .preview {
   display: grid;
   place-items: center;

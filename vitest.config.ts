@@ -16,7 +16,6 @@ export default defineConfig({
         test: {
           name: 'integration',
           include: ['test/integration/*.{test,spec}.ts'],
-          // `nuxt` is the @nuxt/test-utils environment name, not the project name.
           environment: 'nuxt',
           environmentOptions: {
             nuxt: {
