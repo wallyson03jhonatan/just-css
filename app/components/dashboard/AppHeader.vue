@@ -68,7 +68,7 @@ const steps = [1, 2, 3] as const
   border-radius: 50%;
   background: var(--surface-2);
   border: 1px solid var(--line);
-  font-family: var(--mono);
+  font-family: var(--font-mono);
   font-size: 13px;
   font-weight: 700;
 }

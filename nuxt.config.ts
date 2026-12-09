@@ -14,7 +14,6 @@ export default defineNuxtConfig({
 
   app: {
     head: {
-      htmlAttrs: { 'data-theme': 'light' },
       link: [
         { rel: 'icon', href: '/favicon.ico', sizes: '32x32' },
         { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' },
@@ -35,7 +34,7 @@ export default defineNuxtConfig({
 
   vite: {
     optimizeDeps: {
-      include: ['@unhead/schema-org/vue', '@vue/devtools-core', '@vue/devtools-kit', 'culori'],
+      include: ['@unhead/schema-org/vue', 'culori'],
     },
   },
 
@@ -46,9 +45,9 @@ export default defineNuxtConfig({
 
   fonts: {
     families: [
-      { name: 'Bricolage Grotesque', provider: 'google' },
-      { name: 'Plus Jakarta Sans', provider: 'google' },
-      { name: 'Space Mono', provider: 'google' },
+      { name: 'Bricolage Grotesque', provider: 'google', weights: [400, 600, 700, 800] },
+      { name: 'Plus Jakarta Sans', provider: 'google', weights: [400, 600, 700, 800] },
+      { name: 'Space Mono', provider: 'google', weights: [400, 700] },
     ],
   },
 
@@ -62,4 +61,6 @@ export default defineNuxtConfig({
   },
 
   ogImage: { enabled: false },
+  skewProtection: false,
+  aiReady: false,
 })

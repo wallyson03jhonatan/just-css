@@ -160,7 +160,7 @@ onMounted(() => {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-family: var(--display);
+  font-family: var(--font-display);
   font-weight: 800;
   font-size: 24px;
   letter-spacing: -0.03em;
@@ -173,7 +173,7 @@ onMounted(() => {
 }
 
 .jc-status {
-  font-family: var(--mono);
+  font-family: var(--font-mono);
   font-size: 13.5px;
   font-weight: 700;
   letter-spacing: 0.04em;

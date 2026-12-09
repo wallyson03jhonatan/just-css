@@ -204,7 +204,7 @@ function jumpTo(key: string) {
   border-right: 1px solid var(--line);
   background: var(--surface);
   color: var(--ink);
-  font-family: var(--body);
+  font-family: var(--font-body);
   font-weight: 700;
   font-size: 13px;
   padding: 11px 8px;

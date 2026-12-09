@@ -20,7 +20,7 @@ const localePath = useLocalePath()
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-family: var(--display);
+  font-family: var(--font-display);
   font-weight: 700;
   font-size: 20px;
   letter-spacing: -0.02em;

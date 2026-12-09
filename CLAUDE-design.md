@@ -30,7 +30,7 @@ Aliases: `--accent: var(--purple)`, `--accent-2: var(--pink)`. In color-driven U
 
 ### Scale & type
 
-`--radius: 18px` · `--maxw: 1180px` (`.wrap` container width). Fonts: `--display` = Bricolage Grotesque (headings), `--body` = Plus Jakarta Sans, `--mono` = Space Mono. Body is `17px / 1.55`; headings `line-height: 1.02`, `letter-spacing: -0.02em`, weight 700.
+`--radius: 18px` · `--maxw: 1180px` (`.wrap` container width). Fonts: `--font-display` = Bricolage Grotesque (headings), `--font-body` = Plus Jakarta Sans, `--font-mono` = Space Mono. Body is `17px / 1.55`; headings `line-height: 1.02`, `letter-spacing: -0.02em`, weight 700.
 
 ## The neobrutal formula
 
@@ -55,14 +55,14 @@ Used in [HeroSection.vue](app/components/landing/HeroSection.vue), [step1/Palett
 
 Six moods restyle the same markup via a `data-mood="..."` attribute on a wrapper. **Single source of truth: [moods.css](app/assets/css/moods.css)** — each `[data-mood='<key>']` block defines the full `--m-*` token contract (surface, border, radius, shadow, backdrop, font, ink, glow, link, scene-bg, btn-\*, input-\*, badge-\*). Preview components consume `var(--m-*, <neobrutal fallback>)` in their own scoped CSS; **no per-mood CSS lives outside moods.css**. Keys come from `MOOD_KEYS` in [app/utils/moods.ts](app/utils/moods.ts), kept in sync with [app/mock/moods.json](app/mock/moods.json) by a unit test.
 
-| Mood        | Identity                                  | Card treatment                                                                                                                                                                                   |
-| ----------- | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `minimal`   | whitespace, thin lines, calm              | `1px solid var(--line)`, 14px radius, **no shadow**                                                                                                                                              |
-| `neobrutal` | thick borders, offset shadow, solid color | `2px solid var(--ink)`, offset `Npx Npx 0 var(--ink)` (also the `var()` fallback everywhere)                                                                                                     |
-| `soft`      | gradients, inner shadow, pastels          | **borderless**, 22px radius, neumorphic dual shadow + `inset` input shadows via `color-mix(in oklch, …)`                                                                                         |
-| `glass`     | blur, transparency, depth                 | translucent surface + `backdrop-filter: blur(16px)`, 1px white-alpha border, gradient scene behind (`--m-scene-bg`); `@supports not (backdrop-filter…)` falls back to near-opaque surface        |
-| `terminal`  | monospace, scanlines, phosphor green      | self-dark (same in both themes): `--mono` font, phosphor green ~11:1 on near-black (AAA), static scanlines via `repeating-linear-gradient` background, glow `text-shadow` — no flicker animation |
-| `natural`   | subtle borders, small radius, muted tones | shadcn-like: `1px` subtle border, 8px radius, small layered shadow                                                                                                                               |
+| Mood        | Identity                                  | Card treatment                                                                                                                                                                                        |
+| ----------- | ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `minimal`   | whitespace, thin lines, calm              | `1px solid var(--line)`, 14px radius, **no shadow**                                                                                                                                                   |
+| `neobrutal` | thick borders, offset shadow, solid color | `2px solid var(--ink)`, offset `Npx Npx 0 var(--ink)` (also the `var()` fallback everywhere)                                                                                                          |
+| `soft`      | gradients, inner shadow, pastels          | **borderless**, 22px radius, neumorphic dual shadow + `inset` input shadows via `color-mix(in oklch, …)`                                                                                              |
+| `glass`     | blur, transparency, depth                 | translucent surface + `backdrop-filter: blur(16px)`, 1px white-alpha border, gradient scene behind (`--m-scene-bg`); `@supports not (backdrop-filter…)` falls back to near-opaque surface             |
+| `terminal`  | monospace, scanlines, phosphor green      | self-dark (same in both themes): `--font-mono` font, phosphor green ~11:1 on near-black (AAA), static scanlines via `repeating-linear-gradient` background, glow `text-shadow` — no flicker animation |
+| `natural`   | subtle borders, small radius, muted tones | shadcn-like: `1px` subtle border, 8px radius, small layered shadow                                                                                                                                    |
 
 Dark theme: `soft`, `glass`, `natural` re-declare shadow/alpha tokens under `html[data-theme='dark'] [data-mood='…']`; `terminal` is self-contained; `minimal`/`neobrutal` use theme-aware semantic vars.
 

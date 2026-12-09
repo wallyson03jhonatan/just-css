@@ -20,9 +20,9 @@
   --radius: 18px;
   --maxw: 1180px;
 
-  --display: 'Bricolage Grotesque', system-ui, sans-serif;
-  --body: 'Plus Jakarta Sans', system-ui, sans-serif;
-  --mono: 'Space Mono', ui-monospace, monospace;
+  --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono: 'Space Mono', ui-monospace, monospace;
 }
 
 html[data-theme='dark'] {
