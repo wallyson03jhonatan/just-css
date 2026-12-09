@@ -135,7 +135,7 @@ function goDashboard() {
   margin-bottom: 8px;
 }
 .code .num {
-  font-family: var(--display);
+  font-family: var(--font-display);
   font-weight: 800;
   font-size: clamp(90px, 17vw, 168px);
   line-height: 1;
@@ -187,7 +187,7 @@ function goDashboard() {
   align-items: center;
   gap: 8px;
   margin: 14px 0 20px;
-  font-family: var(--mono);
+  font-family: var(--font-mono);
   font-size: 13px;
   font-weight: 700;
   color: var(--accent);
@@ -196,7 +196,7 @@ function goDashboard() {
   border-radius: 99px;
 }
 .stage h1 {
-  font-family: var(--display);
+  font-family: var(--font-display);
   font-weight: 800;
   letter-spacing: -0.02em;
   line-height: 1.05;
@@ -217,7 +217,7 @@ function goDashboard() {
 
 .path {
   margin-top: 28px;
-  font-family: var(--mono);
+  font-family: var(--font-mono);
   font-size: 12.5px;
   color: var(--ink-soft);
 }

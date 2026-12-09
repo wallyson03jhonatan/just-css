@@ -151,7 +151,7 @@ const tags = computed(() => (locale.value === 'pt' ? current.value.tagsPt : curr
   display: flex;
   flex-direction: column;
   gap: 12px;
-  font-family: var(--m-font, var(--body));
+  font-family: var(--m-font, var(--font-body));
   color: var(--m-ink, var(--ink));
   text-shadow: var(--m-glow, none);
   background-color: var(--m-surface, var(--surface));
@@ -163,7 +163,7 @@ const tags = computed(() => (locale.value === 'pt' ? current.value.tagsPt : curr
 }
 .pv-card h4 {
   font-size: 22px;
-  font-family: var(--m-font-display, var(--display));
+  font-family: var(--m-font-display, var(--font-display));
 }
 .pv-sub,
 .pv-meta {

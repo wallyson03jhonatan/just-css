@@ -1,6 +1,6 @@
 [data-mood='minimal'] {
-  --m-font: var(--body);
-  --m-font-display: var(--display);
+  --m-font: var(--font-body);
+  --m-font-display: var(--font-display);
   --m-ink: var(--ink);
   --m-ink-soft: var(--ink-soft);
   --m-line: var(--line);
@@ -30,8 +30,8 @@
 }
 
 [data-mood='neobrutal'] {
-  --m-font: var(--body);
-  --m-font-display: var(--display);
+  --m-font: var(--font-body);
+  --m-font-display: var(--font-display);
   --m-ink: var(--ink);
   --m-ink-soft: var(--ink-soft);
   --m-line: var(--line);
@@ -61,8 +61,8 @@
 }
 
 [data-mood='soft'] {
-  --m-font: var(--body);
-  --m-font-display: var(--display);
+  --m-font: var(--font-body);
+  --m-font-display: var(--font-display);
   --m-ink: var(--ink);
   --m-ink-soft: var(--ink-soft);
   --m-line: var(--line);
@@ -98,8 +98,8 @@ html[data-theme='dark'] [data-mood='soft'] {
 }
 
 [data-mood='glass'] {
-  --m-font: var(--body);
-  --m-font-display: var(--display);
+  --m-font: var(--font-body);
+  --m-font-display: var(--font-display);
   --m-ink: var(--ink);
   --m-ink-soft: var(--ink-soft);
   --m-line: color-mix(in oklch, var(--line) 60%, transparent);
@@ -156,8 +156,8 @@ html[data-theme='dark'] [data-mood='glass'] {
 [data-mood='terminal'] {
   --m-phos: oklch(0.87 0.21 145);
   --m-phos-dim: oklch(0.72 0.15 145);
-  --m-font: var(--mono);
-  --m-font-display: var(--mono);
+  --m-font: var(--font-mono);
+  --m-font-display: var(--font-mono);
   --m-ink: var(--m-phos);
   --m-ink-soft: var(--m-phos-dim);
   --m-line: oklch(0.42 0.1 145);
@@ -187,8 +187,8 @@ html[data-theme='dark'] [data-mood='glass'] {
 }
 
 [data-mood='natural'] {
-  --m-font: var(--body);
-  --m-font-display: var(--display);
+  --m-font: var(--font-body);
+  --m-font-display: var(--font-display);
   --m-ink: var(--ink);
   --m-ink-soft: var(--ink-soft);
   --m-line: var(--line);

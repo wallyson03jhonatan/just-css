@@ -302,7 +302,7 @@ const attFiles = [
   place-items: center;
   min-height: 190px;
   width: 100%;
-  font-family: var(--m-font, var(--body));
+  font-family: var(--m-font, var(--font-body));
   color: var(--m-ink, var(--ink));
   text-shadow: var(--m-glow, none);
 }
@@ -421,7 +421,7 @@ const attFiles = [
   justify-content: center;
 }
 .badge {
-  font-family: var(--mono);
+  font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 700;
   padding: 5px 12px;
@@ -568,7 +568,7 @@ const attFiles = [
 }
 .r-accordion summary::after {
   content: '+';
-  font-family: var(--mono);
+  font-family: var(--font-mono);
   color: var(--m-link, var(--accent));
 }
 .r-accordion details[open] summary::after {
@@ -592,7 +592,7 @@ const attFiles = [
   color: var(--m-btn-ink, #fff);
 }
 .r-price b {
-  font-family: var(--m-font-display, var(--display));
+  font-family: var(--m-font-display, var(--font-display));
   font-size: 30px;
 }
 .r-price span {
@@ -689,7 +689,7 @@ const attFiles = [
   white-space: nowrap;
 }
 .r-chart-total b {
-  font-family: var(--m-font-display, var(--display));
+  font-family: var(--m-font-display, var(--font-display));
   font-size: 20px;
   color: var(--m-ink, var(--ink));
 }
@@ -727,7 +727,7 @@ const attFiles = [
   display: flex;
   gap: 8px;
   padding: 0 2px;
-  font-family: var(--mono);
+  font-family: var(--font-mono);
   font-size: 11px;
   color: var(--m-ink-soft, var(--ink-soft));
 }
@@ -889,7 +889,7 @@ const attFiles = [
 }
 .r-dp-wd {
   padding-bottom: 4px;
-  font-family: var(--mono);
+  font-family: var(--font-mono);
   font-size: 11px;
   color: var(--m-ink-soft, var(--ink-soft));
 }

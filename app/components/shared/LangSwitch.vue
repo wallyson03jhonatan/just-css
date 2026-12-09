@@ -23,7 +23,7 @@ const switchLocalePath = useSwitchLocalePath()
   display: grid;
   place-items: center;
   color: var(--ink-soft);
-  font-family: var(--mono);
+  font-family: var(--font-mono);
   font-size: 12.5px;
   font-weight: 700;
   padding: 0 12px;

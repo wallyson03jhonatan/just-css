@@ -567,7 +567,7 @@ function applyPreset(p: Preset) {
 }
 .cgrade {
   margin-left: auto;
-  font-family: var(--mono);
+  font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 700;
   padding: 4px 10px;

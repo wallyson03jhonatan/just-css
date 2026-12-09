@@ -45,9 +45,9 @@ export default defineNuxtConfig({
 
   fonts: {
     families: [
-      { name: 'Bricolage Grotesque', provider: 'google' },
-      { name: 'Plus Jakarta Sans', provider: 'google' },
-      { name: 'Space Mono', provider: 'google' },
+      { name: 'Bricolage Grotesque', provider: 'google', weights: [400, 600, 700, 800] },
+      { name: 'Plus Jakarta Sans', provider: 'google', weights: [400, 600, 700, 800] },
+      { name: 'Space Mono', provider: 'google', weights: [400, 700] },
     ],
   },
 

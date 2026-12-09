@@ -166,7 +166,7 @@ const base = computed(() => buildPalette(hue.value, 'analogous').colors[0]!.css)
   gap: 2px;
 }
 .cpill b {
-  font-family: var(--mono);
+  font-family: var(--font-mono);
   font-size: 12px;
 }
 @media (max-width: 880px) {
