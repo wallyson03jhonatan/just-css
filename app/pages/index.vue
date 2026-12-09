@@ -2,7 +2,7 @@
 const { t } = useI18n()
 
 useSeoMeta({
-  title: () => `Just CSS — ${t('hero.titleHl')}`,
+  title: () => t('hero.titleA'),
   description: () => t('hero.lead'),
   ogTitle: 'Just CSS',
   ogDescription: () => t('hero.lead'),

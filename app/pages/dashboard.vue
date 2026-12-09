@@ -5,7 +5,7 @@ const wizard = useWizardStore()
 definePageMeta({ layout: 'dashboard' })
 
 useSeoMeta({
-  title: () => `${t('dash.s' + wizard.step + 'name')} · Just CSS`,
+  title: () => t('dash.s' + wizard.step + 'name'),
   robots: 'noindex',
 })
 </script>
